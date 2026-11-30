@@ -34,6 +34,8 @@ interface Props {
   onZoom: (z: number) => void;
   onPick: (level: Level, props: Record<string, string | number>, lngLat: [number, number]) => void;
   /** building click at object zoom: footprint geometry from the basemap tiles + OSM height props */
+  /** any tap on the map, before picking; return true to swallow it (e.g. it only closed a sheet) */
+  onTap?: () => boolean;
   onPickObject: (lngLat: [number, number], footprint: GeoJSON.Geometry | null, props: Record<string, string | number>) => void;
   /** footprint of the selected object, drawn as an outline */
   objectShape: GeoJSON.Geometry | null;
@@ -170,6 +172,7 @@ export default function MapView(props: Props) {
         map.once("idle", fold);
       }
       map.on("click", (e) => {
+        if (latest.current.onTap?.()) return;
         if (map.getZoom() >= OBJECT_ZOOM) {
           const b = map.queryRenderedFeatures(e.point, { layers: ["buildings"] })[0];
           if (b) {

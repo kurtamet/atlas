@@ -11,6 +11,7 @@ import { ReportInfoButton } from "./commerce/ReportInfo";
 import { TrialHint } from "./commerce/TrialCta";
 
 import type { PriceInfo } from "@/lib/report/input";
+import Portal from "./Portal";
 export type { PriceInfo };
 
 const GROUPS: PoiGroup[] = ["metro", "transport", "food", "pharmacy", "health", "park", "school"];
@@ -69,6 +70,7 @@ export default function ObjectReport(props: {
   const maxY = Math.max(1, ...years.map(([, y]) => y.median));
 
   return (
+    <Portal>
     <div className="at-report-overlay" role="dialog" aria-modal="true" aria-label={r("title")} onClick={onClose}>
       <div className="at-report" onClick={(e) => e.stopPropagation()}>
         <div className="at-report-head">
@@ -199,5 +201,6 @@ export default function ObjectReport(props: {
         <p className="at-subline">{r("disclaimer")}</p>
       </div>
     </div>
+    </Portal>
   );
 }
