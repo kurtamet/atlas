@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import ReportDocument from "./ReportDocument";
 import { readReport, storageKey, type StoredReport } from "@/lib/report/client";
 import { useMe } from "@/lib/access";
+import { track } from "@/lib/analytics";
+import { RETAIL_CLP } from "@/lib/commerce/plans";
 import { TRIAL_DAILY_REPORTS } from "@/lib/commerce/trial";
 
 /**
@@ -55,6 +57,8 @@ export default function ReportView() {
             }
             if (!r.ok) { setRep(null); return; }
             setRep((await r.json()) as StoredReport);
+            // a single report bought without an account: the Checkout session id keeps reloads from counting twice
+            track("purchase", { transaction_id: session, item_id: "single", value: RETAIL_CLP, currency: "CLP" });
           })
           .catch(() => live && setRep({ input: null, error: "network" } as unknown as StoredReport));
       };

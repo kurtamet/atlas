@@ -6,6 +6,7 @@
  * the chart's own colour at full strength). Unmarked comunas are drawn lighter when anything is marked.
  */
 "use client";
+import { useSyncExternalStore } from "react";
 
 export type Marks = Map<string, string | null>;
 
@@ -15,6 +16,18 @@ const LIGHT = 0.4;
 
 export const fmtFor = (locale: string, dec = 0) => new Intl.NumberFormat(locale === "es" ? "es-CL" : "en-US", { maximumFractionDigits: dec, minimumFractionDigits: dec });
 const signed = (f: Intl.NumberFormat, v: number) => `${v > 0 ? "+" : ""}${f.format(v)}`;
+
+/** charts are drawn narrower on phones so their text stays readable when scaled to the screen */
+const NARROW = "(max-width: 600px)";
+const subscribeNarrow = (cb: () => void) => {
+  const mq = window.matchMedia(NARROW);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+function useChartWidth(): number {
+  const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
+  return narrow ? 400 : 640;
+}
 
 /** pushes label positions apart so end-of-line labels don't overlap */
 function spread(ys: number[], gap = 13): number[] {
@@ -38,7 +51,7 @@ export function RankBars({ rows, color, marks, onSelect, unit, decimals, locale,
   medianLabel?: string;
 }) {
   const fmt = fmtFor(locale, decimals);
-  const W = 640, L = 150, R = 70, RH = 19, T = median !== undefined ? 16 : 0, H = rows.length * RH + 6 + T;
+  const W = useChartWidth(), L = 150, R = 70, RH = 19, T = median !== undefined ? 16 : 0, H = rows.length * RH + 6 + T;
   const max = Math.max(...rows.map((r) => r.value), 0) || 1;
   const sx = (v: number) => ((W - L - R) * Math.max(0, v)) / max;
   return (
@@ -86,7 +99,7 @@ export function Lines({ years, series, reference, locale, unit, decimals = 0, ze
   partial?: string | null;
 }) {
   const fmt = fmtFor(locale, decimals);
-  const W = 640, H = 250, L = 56, R = 130, T = 14, B = 26;
+  const W = useChartWidth(), H = 250, L = 56, R = 130, T = 14, B = 26;
   const all = [...series, ...(reference ? [{ ...reference, color: MUTED }] : [])];
   const vals = all.flatMap((s) => s.values).filter((v): v is number => v !== null);
   if (!vals.length) return null;
@@ -107,7 +120,7 @@ export function Lines({ years, series, reference, locale, unit, decimals = 0, ze
           <text x={L - 6} y={sy(v) + 4} textAnchor="end" className="tr-t tr-m">{fmtFor(locale, hi - lo < 10 ? 1 : 0).format(v)}</text>
         </g>
       ))}
-      {years.map((y, i) => <text key={y} x={sx(i)} y={H - 6} textAnchor="middle" className="tr-t tr-m">{y === partial ? `${y}*` : y}</text>)}
+      {years.map((y, i) => (W < 640 && years.length > 6 && i % 2 === 1 && i !== years.length - 1) ? null : <text key={y} x={sx(i)} y={H - 6} textAnchor="middle" className="tr-t tr-m">{y === partial ? `${y}*` : y}</text>)}
       {reference && <path d={path(reference.values)} fill="none" stroke={MUTED} strokeWidth={2} strokeDasharray="5 4" />}
       {series.map((s) => <path key={s.name} d={path(s.values)} fill="none" stroke={s.color} strokeWidth={2.5} />)}
       {all.map((s, k) => s.values.map((v, i) => v !== null && (
@@ -133,7 +146,7 @@ export function ChangeBars({ rows, marks, tone, unit, locale, onSelect }: {
   onSelect?: (code: string) => void;
 }) {
   const fmt = fmtFor(locale);
-  const W = 640, L = 150, RH = 19, H = rows.length * RH + 6;
+  const W = useChartWidth(), L = 150, RH = 19, H = rows.length * RH + 6;
   const lo = Math.min(0, ...rows.map((r) => r.value)), hi = Math.max(0, ...rows.map((r) => r.value));
   const span = hi - lo || 1, inner = W - L - 100;
   const C = L + 46 + (inner * -lo) / span;
@@ -167,7 +180,7 @@ export function RangeBars({ rows, marks, locale, unit, onSelect }: {
   onSelect: (code: string) => void;
 }) {
   const fmt = fmtFor(locale);
-  const W = 640, L = 150, R = 60, RH = 19, T = 18, H = rows.length * RH + T + 4;
+  const W = useChartWidth(), L = 150, R = 60, RH = 19, T = 18, H = rows.length * RH + T + 4;
   const max = Math.max(...rows.map((r) => r.hi)) * 1.02 || 1;
   const sx = (v: number) => L + ((W - L - R) * v) / max;
   const raw = max / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s) => s >= raw) ?? raw;
@@ -207,7 +220,7 @@ export function Dumbbells({ rows, marks, unit, locale, nowLabel, futureLabel }: 
   futureLabel: string;
 }) {
   const fmt = fmtFor(locale);
-  const W = 640, L = 150, R = 60, RH = 19, T = 22, H = rows.length * RH + T + 4;
+  const W = useChartWidth(), L = 150, R = 60, RH = 19, T = 22, H = rows.length * RH + T + 4;
   const max = Math.max(...rows.map((r) => Math.max(r.now, r.future))) * 1.05 || 1;
   const sx = (v: number) => L + ((W - L - R) * v) / max;
   return (
@@ -236,7 +249,7 @@ export function ScoreGroups({ groups, series }: {
   groups: Array<{ id: string; label: string; color: string }>;
   series: Array<{ name: string; color: string; values: Record<string, number | undefined> }>;
 }) {
-  const W = 640, L = 150, R = 40, BH = 13, GAP = 12;
+  const W = useChartWidth(), L = 150, R = 40, BH = 13, GAP = 12;
   const GH = series.length * (BH + 3) + GAP, H = groups.length * GH + 22;
   const sx = (v: number) => L + ((W - L - R) * v) / 100;
   return (
@@ -283,7 +296,7 @@ export function Scatter({ points, xLabel, yLabel, marks, onSelect, locale, xDec,
   line?: { a: number; b: number } | null;
 }) {
   const fx = fmtFor(locale, xDec), fy = fmtFor(locale, yDec);
-  const W = 640, H = 340, L = 60, R = 20, T = 14, B = 40;
+  const W = useChartWidth(), H = 340, L = 60, R = 20, T = 14, B = 40;
   if (!points.length) return null;
   const xs = points.map((p) => p.x), ys = points.map((p) => p.y);
   const [x0, x1] = [Math.min(...xs), Math.max(...xs)], [y0, y1] = [Math.min(...ys), Math.max(...ys)];

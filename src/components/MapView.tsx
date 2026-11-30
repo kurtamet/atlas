@@ -163,6 +163,12 @@ export default function MapView(props: Props) {
         latest.current.onZoom(map.getZoom());
       });
       map.on("zoomend", () => latest.current.onZoom(map.getZoom()));
+      // phones: keep the attribution folded to its (i) button so it doesn't cover the map
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        const fold = () => container.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+        map.once("load", fold);
+        map.once("idle", fold);
+      }
       map.on("click", (e) => {
         if (map.getZoom() >= OBJECT_ZOOM) {
           const b = map.queryRenderedFeatures(e.point, { layers: ["buildings"] })[0];

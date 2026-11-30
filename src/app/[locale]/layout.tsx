@@ -5,10 +5,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Analytics from "@/components/Analytics";
 import { ORGANIZATION, SITE_NAME, SITE_URL, VERIFICATION, asLocale, ldJson, localeUrl } from "@/lib/seo/site";
 import "../concept.css";
 import "../app.css";
 import "../seo.css";
+import "../mobile.css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -71,6 +73,7 @@ export default async function LocaleLayout({
               <main>{children}</main>
               <Footer />
             </div>
+            <Analytics />
           </div>
         </NextIntlClientProvider>
       </body>

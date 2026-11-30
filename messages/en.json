@@ -19,7 +19,8 @@
     "about": "About",
     "comunas": "Comunas",
     "blog": "Blog",
-    "trialBadge": "3 days free"
+    "trialBadge": "3 days free",
+    "menu": "Menu"
   },
   "note": {
     "left": "BETA · Greater Santiago · official open data",
@@ -35,7 +36,8 @@
     "refunds": "Payments & refunds",
     "about": "About PROMETEO",
     "comunas": "Price per m² by comuna",
-    "blog": "Blog"
+    "blog": "Blog",
+    "cookies": "Cookies"
   },
   "explore": {
     "searchLabel": "Address, SII rol or criteria",
@@ -164,7 +166,9 @@
     "rankPct_C": "Higher than {pct}% of comunas",
     "rankPct_D": "Higher than {pct}% of zones",
     "method_QX00": "Average over families (climate, environment, daily life, safety & risks) of the percentiles of their real layers, oriented so that 100 is best. Prices, density and rain are left out.",
-    "reportHint": "Evaluating a property? Zoom in and tap a building: you get its free card and can order the full report."
+    "reportHint": "Evaluating a property? Zoom in and tap a building: you get its free card and can order the full report.",
+    "expand": "Expand card",
+    "collapse": "Collapse card"
   },
   "search": {
     "link": "Listing links will be analyzed in an upcoming version.",
@@ -907,5 +911,12 @@
     "trendsActive": "Free trial: full trends until {date}.",
     "faqQ": "Is there a free trial?",
     "faqA": "Yes. When you create your account you get {days} days with the whole service included: full AI reports (up to {n} a day), full Data and trends and data download. We do not ask for a card and nothing is charged when it ends. One trial per person and e-mail."
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "We use Google Analytics cookies to learn, in aggregate, how PROMETEO is used and improve it. No advertising. Do you accept them?",
+    "more": "Privacy",
+    "accept": "Accept",
+    "deny": "Decline"
   }
 }

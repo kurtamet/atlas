@@ -2,6 +2,7 @@
 import type { ProductId } from "@/lib/commerce/plans";
 import type { ReportInput } from "@/lib/report/input";
 import { LEGAL_VERSION } from "@/lib/legal/operator";
+import { track } from "@/lib/analytics";
 
 export type CheckoutError = "not_configured" | "failed";
 
@@ -15,6 +16,7 @@ export async function startCheckout(product: ProductId, locale: string, extra: {
     if (r.status === 503) return "not_configured";
     const j = (await r.json()) as { url?: string };
     if (!r.ok || !j.url) return "failed";
+    track("begin_checkout", { item_id: product, currency: "CLP" });
     window.location.assign(j.url);
     return null;
   } catch {

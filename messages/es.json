@@ -19,7 +19,8 @@
     "about": "Nosotros",
     "comunas": "Comunas",
     "blog": "Blog",
-    "trialBadge": "3 días gratis"
+    "trialBadge": "3 días gratis",
+    "menu": "Menú"
   },
   "note": {
     "left": "BETA · Gran Santiago · datos oficiales abiertos",
@@ -35,7 +36,8 @@
     "refunds": "Pagos y reembolsos",
     "about": "Sobre PROMETEO",
     "comunas": "Precio m² por comuna",
-    "blog": "Blog"
+    "blog": "Blog",
+    "cookies": "Cookies"
   },
   "explore": {
     "searchLabel": "Dirección, rol SII o criterio",
@@ -164,7 +166,9 @@
     "rankPct_C": "Más alto que el {pct}% de las comunas",
     "rankPct_D": "Más alto que el {pct}% de las zonas",
     "method_QX00": "Promedio por familias (clima, medio ambiente, vida cotidiana, seguridad y riesgos) de los percentiles de sus capas reales, orientados para que 100 sea mejor. No incluye precios, densidad ni lluvia.",
-    "reportHint": "¿Evalúas una propiedad? Haz zoom y toca un edificio: verás su ficha gratis y podrás pedir el informe completo."
+    "reportHint": "¿Evalúas una propiedad? Haz zoom y toca un edificio: verás su ficha gratis y podrás pedir el informe completo.",
+    "expand": "Ampliar ficha",
+    "collapse": "Reducir ficha"
   },
   "search": {
     "link": "Los enlaces de anuncios se analizarán en una próxima versión.",
@@ -907,5 +911,12 @@
     "trendsActive": "Prueba gratuita: tendencias completas hasta el {date}.",
     "faqQ": "¿Hay una prueba gratuita?",
     "faqA": "Sí. Al crear tu cuenta tienes {days} días con todo el servicio incluido: informes completos con IA (hasta {n} al día), Datos y tendencias completos y descarga de datos. No pedimos tarjeta y al terminar no se cobra nada. Es una prueba por persona y correo."
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "Usamos cookies analíticas de Google Analytics para saber, de forma agregada, cómo se usa PROMETEO y mejorarlo. Sin publicidad. ¿Las aceptas?",
+    "more": "Privacidad",
+    "accept": "Aceptar",
+    "deny": "Rechazar"
   }
 }

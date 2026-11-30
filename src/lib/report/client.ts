@@ -5,6 +5,7 @@
  */
 import type { ReportInput } from "./input.ts";
 import type { ReportAI } from "./schema.ts";
+import { track } from "@/lib/analytics";
 
 export interface StoredReport { input: ReportInput; ai?: ReportAI; source?: "claude" | "rules"; error?: string; savedId?: string | null }
 export const storageKey = (id: string) => `atlas-report:${id}`;
@@ -22,6 +23,7 @@ export function requestReport(input: ReportInput, locale: string): void {
   const id = Math.random().toString(36).slice(2, 10);
   const save = (r: StoredReport) => localStorage.setItem(storageKey(id), JSON.stringify(r));
   save({ input });
+  track("report_generate");
   window.open(`/${locale}/report?id=${id}`, "_blank");
   fetch("/api/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input }) })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status === 402 ? "payment" : r.status === 429 ? "trial_limit" : String(r.status)))))

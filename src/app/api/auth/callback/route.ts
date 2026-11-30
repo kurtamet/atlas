@@ -16,12 +16,20 @@ export async function GET(req: NextRequest) {
   const type = url.searchParams.get("type") as EmailOtpType | null;
   if (sb && code) {
     const { data, error } = await sb.auth.exchangeCodeForSession(code);
-    if (!error) { await welcome(data.user?.id, data.user?.email); return NextResponse.redirect(new URL(safeNext, url.origin)); }
+    if (!error) { await welcome(data.user?.id, data.user?.email); return NextResponse.redirect(landing(safeNext, url.origin, data.user?.created_at)); }
   } else if (sb && tokenHash && type) {
     const { data, error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type });
-    if (!error) { await welcome(data.user?.id, data.user?.email); return NextResponse.redirect(new URL(safeNext, url.origin)); }
+    if (!error) { await welcome(data.user?.id, data.user?.email); return NextResponse.redirect(landing(safeNext, url.origin, data.user?.created_at)); }
   }
   return NextResponse.redirect(new URL(`${safeNext}${safeNext.includes("?") ? "&" : "?"}auth=failed`, url.origin));
+}
+
+/** where to land after sign-in, marked ?signin=new|back so analytics can count sign-ups (no personal data) */
+function landing(next: string, origin: string, createdAt?: string): URL {
+  const u = new URL(next, origin);
+  const fresh = createdAt ? Date.now() - Date.parse(createdAt) < 15 * 60_000 : false;
+  u.searchParams.set("signin", fresh ? "new" : "back");
+  return u;
 }
 
 /** first steps after a verified sign-in: guest purchases move in, then the free trial starts (once per e-mail, never after a plan or pack) */
