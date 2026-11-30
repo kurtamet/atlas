@@ -5,7 +5,8 @@
  * Google receives cookieless, anonymous pings only. Events never carry personal data
  * (no e-mail, no address, no rol): just what kind of thing happened and the comuna.
  */
-export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
+/** GA4 web stream "prometeo.land" (public measurement id; an env value overrides it, empty string disables) */
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-4BK8HVW503";
 
 export const CONSENT_KEY = "pm-consent";
 export type ConsentChoice = "granted" | "denied";
