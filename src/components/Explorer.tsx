@@ -14,6 +14,9 @@ import { ReportInfoButton } from "./commerce/ReportInfo";
 import ObjectCard from "./ObjectCard";
 import { COMPOSITE_ID, addComposite, getMetric } from "@/lib/layers/composite";
 import AreaModal from "./AreaModal";
+import { track } from "@/lib/analytics";
+
+const isPhone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
 
 const MapView = dynamic(() => import("./MapView"), { ssr: false });
 
@@ -66,6 +69,13 @@ export default function Explorer() {
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [layersOpen, setLayersOpen] = useState(true);
+  // phones: the selection opens as a bottom sheet, half height until expanded
+  const [sheetFull, setSheetFull] = useState(false);
+
+  // phones start with the layer list folded so the map is visible
+  useEffect(() => {
+    if (isPhone()) queueMicrotask(() => setLayersOpen(false));
+  }, []);
 
   useEffect(() => {
     const load = (f: string) => fetch(`/data/${f}`).then((r) => r.json());
@@ -166,6 +176,10 @@ export default function Explorer() {
       setSelection({ kind: "area", level, id: String(props.id), zone, comuna: comunaByCode.get(String(props.comuna)), address, object });
     }
     setAreaOpen(false);
+    setSheetFull(false);
+    if (isPhone()) setLayersOpen(false);
+    if (object) track("object_open", { level, comuna: String(level === "C" ? props.name : comunaByCode.get(String(props.comuna))?.properties.name ?? ""), via: address ? "search" : "map" });
+    else track("area_open", { level, comuna: String(level === "C" ? props.name : comunaByCode.get(String(props.comuna))?.properties.name ?? "") });
   }
 
   /** open the object card for a point (building click or geocoded address) */
@@ -195,6 +209,7 @@ export default function Explorer() {
     setMessage(null);
     const names = comunas?.features.map((f) => String(f.properties.name)) ?? [];
     const parsed = parseQuery(text, names);
+    if (parsed.kind !== "empty") track("search", { kind: parsed.kind });
     switch (parsed.kind) {
       case "empty":
         return;
@@ -411,7 +426,8 @@ export default function Explorer() {
       </div>
 
       {selection && (
-        <aside className="at-drawer" aria-label={t("drawer.label")} aria-live="polite">
+        <aside className={`at-drawer${sheetFull ? " is-full" : ""}`} aria-label={t("drawer.label")} aria-live="polite">
+          <button type="button" className="at-sheet-handle" aria-label={sheetFull ? t("drawer.collapse") : t("drawer.expand")} aria-expanded={sheetFull} onClick={() => setSheetFull((v) => !v)}><span /></button>
           <div className="at-drawer-top">
             <span className="at-eyebrow">
               {selection.kind === "matches" ? t("drawer.matches") : selection.object ? t("object.eyebrow") : selection.address ? t("drawer.address") : selection.level === "D" ? t("drawer.zone") : t("drawer.territory")}
@@ -449,7 +465,7 @@ export default function Explorer() {
               ) : (
                 <>
                   <AreaSummary zone={selection.zone} comuna={selection.comuna} metricId={metricId} zones={zones} comunas={comunas} locale={locale} />
-                  <button type="button" className="at-primary at-more" onClick={() => setAreaOpen(true)}>{t("drawer.more")}</button>
+                  <button type="button" className="at-primary at-more" onClick={() => { setAreaOpen(true); track("area_full", {}); }}>{t("drawer.more")}</button>
                   <p className="pm-area-hint">{t("drawer.reportHint")} <ReportInfoButton /></p>
                 </>
               )}

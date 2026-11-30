@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Modal from "./Modal";
@@ -10,6 +10,7 @@ import { useMe, refreshMe } from "@/lib/access";
 import { requestReport } from "@/lib/report/client";
 import { PACKS, PLANS, RETAIL_CLP, formatClp, perReport } from "@/lib/commerce/plans";
 import type { ReportInput } from "@/lib/report/input";
+import { track } from "@/lib/analytics";
 
 /**
  * The step between "get the full report" and the report: uses what the user already has
@@ -25,6 +26,7 @@ export default function BuyReport({ title, makeInput, onClose, unitSlot }: { tit
   const [missing, setMissing] = useState(false);
   const fmt = (n: number) => formatClp(n, locale);
   const bestPack = PACKS[0];
+  useEffect(() => track("buy_dialog_open"), []);
   const cheapestPlan = PLANS[0];
 
   const generate = () => {

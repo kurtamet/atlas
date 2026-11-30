@@ -165,6 +165,7 @@ const es: Record<LegalDoc, LegalText> = {
             "Stripe (procesamiento de pagos);",
             "Supabase (base de datos y autenticación);",
             "Vercel (alojamiento del sitio);",
+            "Google Analytics (estadísticas de uso del sitio, solo si las aceptas);",
             "el proveedor de envío de correos transaccionales;",
             "Anthropic (redacción del texto de los informes, sin datos de contacto).",
           ],
@@ -191,7 +192,7 @@ const es: Record<LegalDoc, LegalText> = {
       {
         h: "8. Cookies y almacenamiento local",
         p: [
-          "Usamos solo cookies y almacenamiento local necesarios para el funcionamiento: mantener tu sesión iniciada, recordar el idioma y controlar el período de prueba de «Datos y tendencias». No usamos cookies de publicidad ni de seguimiento de terceros. Puedes borrarlas desde tu navegador, aunque algunas funciones podrían dejar de funcionar.",
+          "Usamos solo cookies y almacenamiento local necesarios para el funcionamiento: mantener tu sesión iniciada, recordar el idioma y controlar el período de prueba de «Datos y tendencias». Además, solo si lo aceptas en el aviso de cookies, usamos Google Analytics para medir de forma agregada cómo se usa el sitio (páginas visitadas, búsquedas, fichas abiertas, compras) y mejorarlo; Google puede tratar estos datos fuera de Chile. Si lo rechazas, no se instalan cookies analíticas y Google solo recibe señales anónimas sin cookies. Puedes cambiar tu decisión en cualquier momento con el enlace «Cookies» al pie del sitio. No usamos cookies de publicidad. Puedes borrar las cookies desde tu navegador, aunque algunas funciones podrían dejar de funcionar.",
         ],
       },
       {
@@ -425,6 +426,7 @@ const en: Record<LegalDoc, LegalText> = {
             "Stripe (payment processing);",
             "Supabase (database and authentication);",
             "Vercel (site hosting);",
+            "Google Analytics (site usage statistics, only if you accept them);",
             "our transactional e-mail provider;",
             "Anthropic (drafting report text, without contact data).",
           ],
@@ -451,7 +453,7 @@ const en: Record<LegalDoc, LegalText> = {
       {
         h: "8. Cookies and local storage",
         p: [
-          "We only use cookies and local storage needed for the site to work: keeping you signed in, remembering your language and tracking the “Data & trends” trial period. We use no advertising or third-party tracking cookies. You can delete them in your browser, though some features may stop working.",
+          "We only use cookies and local storage needed for the site to work: keeping you signed in, remembering your language and tracking the “Data & trends” trial period. In addition, only if you accept it in the cookie notice, we use Google Analytics to measure in aggregate how the site is used (pages visited, searches, cards opened, purchases) and improve it; Google may process this data outside Chile. If you decline, no analytics cookies are set and Google only receives anonymous cookieless signals. You can change your choice at any time with the “Cookies” link in the site footer. We use no advertising cookies. You can delete cookies in your browser, though some features may stop working.",
         ],
       },
       {

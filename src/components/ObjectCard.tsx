@@ -9,6 +9,7 @@ import UnitPicker from "./UnitPicker";
 import BuyReport from "./commerce/BuyReport";
 import { ReportInfoButton } from "./commerce/ReportInfo";
 import type { AreaCollection } from "@/lib/geo";
+import { track } from "@/lib/analytics";
 import { pointFacts, observations, type PointFacts, type PoisFile, type HazardsFile, type Observation, type LngLat } from "@/lib/object/facts";
 
 /** object context files are loaded once, on the first object card */
@@ -181,7 +182,7 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
                 .map((g) => `${t(`g_${g}`)} ${facts!.minutes[g]! > 60 ? ">60" : `~${facts!.minutes[g]}`} min`).join(" · ")}
             </p>
           </div>
-          <button type="button" className="at-secondary at-more" onClick={() => setOpen(true)}>{t("more")}</button>
+          <button type="button" className="at-secondary at-more" onClick={() => { setOpen(true); track("object_full"); }}>{t("more")}</button>
           <div className="at-teaser">
             <strong>{hidden > 0 ? t("teaserMore", { n: hidden }) : t("teaserTitle")}</strong>
             <p className="pm-teaser-line">{unit && valuation(typePrices, kind, where, unit.m2)?.estimate ? t("unit.teaserValue", { unit: unitLabel(unit.dir) }) : t("teaserLine")}</p>

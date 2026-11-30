@@ -2,9 +2,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { currentAccount, userClient } from "@/lib/supabase/server";
 import SignIn from "@/components/account/SignIn";
-import { stripe, stripeConfigured } from "@/lib/commerce/stripe";
+import { amountOf, stripe, stripeConfigured } from "@/lib/commerce/stripe";
 import { planById } from "@/lib/commerce/plans";
 import { saveProfile } from "./actions";
+import { TrackOnce } from "@/components/Analytics";
 import { pageMeta } from "@/lib/seo/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -32,6 +33,7 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
         <p className="at-eyebrow">{t("eyebrow")}</p>
         <h1>{t("title")}</h1>
         {bought ? <p className="ac-ok">{a("boughtGuest", { email: bought.email ?? "" })}</p> : <p className="at-lead">{t("lead")}</p>}
+        {bought && <TrackOnce name="purchase" params={purchaseParams(checkout!, bought.product)} />}
         <SignIn failed={auth === "failed"} email={bought?.email ?? undefined} />
       </section>
     );
@@ -48,6 +50,7 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
       <p className="at-eyebrow">{t("eyebrow")}</p>
       <h1>{a("hello", { email: account.user.email ?? "" })}</h1>
       {(bought || changed) && <p className="ac-ok">{a(changed ? "planChanged" : "bought")}</p>}
+      {bought && <TrackOnce name="purchase" params={purchaseParams(checkout!, bought.product)} />}
       <div className="ac-tiles">
         <div>
           <b>{account.role === "admin" ? a("planAdmin") : account.plan ? a(`plan_${account.plan}`) : a("planFree")}</b>
@@ -105,13 +108,20 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
   );
 }
 
+/** analytics "purchase": the Checkout session id is the transaction id, so a reload is not counted twice */
+function purchaseParams(session: string, product: string) {
+  let value: number | undefined;
+  try { value = amountOf(product as Parameters<typeof amountOf>[0]); } catch { value = undefined; }
+  return { transaction_id: session, item_id: product, value, currency: "CLP" };
+}
+
 /** fulfils the Checkout session the user just came back from; returns its e-mail, or null */
-async function applyCheckout(id: string): Promise<{ email: string | null } | null> {
+async function applyCheckout(id: string): Promise<{ email: string | null; product: string } | null> {
   try {
     const { fulfillSession } = await import("@/lib/commerce/stripe");
     const session = await stripe().checkout.sessions.retrieve(id);
     const f = await fulfillSession(session);
-    return f ? { email: f.email } : null;
+    return f ? { email: f.email, product: f.product } : null;
   } catch (e) {
     console.error("account: checkout apply failed", e);
     return null;

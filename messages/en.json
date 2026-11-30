@@ -18,7 +18,8 @@
     "credits": "{n} reports",
     "about": "About",
     "comunas": "Comunas",
-    "blog": "Blog"
+    "blog": "Blog",
+    "menu": "Menu"
   },
   "note": {
     "left": "BETA · Greater Santiago · official open data",
@@ -34,7 +35,8 @@
     "refunds": "Payments & refunds",
     "about": "About PROMETEO",
     "comunas": "Price per m² by comuna",
-    "blog": "Blog"
+    "blog": "Blog",
+    "cookies": "Cookies"
   },
   "explore": {
     "searchLabel": "Address, SII rol or criteria",
@@ -163,7 +165,9 @@
     "rankPct_C": "Higher than {pct}% of comunas",
     "rankPct_D": "Higher than {pct}% of zones",
     "method_QX00": "Average over families (climate, environment, daily life, safety & risks) of the percentiles of their real layers, oriented so that 100 is best. Prices, density and rain are left out.",
-    "reportHint": "Evaluating a property? Zoom in and tap a building: you get its free card and can order the full report."
+    "reportHint": "Evaluating a property? Zoom in and tap a building: you get its free card and can order the full report.",
+    "expand": "Expand card",
+    "collapse": "Collapse card"
   },
   "search": {
     "link": "Listing links will be analyzed in an upcoming version.",
@@ -873,5 +877,12 @@
     "consentSingle": "I accept the <terms>Terms of Use</terms>, the <privacy>Privacy Policy</privacy> and the <refunds>Payments and Refunds Policy</refunds>. I understand the report is delivered immediately and that, once delivered, the right of withdrawal does not apply.",
     "consentPlans": "I accept the <terms>Terms of Use</terms>, the <privacy>Privacy Policy</privacy> and the <refunds>Payments and Refunds Policy</refunds>. I understand subscriptions renew every month until I cancel.",
     "consentRequired": "Tick the box to continue."
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "We use Google Analytics cookies to learn, in aggregate, how PROMETEO is used and improve it. No advertising. Do you accept them?",
+    "more": "Privacy",
+    "accept": "Accept",
+    "deny": "Decline"
   }
 }
