@@ -48,6 +48,8 @@ begin
   return until;
 end $$;
 revoke all on function public.start_trial(uuid) from public, anon, authenticated;
+grant execute on function public.start_trial(uuid) to service_role;
+grant all on public.trial_claims to service_role;
 
 -- reports may be paid by the trial
 alter table public.reports drop constraint if exists reports_paid_with_check;
