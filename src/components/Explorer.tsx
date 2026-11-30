@@ -162,6 +162,25 @@ export default function Explorer() {
   const comunaByCode = useMemo(() => new Map(comunas?.features.map((f) => [String(f.properties.code), f]) ?? []), [comunas]);
   const fly = (c: Omit<MapCommand, "seq">) => setCommand((prev) => ({ ...c, seq: (prev?.seq ?? 0) + 1 }));
 
+  /** phones: a tap on the map first closes what covers it (card sheet, open layer list), like a map app */
+  function phoneDismiss(): boolean {
+    if (!isPhone()) return false;
+    if (selection) { setSelection(null); setMarker(null); return true; }
+    if (layersOpen) { setLayersOpen(false); return true; }
+    return false;
+  }
+
+  // phones: drag the sheet's handle down to fold or close it, up to expand it
+  const drag = useRef<number | null>(null);
+  const onSheetTouchStart = (e: React.TouchEvent) => { drag.current = e.touches[0].clientY; };
+  const onSheetTouchEnd = (e: React.TouchEvent) => {
+    if (drag.current === null) return;
+    const dy = e.changedTouches[0].clientY - drag.current;
+    drag.current = null;
+    if (dy > 50) { if (sheetFull) setSheetFull(false); else { setSelection(null); setMarker(null); } }
+    else if (dy < -40) setSheetFull(true);
+  };
+
   function chooseFamily(f: FamilyId | "composite") {
     setFamily(f);
     setMetricId(f === "composite" ? COMPOSITE_ID : metricsOfFamily(f)[0].id);
@@ -307,6 +326,8 @@ export default function Explorer() {
 
   async function onSearch(e: React.FormEvent) {
     e.preventDefault();
+    // phones: close the keyboard so the page doesn't stay scrolled up under it
+    if (isPhone()) (document.activeElement as HTMLElement | null)?.blur();
     await runSearch(query);
   }
 
@@ -386,6 +407,7 @@ export default function Explorer() {
           marker={marker}
           command={command}
           onZoom={setZoom}
+          onTap={phoneDismiss}
           onPick={(level, props) => {
             setMarker(null);
             selectArea(level as "C" | "D", props);
@@ -427,12 +449,14 @@ export default function Explorer() {
 
       {selection && (
         <aside className={`at-drawer${sheetFull ? " is-full" : ""}`} aria-label={t("drawer.label")} aria-live="polite">
+          <div className="at-sheet-head" onTouchStart={onSheetTouchStart} onTouchEnd={onSheetTouchEnd}>
           <button type="button" className="at-sheet-handle" aria-label={sheetFull ? t("drawer.collapse") : t("drawer.expand")} aria-expanded={sheetFull} onClick={() => setSheetFull((v) => !v)}><span /></button>
           <div className="at-drawer-top">
             <span className="at-eyebrow">
               {selection.kind === "matches" ? t("drawer.matches") : selection.object ? t("object.eyebrow") : selection.address ? t("drawer.address") : selection.level === "D" ? t("drawer.zone") : t("drawer.territory")}
             </span>
             <button type="button" className="at-close" aria-label={t("drawer.close")} onClick={() => { setSelection(null); setMarker(null); }}>×</button>
+          </div>
           </div>
           {selection.kind === "matches" ? (
             <Matches selection={selection} onPick={(code) => {

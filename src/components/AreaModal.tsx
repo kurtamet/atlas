@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import Portal from "./Portal";
 
 /** full detail of a comuna/zone (every layer, method notes) in the same large sheet as the object */
 export default function AreaModal({ title, subtitle, onClose, children }: { title: string; subtitle: string; onClose: () => void; children: ReactNode }) {
@@ -12,6 +13,7 @@ export default function AreaModal({ title, subtitle, onClose, children }: { titl
     return () => { window.removeEventListener("keydown", k); document.body.style.overflow = ""; };
   }, [onClose]);
   return (
+    <Portal>
     <div className="at-report-overlay" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
       <div className="at-report at-area-report" onClick={(e) => e.stopPropagation()}>
         <div className="at-report-head">
@@ -27,5 +29,6 @@ export default function AreaModal({ title, subtitle, onClose, children }: { titl
         <div className="at-area-body">{children}</div>
       </div>
     </div>
+    </Portal>
   );
 }
