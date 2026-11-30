@@ -24,7 +24,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: t("title"), template: `%s · ${SITE_NAME}` },
     description: t("description"),
     applicationName: SITE_NAME,
-    icons: { icon: "/favicon.ico", apple: "/icon.png" },
+    icons: {
+      icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      ],
+      apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+    },
+    manifest: "/manifest.webmanifest",
     openGraph: { siteName: SITE_NAME, type: "website", locale: asLocale(locale) === "en" ? "en_US" : "es_CL" },
     twitter: { card: "summary_large_image" },
     verification: {
