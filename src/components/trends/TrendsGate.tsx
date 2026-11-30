@@ -4,6 +4,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import TrendsView from "./TrendsView";
 import { PLANS, formatClp } from "@/lib/commerce/plans";
+import { useMe } from "@/lib/access";
+import { TRIAL_DAYS } from "@/lib/commerce/trial";
 
 interface Status { plan: boolean; previewEndsAt: string | null; previewUsed: boolean }
 
@@ -14,6 +16,11 @@ interface Status { plan: boolean; previewEndsAt: string | null; previewUsed: boo
  */
 export default function TrendsGate() {
   const t = useTranslations("trendsGate");
+  const tr = useTranslations("trial");
+  const { me } = useMe();
+  // the free trial is offered to visitors without an account (and to accounts that never started one)
+  const offerTrial = Boolean(me && me.configured && (!me.email || me.trialEligible));
+  const trialHref = "/account";
   const locale = useLocale();
   const [st, setSt] = useState<Status | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -44,16 +51,24 @@ export default function TrendsGate() {
   const from = formatClp(PLANS[0].clp, locale);
   return (
     <>
+      {st.plan && me?.trialActive && !me.plan && (
+        <div className="tg-bar tg-trial" role="status">
+          <span><b>{tr("trendsActive", { date: new Date(me.trialUntil!).toLocaleDateString(locale === "en" ? "en-US" : "es-CL", { day: "numeric", month: "short" }) })}</b></span>
+          <Link href="/pricing" className="at-secondary">{t("plans", { from })}</Link>
+        </div>
+      )}
       {!st.plan && ends && (
         <div className="tg-bar" role="status">
-          <span><b className="tg-clock">{mmss}</b> {t("previewOn")}</span>
+          <span><b className="tg-clock">{mmss}</b> {t("previewOn")}{offerTrial && <> <Link href={trialHref}>{tr("trendsPreview", { days: TRIAL_DAYS })}</Link></>}</span>
           <Link href="/pricing" className="at-secondary">{t("plans", { from })}</Link>
         </div>
       )}
       {!st.plan && st.previewUsed && (
         <div className="tg-bar tg-ended" role="status">
-          <span><b>{t("endedTitle")}</b> {t("endedText", { from })}</span>
-          <Link href="/pricing" className="at-primary">{t("subscribe")}</Link>
+          <span><b>{t("endedTitle")}</b> {offerTrial ? tr("trendsEnded", { days: TRIAL_DAYS }) : t("endedText", { from })}</span>
+          {offerTrial
+            ? <span className="pm-cta-row"><Link href={trialHref} className="at-primary">{tr(me?.email ? "activate" : "cta")}</Link><Link href="/pricing" className="at-secondary">{t("subscribe")}</Link></span>
+            : <Link href="/pricing" className="at-primary">{t("subscribe")}</Link>}
         </div>
       )}
       <TrendsView key={round} />

@@ -2,6 +2,7 @@
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useMe } from "@/lib/access";
+import { trialDaysLeft, trialHoursLeft } from "@/lib/commerce/trial";
 
 const NAV = [
   { href: "/", key: "explore" },
@@ -35,6 +36,8 @@ export default function Header() {
         <Link href="/account" className="at-account" aria-current={pathname === "/account" ? "page" : undefined}>
           <span className="at-account-label">{me && !me.email && me.configured ? t("nav.signIn") : t("nav.account")}</span>
           {me?.email && (me.plan || me.credits > 0) && <span className="pm-chip">{me.plan ? t(`nav.plan_${me.plan}`) : t("nav.credits", { n: me.credits })}</span>}
+          {me?.email && !me.plan && me.trialActive && <span className="pm-chip pm-chip-trial">{trialHoursLeft(me.trialUntil) < 24 ? t("trial.chipHours", { n: trialHoursLeft(me.trialUntil) }) : t("trial.chipDays", { n: trialDaysLeft(me.trialUntil) })}</span>}
+          {me && !me.email && me.configured && <span className="pm-chip pm-chip-trial">{t("nav.trialBadge")}</span>}
         </Link>
       </header>
       <div className="at-note">

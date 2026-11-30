@@ -38,3 +38,27 @@ describe("trends preview cookie", () => {
     expect(readStart("garbage")).toBeNull();
   });
 });
+
+import { santiagoDayStart, normalizeEmail, trialDaysLeft, TRIAL_DAYS, TRIAL_DAILY_REPORTS } from "./trial";
+describe("trial", () => {
+  it("has the agreed terms", () => {
+    expect(TRIAL_DAYS).toBe(3);
+    expect(TRIAL_DAILY_REPORTS).toBe(10);
+  });
+  it("counts the day in Santiago time", () => {
+    // 2026-12-01 02:00 UTC is still 30 Nov in Santiago (UTC-3 in summer)
+    expect(santiagoDayStart(new Date("2026-12-01T02:00:00Z")).toISOString()).toBe("2026-11-30T03:00:00.000Z");
+    // winter time (UTC-4)
+    expect(santiagoDayStart(new Date("2026-07-10T15:30:00Z")).toISOString()).toBe("2026-07-10T04:00:00.000Z");
+  });
+  it("normalises e-mails so one person gets one trial", () => {
+    expect(normalizeEmail(" Ana.Perez+promo@GMAIL.com")).toBe("anaperez@gmail.com");
+    expect(normalizeEmail("ana.perez+x@empresa.cl")).toBe("ana.perez@empresa.cl");
+  });
+  it("rounds days left up", () => {
+    const now = Date.parse("2026-11-30T12:00:00Z");
+    expect(trialDaysLeft("2026-12-02T13:00:00Z", now)).toBe(3);
+    expect(trialDaysLeft("2026-11-30T11:00:00Z", now)).toBe(0);
+    expect(trialDaysLeft(null, now)).toBe(0);
+  });
+});

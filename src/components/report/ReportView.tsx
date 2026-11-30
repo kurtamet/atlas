@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import ReportDocument from "./ReportDocument";
 import { readReport, storageKey, type StoredReport } from "@/lib/report/client";
 import { useMe } from "@/lib/access";
+import { TRIAL_DAILY_REPORTS } from "@/lib/commerce/trial";
 
 /**
  * Report tab. Four ways in: a generation started in the map tab (?id, via localStorage),
@@ -14,6 +15,7 @@ import { useMe } from "@/lib/access";
 export default function ReportView() {
   const d = useTranslations("reportDoc");
   const b = useTranslations("buy");
+  const tr = useTranslations("trial");
   const locale = useLocale();
   const { me } = useMe();
   const [rep, setRep] = useState<StoredReport | null | undefined>(undefined);
@@ -83,8 +85,8 @@ export default function ReportView() {
 
   if (rep === undefined) return <div className="rd-wrap"><div className="rd-wait"><div className="rd-spinner" /></div></div>;
   if (rep === null) return <section className="at-page"><h1>{d("notFound")}</h1><p className="at-lead">{d(mode === "local" ? "notFoundText" : "notFoundLink")}</p></section>;
-  const payment = rep.error === "payment";
-  const waitText = rep.error ? (payment ? b("paymentRequired") : mode === "order" ? b("orderFailed") : d("failedText")) : mode === "order" ? b("orderGenerating") : d("generatingText");
+  const payment = rep.error === "payment" || rep.error === "trial_limit";
+  const waitText = rep.error ? (rep.error === "trial_limit" ? tr("dailyLimit", { n: TRIAL_DAILY_REPORTS }) : payment ? b("paymentRequired") : mode === "order" ? b("orderFailed") : d("failedText")) : mode === "order" ? b("orderGenerating") : d("generatingText");
   const ready = Boolean(rep.ai && rep.source);
   return (
     <div className="rd-wrap">

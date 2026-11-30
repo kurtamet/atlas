@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
-import { adminClient, userClient } from "@/lib/supabase/server";
+import { adminClient, startTrial, userClient } from "@/lib/supabase/server";
 
 /**
  * Magic-link landing: turn the one-time code (PKCE, same browser) or token_hash (works in any browser,
@@ -16,12 +16,18 @@ export async function GET(req: NextRequest) {
   const type = url.searchParams.get("type") as EmailOtpType | null;
   if (sb && code) {
     const { data, error } = await sb.auth.exchangeCodeForSession(code);
-    if (!error) { await claimGuestPurchases(data.user?.id, data.user?.email); return NextResponse.redirect(new URL(safeNext, url.origin)); }
+    if (!error) { await welcome(data.user?.id, data.user?.email); return NextResponse.redirect(new URL(safeNext, url.origin)); }
   } else if (sb && tokenHash && type) {
     const { data, error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type });
-    if (!error) { await claimGuestPurchases(data.user?.id, data.user?.email); return NextResponse.redirect(new URL(safeNext, url.origin)); }
+    if (!error) { await welcome(data.user?.id, data.user?.email); return NextResponse.redirect(new URL(safeNext, url.origin)); }
   }
   return NextResponse.redirect(new URL(`${safeNext}${safeNext.includes("?") ? "&" : "?"}auth=failed`, url.origin));
+}
+
+/** first steps after a verified sign-in: guest purchases move in, then the free trial starts (once per e-mail, never after a plan or pack) */
+async function welcome(userId?: string, email?: string | null) {
+  await claimGuestPurchases(userId, email);
+  if (userId) await startTrial(userId);
 }
 
 /** reports bought without an account with this (now verified) e-mail move into the account */

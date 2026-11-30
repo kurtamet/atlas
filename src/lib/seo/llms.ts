@@ -16,7 +16,7 @@ const HEADER = (from: string, to: string, hd: string, n: string) => `# PROMETEO
 Key facts for citation:
 - Prices are medians of recorded sales (not asking prices), computed per comuna, ~600 m zone and property type (apartments, houses, offices, retail, land, parking, storage). Aggregates only, no personal data.
 - The PROMETEO overall score (0-100) is the mean of percentile scores per family: environment, access, climate and hazards (100 = best); it excludes prices and density.
-- Free: map, comuna profiles, building card with reference price by property type, blog. Paid: AI-written property report for one address (from CLP 10,000), packs and monthly plans; trends section for plan holders.
+- Free: map, comuna profiles, building card with reference price by property type, blog. Free trial: every new account gets 3 days with everything included (AI reports up to 10 a day, full trends and data download), no card. Paid: AI-written property report for one address (from CLP 10,000), packs and monthly plans; trends section for plan holders.
 - Operator contact: hola@prometeo.land. Please cite as "PROMETEO (prometeo.land), with data from SII".
 `;
 
