@@ -7,11 +7,13 @@ import { startCheckout, type CheckoutError } from "./checkout";
 import { ReportInfoButton } from "./ReportInfo";
 import Consent from "./Consent";
 import { useMe } from "@/lib/access";
+import { TRIAL_DAYS, TRIAL_DAILY_REPORTS } from "@/lib/commerce/trial";
 
-const FAQ = ["account", "cancel", "unused", "single", "pay", "data"] as const;
+const FAQ = ["trial", "account", "cancel", "unused", "single", "pay", "data"] as const;
 
 export default function Pricing() {
   const t = useTranslations("pricing");
+  const tr = useTranslations("trial");
   const locale = useLocale();
   const { me } = useMe();
   const [busy, setBusy] = useState<ProductId | null>(null);
@@ -37,6 +39,29 @@ export default function Pricing() {
       <h1>{t("title")}</h1>
       <p className="at-lead">{t("lead")}</p>
       {err && <p className="ac-error">{t(`err_${err}`)}</p>}
+      {me && !me.plan && me.role !== "admin" && (me.trialActive ? (
+        <div className="pm-trial pr-trial" id="trial">
+          <div>
+            <span className="pm-trial-badge">{tr("eyebrow")}</span>
+            <h2>{tr("active", { date: new Date(me.trialUntil!).toLocaleDateString(locale === "en" ? "en-US" : "es-CL", { day: "numeric", month: "short" }) })}</h2>
+            <p>{tr("activeText", { left: me.trialReportsLeft, n: TRIAL_DAILY_REPORTS })}</p>
+          </div>
+          <Link href="/" className="at-primary">{t("singleCta")}</Link>
+        </div>
+      ) : !me.email || me.trialEligible ? (
+        <div className="pm-trial pr-trial" id="trial">
+          <div>
+            <span className="pm-trial-badge">{tr("badge")}</span>
+            <h2>{tr("headline", { days: TRIAL_DAYS })}</h2>
+            <p>{tr("pitch", { days: TRIAL_DAYS, n: TRIAL_DAILY_REPORTS })}</p>
+            <p className="pm-fine">{tr("fine")}</p>
+          </div>
+          <div>
+            <ul className="pm-checks">{tr("points", { n: TRIAL_DAILY_REPORTS }).split("|").map((x) => <li key={x}>{x}</li>)}</ul>
+            <Link href="/account" className="at-primary pm-block">{me.email ? tr("activate") : tr("cta")}</Link>
+          </div>
+        </div>
+      ) : null)}
       <div id="pr-consent"><Consent kind="plans" checked={agreed} missing={missing} onChange={setAgreed} className="pr-consent" /></div>
 
       <h2 className="pr-h">{t("plansTitle")}</h2>
@@ -106,8 +131,8 @@ export default function Pricing() {
           <h2 className="pr-h">{t("faqTitle")}</h2>
           {FAQ.map((k) => (
             <details key={k}>
-              <summary>{t(`q_${k}`)}</summary>
-              <p>{t(`a_${k}`)}</p>
+              <summary>{k === "trial" ? tr("faqQ") : t(`q_${k}`)}</summary>
+              <p>{k === "trial" ? tr("faqA", { days: TRIAL_DAYS, n: TRIAL_DAILY_REPORTS }) : t(`a_${k}`)}</p>
             </details>
           ))}
         </div>

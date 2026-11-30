@@ -7,6 +7,7 @@ import { comunaCopy } from "@/lib/seo/comuna-copy";
 import { asLocale, ldJson, localeUrl, pageMeta, SITE_URL } from "@/lib/seo/site";
 import { fmt } from "@/lib/seo/format";
 import { POSTS } from "@/content/blog";
+import TrialCta from "@/components/commerce/TrialCta";
 
 export const dynamicParams = false;
 
@@ -109,6 +110,7 @@ export default async function ComunaPage({ params }: { params: Promise<{ locale:
         <Link href={`/?q=${encodeURIComponent(p.name)}`} className="at-primary">{es ? `Ver ${p.name} en el mapa` : `See ${p.name} on the map`}</Link>
         <Link href="/pricing" className="at-secondary">{es ? "Informe de una dirección" : "Report for an address"}</Link>
       </div>
+      <TrialCta />
 
       {c.sections.map((s) => (
         <section className="sx-section" key={s.id} id={s.id}>
