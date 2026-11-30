@@ -19,9 +19,14 @@ export interface Me {
   credits: number;
   /** the next report is already paid for (plan allowance, credit or admin) */
   canReport: boolean;
+  /** free trial: end (or null), running now, AI reports left today, may still start one */
+  trialUntil: string | null;
+  trialActive: boolean;
+  trialReportsLeft: number;
+  trialEligible: boolean;
 }
 
-const ANON: Me = { configured: false, email: null, role: null, subscriber: false, plan: null, subscriptionEnd: null, planReportsLeft: 0, credits: 0, canReport: false };
+const ANON: Me = { configured: false, email: null, role: null, subscriber: false, plan: null, subscriptionEnd: null, planReportsLeft: 0, credits: 0, canReport: false, trialUntil: null, trialActive: false, trialReportsLeft: 0, trialEligible: false };
 const KEY = "atlas-preview-subscriber";
 let me: Me | null = null;
 let pending: Promise<void> | null = null;

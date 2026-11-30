@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useMe } from "@/lib/access";
+import { trialDaysLeft, trialHoursLeft } from "@/lib/commerce/trial";
 
 const NAV = [
   { href: "/", key: "explore" },
@@ -51,6 +52,8 @@ export default function Header() {
           <svg className="at-account-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
           <span className="at-account-label">{accountLabel}</span>
           {me?.email && (me.plan || me.credits > 0) && <span className="pm-chip">{me.plan ? t(`nav.plan_${me.plan}`) : t("nav.credits", { n: me.credits })}</span>}
+          {me?.email && !me.plan && me.trialActive && <span className="pm-chip pm-chip-trial">{trialHoursLeft(me.trialUntil) < 24 ? t("trial.chipHours", { n: trialHoursLeft(me.trialUntil) }) : t("trial.chipDays", { n: trialDaysLeft(me.trialUntil) })}</span>}
+          {me && !me.email && me.configured && <span className="pm-chip pm-chip-trial">{t("nav.trialBadge")}</span>}
         </Link>
         <button type="button" className="at-burger" aria-expanded={open} aria-controls="at-menu" aria-label={t("nav.menu")} onClick={() => setOpen((o) => !o)}>
           <span /><span /><span />

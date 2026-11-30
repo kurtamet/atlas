@@ -11,6 +11,8 @@ import { requestReport } from "@/lib/report/client";
 import { PACKS, PLANS, RETAIL_CLP, formatClp, perReport } from "@/lib/commerce/plans";
 import type { ReportInput } from "@/lib/report/input";
 import { track } from "@/lib/analytics";
+import SignIn from "@/components/account/SignIn";
+import { TRIAL_DAYS, TRIAL_DAILY_REPORTS } from "@/lib/commerce/trial";
 
 /**
  * The step between "get the full report" and the report: uses what the user already has
@@ -18,6 +20,10 @@ import { track } from "@/lib/analytics";
  */
 export default function BuyReport({ title, makeInput, onClose, unitSlot }: { title: string; makeInput: () => ReportInput | null; onClose: () => void; unitSlot?: React.ReactNode }) {
   const t = useTranslations("buy");
+  const tr = useTranslations("trial");
+  const [trialForm, setTrialForm] = useState(false);
+  const [activating, setActivating] = useState(false);
+  const [trialErr, setTrialErr] = useState(false);
   const locale = useLocale();
   const { me } = useMe();
   const [busy, setBusy] = useState(false);
@@ -47,8 +53,19 @@ export default function BuyReport({ title, makeInput, onClose, unitSlot }: { tit
     if (e) { setErr(e); setBusy(false); }
   };
 
+  const activate = async () => {
+    setActivating(true);
+    const r = await fetch("/api/trial", { method: "POST" }).catch(() => null);
+    await refreshMe();
+    setActivating(false);
+    if (!r?.ok) setTrialErr(true);
+  };
+
   const paid = Boolean(me?.canReport) || (me !== null && !me.configured);
+  const guest = Boolean(me && !me.email && me.configured);
+  const trialCapped = Boolean(me?.trialActive && me.trialReportsLeft === 0 && !paid);
   const source = me?.role === "admin" ? t("viaAdmin")
+    : me?.trialActive && me.trialReportsLeft > 0 ? tr("viaTrial", { n: me.trialReportsLeft })
     : me?.plan && (me.planReportsLeft === null || me.planReportsLeft > 0) ? (me.planReportsLeft === null ? t("viaUnlimited") : t("viaPlan", { n: me.planReportsLeft }))
     : me && me.credits > 0 ? t("viaCredits", { n: me.credits }) : "";
 
@@ -65,13 +82,30 @@ export default function BuyReport({ title, makeInput, onClose, unitSlot }: { tit
           </>
         ) : (
           <>
-            <p className="pm-lead">{t("lead")}</p>
-            <div className="pm-offer pm-offer-main">
+            {trialCapped ? <p className="ac-error">{tr("dailyLimit", { n: TRIAL_DAILY_REPORTS })}</p> : <p className="pm-lead">{t("lead")}</p>}
+            {guest && (
+              <div className="pm-trial">
+                <span className="pm-trial-badge">{tr("badge")}</span>
+                <b>{tr("buyTitle", { days: TRIAL_DAYS })}</b>
+                <p>{tr("buyText", { days: TRIAL_DAYS, n: TRIAL_DAILY_REPORTS })}</p>
+                {trialForm ? <SignIn compact /> : <button type="button" className="at-primary pm-block" onClick={() => setTrialForm(true)}>{tr("cta")}</button>}
+              </div>
+            )}
+            {me?.email && me.trialEligible && (
+              <div className="pm-trial">
+                <span className="pm-trial-badge">{tr("badge")}</span>
+                <b>{tr("buyTitle", { days: TRIAL_DAYS })}</b>
+                <p>{tr("pitch", { days: TRIAL_DAYS, n: TRIAL_DAILY_REPORTS })}</p>
+                {trialErr ? <p className="ac-error">{tr("notEligible")}</p> : <button type="button" className="at-primary pm-block" disabled={activating} onClick={activate}>{activating ? tr("activating") : tr("activate")}</button>}
+              </div>
+            )}
+            {guest && <p className="pm-or">{tr("buyOr")}</p>}
+            <div className={guest ? "pm-offer" : "pm-offer pm-offer-main"}>
               <div>
                 <b>{t("single")}</b>
                 <small>{t("singleNote")}</small>
               </div>
-              <button type="button" className="at-primary" disabled={busy} onClick={buySingle}>{busy ? t("redirecting") : t("pay", { price: fmt(RETAIL_CLP) })}</button>
+              <button type="button" className={guest ? "at-secondary" : "at-primary"} disabled={busy} onClick={buySingle}>{busy ? t("redirecting") : t("pay", { price: fmt(RETAIL_CLP) })}</button>
             </div>
             <Consent kind="single" checked={agreed} missing={missing} onChange={setAgreed} />
             {err && <p className="ac-error">{t(`err_${err}`)}</p>}
@@ -90,7 +124,7 @@ export default function BuyReport({ title, makeInput, onClose, unitSlot }: { tit
               </div>
               <span className="pm-save">{t("upTo", { pct: perReport(PACKS[2].clp, PACKS[2].credits).savePct })}</span>
             </Link>
-            {me && !me.email && me.configured && <p className="pm-fine">{t("haveAccount")} <Link href="/account">{t("signIn")}</Link></p>}
+            {guest && <p className="pm-fine">{t("haveAccount")} <Link href="/account">{t("signIn")}</Link></p>}
           </>
         )}
         <p className="pm-fine">{t("trust")}</p>

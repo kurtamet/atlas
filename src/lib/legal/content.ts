@@ -65,6 +65,7 @@ const es: Record<LegalDoc, LegalText> = {
           "Los pagos se procesan con tarjeta a través de Stripe. PROMETEO no ve ni almacena los datos completos de tu tarjeta.",
           "Las suscripciones se renuevan automáticamente cada mes, al mismo precio, hasta que las canceles desde tu cuenta. Al cancelar, el plan sigue activo hasta el final del período pagado. Los informes incluidos en un plan se renuevan cada mes y no se acumulan.",
           "Los informes de un pack no vencen mientras el servicio esté operativo y la cuenta esté activa.",
+          "Prueba gratuita: al crear una cuenta nueva tienes 3 días corridos, desde tu primer ingreso, con el servicio completo sin costo (informes completos y Datos y tendencias completos), con un máximo de 10 informes por día calendario (hora de Chile). No pedimos tarjeta y al terminar no se cobra nada ni se activa ningún plan. Hay una prueba por persona y por correo electrónico; no aplica a cuentas que ya tuvieron un plan o un pack. Podemos negar o terminar la prueba si detectamos abuso (por ejemplo, cuentas múltiples o uso automatizado), y modificar o retirar la oferta para cuentas nuevas en el futuro.",
           "Cancelaciones, derecho de retracto y reembolsos se rigen por la Política de Pagos y Reembolsos.",
         ],
       },
@@ -183,6 +184,7 @@ const es: Record<LegalDoc, LegalText> = {
         p: [
           [
             "Cuenta e historial de informes: mientras la cuenta esté activa; si la eliminas, los borramos o anonimizamos dentro de 30 días, salvo lo que debamos conservar por ley.",
+            "Prueba gratuita: para que cada persona use una sola prueba, guardamos una versión normalizada de tu correo y la fecha de la prueba, también después de eliminar la cuenta, por hasta 2 años.",
             "Registros de pago: el plazo que exija la normativa tributaria y contable (en general, hasta 6 años).",
             "Informes comprados sin cuenta: el tiempo necesario para que puedas volver a abrirlos con tu enlace, y luego se anonimizan.",
             "Registros técnicos: plazos cortos definidos por nuestros proveedores, normalmente inferiores a 90 días.",
@@ -328,6 +330,7 @@ const en: Record<LegalDoc, LegalText> = {
           "Card payments are processed by Stripe. PROMETEO never sees or stores your full card details.",
           "Subscriptions renew automatically every month at the same price until you cancel from your account. After cancelling, the plan stays active until the end of the paid period. Reports included in a plan reset monthly and do not roll over.",
           "Pack reports do not expire while the service is operating and the account is active.",
+          "Free trial: a new account gets 3 calendar days, from its first sign-in, with the full service at no cost (full reports and full Data and trends), up to 10 reports per calendar day (Chile time). We do not ask for a card, and nothing is charged and no plan starts when it ends. One trial per person and e-mail address; it does not apply to accounts that already had a plan or a pack. We may refuse or end a trial if we detect abuse (for example, multiple accounts or automated use), and change or withdraw the offer for future new accounts.",
           "Cancellations, the right of withdrawal and refunds are governed by the Payments and Refunds Policy.",
         ],
       },
@@ -444,6 +447,7 @@ const en: Record<LegalDoc, LegalText> = {
         p: [
           [
             "Account and report history: while the account is active; if you delete it, we erase or anonymise it within 30 days, except what the law requires us to keep.",
+            "Free trial: so that each person gets one trial, we keep a normalised version of your e-mail and the trial date, also after the account is deleted, for up to 2 years.",
             "Payment records: as long as tax and accounting rules require (generally up to 6 years).",
             "Reports bought without an account: as long as needed for you to reopen them with your link, then anonymised.",
             "Technical logs: short periods set by our providers, usually under 90 days.",

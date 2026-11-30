@@ -7,6 +7,7 @@ import Markdown from "@/components/blog/Markdown";
 import { loadDataset } from "@/lib/seo/comunas";
 import { asLocale, ldJson, localeUrl, ogImage, pageMeta, SITE_URL } from "@/lib/seo/site";
 import { longDate } from "@/lib/seo/format";
+import TrialCta from "@/components/commerce/TrialCta";
 
 export const dynamicParams = false;
 
@@ -75,6 +76,7 @@ export default async function BlogPost({ params }: { params: Promise<{ locale: s
       <div className="sx-body">
         <Markdown source={t.body} ds={ds} l={l} />
       </div>
+      <TrialCta />
       <section className="sx-section">
         <h2>{es ? "Sigue leyendo" : "Keep reading"}</h2>
         <ul className="sx-links">

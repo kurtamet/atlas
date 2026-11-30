@@ -19,6 +19,7 @@
     "about": "Nosotros",
     "comunas": "Comunas",
     "blog": "Blog",
+    "trialBadge": "3 días gratis",
     "menu": "Menú"
   },
   "note": {
@@ -660,7 +661,7 @@
   "acct": {
     "notConfigured": "El acceso con cuenta aún no está configurado en este servidor.",
     "signInTitle": "Entrar o crear cuenta",
-    "signInText": "Te enviamos un enlace de acceso por correo, sin contraseñas. Con una cuenta tus informes quedan guardados y puedes usar packs y suscripciones.",
+    "signInText": "Te enviamos un enlace de acceso por correo, sin contraseñas. Con una cuenta tus informes quedan guardados y puedes usar la prueba gratuita, packs y suscripciones.",
     "email": "Correo",
     "sendLink": "Enviar enlace",
     "sending": "Enviando…",
@@ -706,7 +707,8 @@
     "upgrade": "Cambiar de plan",
     "billing": "Facturación y cancelación",
     "planChanged": "Plan actualizado. La diferencia del mes en curso se cobra (o abona) de forma proporcional.",
-    "sendLimit": "Enviamos demasiados enlaces en la última hora. Inténtalo de nuevo en unos minutos; si ya pediste un enlace, revisa tu correo (también spam)."
+    "sendLimit": "Enviamos demasiados enlaces en la última hora. Inténtalo de nuevo en unos minutos; si ya pediste un enlace, revisa tu correo (también spam).",
+    "trialToday": "de {n} informes de la prueba disponibles hoy"
   },
   "admin": {
     "eyebrow": "Administración",
@@ -807,7 +809,7 @@
     "subscribe": "Ver planes"
   },
   "pricing": {
-    "metaTitle": "Precios",
+    "metaTitle": "Precios y prueba gratis de 3 días",
     "eyebrow": "Precios",
     "title": "Decide con datos, no con intuición",
     "lead": "Cada informe reúne en un minuto lo que toma días juntar: precios reales del SII, riesgos oficiales, entorno, transporte y lo que conviene verificar antes de firmar. Elige según cuántas propiedades analizas.",
@@ -849,7 +851,7 @@
     "why3": "Corredores lo usan para respaldar una recomendación y ganar la confianza del cliente; inversionistas y flippers para descartar rápido y negociar con argumentos; compradores para no pagar de más ni llevarse sorpresas. Un solo argumento de negociación bien respaldado puede valer más que el informe.",
     "faqTitle": "Preguntas frecuentes",
     "q_account": "¿Necesito crear una cuenta?",
-    "a_account": "Para un informe suelto, no: pagas y se abre. Packs y suscripciones quedan asociados al correo con que pagas; entras con un enlace que te llega a ese correo, sin contraseña.",
+    "a_account": "Para un informe suelto, no: pagas y se abre. Con una cuenta, en cambio, tienes 3 días de prueba gratuita con todo incluido, y tus packs y suscripciones quedan asociados a tu correo; entras con un enlace que te llega a ese correo, sin contraseña.",
     "q_cancel": "¿Puedo cancelar la suscripción?",
     "a_cancel": "Sí, cuando quieras, desde tu cuenta (Facturación y cancelación). No hay permanencia; el plan sigue activo hasta el final del mes pagado.",
     "q_unused": "¿Qué pasa con los informes del plan que no uso?",
@@ -877,6 +879,38 @@
     "consentSingle": "Acepto los <terms>Términos y Condiciones</terms>, la <privacy>Política de Privacidad</privacy> y la <refunds>Política de Pagos y Reembolsos</refunds>. Entiendo que el informe se entrega de inmediato y que, una vez entregado, no aplica el derecho de retracto.",
     "consentPlans": "Acepto los <terms>Términos y Condiciones</terms>, la <privacy>Política de Privacidad</privacy> y la <refunds>Política de Pagos y Reembolsos</refunds>. Entiendo que las suscripciones se renuevan cada mes hasta que las cancele.",
     "consentRequired": "Marca la casilla para continuar."
+  },
+  "trial": {
+    "badge": "3 días gratis",
+    "eyebrow": "Prueba gratuita",
+    "headline": "Prueba todo PROMETEO gratis por {days} días",
+    "pitch": "Crea tu cuenta solo con tu correo y usa el servicio completo sin límites durante {days} días: informes completos con IA (hasta {n} al día), Datos y tendencias completos, comparación de comunas y descarga de datos. Sin tarjeta y sin compromiso.",
+    "short": "{days} días gratis con todo incluido · sin tarjeta",
+    "points": "Informes completos con IA, hasta {n} al día|Datos y tendencias completos y descarga de datos|Sin tarjeta: al terminar no se cobra nada",
+    "cta": "Empezar prueba gratis",
+    "ctaSignedOut": "Crear cuenta gratis",
+    "fine": "Una prueba por persona y correo, para cuentas nuevas. Al terminar no se cobra nada: si quieres seguir, eliges un plan o un pack.",
+    "chipDays": "Prueba · {n} d",
+    "chipHours": "Prueba · {n} h",
+    "active": "Prueba gratuita activa hasta el {date}",
+    "activeText": "Todo incluido: informes con IA (te quedan {left} de {n} hoy) y Datos y tendencias completos.",
+    "activeShort": "Tu prueba gratuita está activa: todo incluido hasta el {date}.",
+    "viaTrial": "Incluido en tu prueba gratuita: te quedan {n} informes hoy.",
+    "dailyLimit": "Usaste los {n} informes de hoy de tu prueba gratuita. Mañana tienes {n} más; si lo necesitas hoy, puedes comprar este informe, un pack o un plan.",
+    "ended": "Tu prueba gratuita terminó el {date}. Gracias por probar PROMETEO: elige un plan o un pack para seguir.",
+    "activate": "Activar mi prueba gratuita",
+    "activating": "Activando…",
+    "activated": "¡Listo! Tu prueba gratuita de {days} días está activa: todo el servicio incluido hasta el {date}.",
+    "notEligible": "Esta cuenta o este correo ya usó su prueba gratuita (o ya tiene un plan o pack).",
+    "signupNote": "¿Primera vez? Al crear tu cuenta se activa una prueba gratuita de {days} días con todo incluido: informes con IA (hasta {n} al día) y Datos y tendencias completos. Sin tarjeta.",
+    "buyTitle": "Pruébalo gratis: {days} días con todo incluido",
+    "buyText": "Crea tu cuenta con tu correo y este informe, y hasta {n} al día, no te cuestan nada durante {days} días. Sin tarjeta.",
+    "buyOr": "o paga solo este informe, sin registro",
+    "trendsPreview": "o crea tu cuenta y tenlas completas {days} días gratis",
+    "trendsEnded": "Crea tu cuenta y prueba todo gratis {days} días, sin tarjeta.",
+    "trendsActive": "Prueba gratuita: tendencias completas hasta el {date}.",
+    "faqQ": "¿Hay una prueba gratuita?",
+    "faqA": "Sí. Al crear tu cuenta tienes {days} días con todo el servicio incluido: informes completos con IA (hasta {n} al día), Datos y tendencias completos y descarga de datos. No pedimos tarjeta y al terminar no se cobra nada. Es una prueba por persona y correo."
   },
   "consent": {
     "title": "Cookies",

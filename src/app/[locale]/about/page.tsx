@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { pageMeta } from "@/lib/seo/site";
 import { OPERATOR } from "@/lib/legal/operator";
 import { FAMILIES as FAMILY_LIST } from "@/lib/layers/registry";
+import TrialCta from "@/components/commerce/TrialCta";
 
 const STATS = ["1", "2", "3", "4"] as const;
 const HOW = ["how1", "how2", "how3"] as const;
@@ -115,6 +116,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </ol>
       </div>
 
+      <TrialCta />
       <div className="at-about-cta">
         <Link href="/" className="at-primary">{t("ctaMap")}</Link>
         <Link href="/trends" className="at-secondary">{t("ctaTrends")}</Link>

@@ -4,8 +4,8 @@
  * Registration number and address are optional: left empty, they are simply not printed.
  * Bump LEGAL_VERSION whenever the texts change: checkout asks for the current version.
  */
-export const LEGAL_VERSION = "0.2-beta";
-export const LEGAL_UPDATED = { es: "23 de noviembre de 2026", en: "November 23, 2026" } as const;
+export const LEGAL_VERSION = "0.3-beta";
+export const LEGAL_UPDATED = { es: "30 de noviembre de 2026", en: "November 30, 2026" } as const;
 
 export const OPERATOR = {
   name: process.env.NEXT_PUBLIC_LEGAL_NAME || "GARNET DEVELOPMENT CO., LTD",

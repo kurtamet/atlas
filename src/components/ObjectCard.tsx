@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { TrialHint } from "./commerce/TrialCta";
 import ObjectReport, { type PriceInfo } from "./ObjectReport";
 import { buildReportInput } from "@/lib/report/input";
 import { catastroOf } from "@/lib/object/catastro";
@@ -190,6 +191,7 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
               <button type="button" className="at-primary" onClick={getReport}>{t("teaserCta")}</button>
               <ReportInfoButton />
             </div>
+            <TrialHint />
           </div>
         </>
       )}

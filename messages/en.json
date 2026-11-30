@@ -19,6 +19,7 @@
     "about": "About",
     "comunas": "Comunas",
     "blog": "Blog",
+    "trialBadge": "3 days free",
     "menu": "Menu"
   },
   "note": {
@@ -660,7 +661,7 @@
   "acct": {
     "notConfigured": "Accounts are not configured on this server yet.",
     "signInTitle": "Sign in or create an account",
-    "signInText": "We e-mail you a sign-in link, no passwords. With an account your reports are kept and you can use packs and plans.",
+    "signInText": "We e-mail you a sign-in link, no passwords. With an account your reports are kept and you can use the free trial, packs and plans.",
     "email": "E-mail",
     "sendLink": "Send link",
     "sending": "Sending…",
@@ -706,7 +707,8 @@
     "upgrade": "Change plan",
     "billing": "Billing and cancellation",
     "planChanged": "Plan updated. The difference for the current month is charged (or credited) pro rata.",
-    "sendLimit": "We have sent too many sign-in links in the last hour. Try again in a few minutes; if you already asked for a link, check your inbox (and spam)."
+    "sendLimit": "We have sent too many sign-in links in the last hour. Try again in a few minutes; if you already asked for a link, check your inbox (and spam).",
+    "trialToday": "of {n} trial reports left today"
   },
   "admin": {
     "eyebrow": "Administration",
@@ -807,7 +809,7 @@
     "subscribe": "See plans"
   },
   "pricing": {
-    "metaTitle": "Pricing",
+    "metaTitle": "Pricing and 3-day free trial",
     "eyebrow": "Pricing",
     "title": "Decide with data, not gut feeling",
     "lead": "Each report gathers in a minute what takes days to collect: real SII sale prices, official hazards, surroundings, transit and what to check before you sign. Choose by how many properties you analyse.",
@@ -849,7 +851,7 @@
     "why3": "Agents use it to back a recommendation and win the client's trust; investors and flippers to rule out fast and negotiate with arguments; buyers to avoid overpaying and surprises. One well-supported negotiation argument can be worth more than the report.",
     "faqTitle": "FAQ",
     "q_account": "Do I need an account?",
-    "a_account": "Not for a single report: you pay and it opens. Packs and plans belong to the e-mail you pay with; you sign in with a link sent to that e-mail, no password.",
+    "a_account": "Not for a single report: you pay and it opens. With an account, though, you get a 3-day free trial with everything included, and your packs and plans belong to your e-mail; you sign in with a link sent to that e-mail, no password.",
     "q_cancel": "Can I cancel my plan?",
     "a_cancel": "Yes, any time, from your account (Billing and cancellation). No commitment; the plan stays active until the end of the paid month.",
     "q_unused": "What happens to plan reports I do not use?",
@@ -877,6 +879,38 @@
     "consentSingle": "I accept the <terms>Terms of Use</terms>, the <privacy>Privacy Policy</privacy> and the <refunds>Payments and Refunds Policy</refunds>. I understand the report is delivered immediately and that, once delivered, the right of withdrawal does not apply.",
     "consentPlans": "I accept the <terms>Terms of Use</terms>, the <privacy>Privacy Policy</privacy> and the <refunds>Payments and Refunds Policy</refunds>. I understand subscriptions renew every month until I cancel.",
     "consentRequired": "Tick the box to continue."
+  },
+  "trial": {
+    "badge": "3 days free",
+    "eyebrow": "Free trial",
+    "headline": "Try all of PROMETEO free for {days} days",
+    "pitch": "Create your account with just your e-mail and use the whole service without limits for {days} days: full AI reports (up to {n} a day), full Data and trends, comuna comparison and data download. No card, no commitment.",
+    "short": "{days} days free with everything included · no card",
+    "points": "Full AI reports, up to {n} a day|Full Data and trends and data download|No card: nothing is charged when it ends",
+    "cta": "Start free trial",
+    "ctaSignedOut": "Create free account",
+    "fine": "One trial per person and e-mail, for new accounts. Nothing is charged when it ends: pick a plan or a pack if you want to continue.",
+    "chipDays": "Trial · {n} d",
+    "chipHours": "Trial · {n} h",
+    "active": "Free trial active until {date}",
+    "activeText": "Everything included: AI reports ({left} of {n} left today) and full Data and trends.",
+    "activeShort": "Your free trial is active: everything included until {date}.",
+    "viaTrial": "Included in your free trial: {n} reports left today.",
+    "dailyLimit": "You have used today's {n} free-trial reports. You get {n} more tomorrow; if you need it today, you can buy this report, a pack or a plan.",
+    "ended": "Your free trial ended on {date}. Thanks for trying PROMETEO: pick a plan or a pack to continue.",
+    "activate": "Activate my free trial",
+    "activating": "Activating…",
+    "activated": "Done! Your {days}-day free trial is active: the whole service included until {date}.",
+    "notEligible": "This account or e-mail has already used its free trial (or already has a plan or pack).",
+    "signupNote": "First time? Creating your account starts a {days}-day free trial with everything included: AI reports (up to {n} a day) and full Data and trends. No card.",
+    "buyTitle": "Try it free: {days} days with everything included",
+    "buyText": "Create your account with your e-mail and this report, and up to {n} a day, cost you nothing for {days} days. No card.",
+    "buyOr": "or pay for just this report, no sign-up",
+    "trendsPreview": "or create your account and get them in full for {days} days free",
+    "trendsEnded": "Create your account and try everything free for {days} days, no card.",
+    "trendsActive": "Free trial: full trends until {date}.",
+    "faqQ": "Is there a free trial?",
+    "faqA": "Yes. When you create your account you get {days} days with the whole service included: full AI reports (up to {n} a day), full Data and trends and data download. We do not ask for a card and nothing is charged when it ends. One trial per person and e-mail."
   },
   "consent": {
     "title": "Cookies",
