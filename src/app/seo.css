@@ -52,3 +52,6 @@
 @media(max-width:520px){.atlas-root .sx-facts dd{font-size:17px}.atlas-root .sx-section h2,.atlas-root .sx-body h2{font-size:19px}}
 .atlas-root .sx-body a.at-primary,.atlas-root .sx-cta-box a.at-primary{color:var(--at-onbrand);text-decoration:none}
 @media(max-width:520px){.atlas-root .sx-section .sx-table tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--at-line)}.atlas-root .sx-section .sx-table :is(th,td){border-bottom:0}.atlas-root .sx-section .sx-table td{text-align:right}.atlas-root .sx-section .sx-table td.sx-muted{grid-column:1/-1;text-align:left;padding-top:0}}
+.atlas-root .sx-compare td[data-better]{color:#2f7c4a;font-weight:600}
+.atlas-root .sx-compare td,.atlas-root .sx-compare th{font-variant-numeric:tabular-nums}
+.atlas-root ul.sx-body{padding-left:18px;display:grid;gap:6px}

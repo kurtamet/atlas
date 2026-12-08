@@ -8,6 +8,8 @@ import { localeUrl, SITE_URL } from "./site.ts";
 import { fmt, monthYear } from "./format.ts";
 import { plainText } from "./plain.ts";
 import { POSTS } from "../../content/blog/index.ts";
+import { RANKINGS } from "../../content/rankings/index.ts";
+import { PAIRS, pairSlug } from "./compare.ts";
 
 const HEADER = (from: string, to: string, hd: string, n: string) => `# PROMETEO
 
@@ -37,6 +39,15 @@ export async function llmsTxt(): Promise<string> {
     ...[...ds.profiles]
       .sort((a, b) => (b.types.Hd?.med ?? 0) - (a.types.Hd?.med ?? 0))
       .map((p) => `- [${p.name}](${localeUrl(l, `/comunas/${p.slug}`)}): apartments ${p.types.Hd ? fmt("en", p.types.Hd.med, 1) : "n/a"} UF/m², houses ${p.types.Hc ? fmt("en", p.types.Hc.med, 1) : "n/a"} UF/m², score ${p.values.QX00 ?? "n/a"}/100, flood zone ${p.values.RS07 !== undefined ? `${fmt("en", p.values.RS07)}%` : "n/a"} of residents`),
+    "",
+    "## Rankings (all comunas, official data)",
+    ...RANKINGS.map((r) => `- [${r.es.title}](${localeUrl("es", `/rankings/${r.slug}`)}) / [EN](${localeUrl("en", `/rankings/${r.slug}`)}): ${r.en.description}`),
+    "",
+    "## Comuna comparisons",
+    ...PAIRS.map(([a, b]) => {
+      const n = (s: string) => ds.profiles.find((p) => p.slug === s)?.name ?? s;
+      return `- [${n(a)} vs ${n(b)}](${localeUrl("es", `/comparar/${pairSlug(a, b)}`)}): price, safety, transit, environment and hazards side by side`;
+    }),
     "",
     "## Articles",
     ...POSTS.map((p) => `- [${p.es.title}](${localeUrl("es", `/blog/${p.slug}`)}) / [EN](${localeUrl("en", `/blog/${p.slug}`)}): ${p.en.description}`),
@@ -69,6 +80,10 @@ export async function llmsFullTxt(): Promise<string> {
   for (const l of ["es", "en"] as const) {
     out.push(l === "es" ? "# Artículos (español)" : "# Articles (English)", "");
     for (const p of POSTS) out.push(`## ${p[l].title}`, `URL: ${localeUrl(l, `/blog/${p.slug}`)}`, `Published: ${p.date}`, "", plainText(p[l].body, ds, l), "");
+  }
+  for (const l of ["es", "en"] as const) {
+    out.push(l === "es" ? "# Rankings (español)" : "# Rankings (English)", "");
+    for (const r of RANKINGS) out.push(`## ${r[l].title}`, `URL: ${localeUrl(l, `/rankings/${r.slug}`)}`, `Updated: ${r.updated}`, "", plainText(r[l].body, ds, l), "");
   }
   return out.join("\n");
 }

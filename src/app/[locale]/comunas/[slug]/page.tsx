@@ -8,6 +8,8 @@ import { asLocale, ldJson, localeUrl, pageMeta, SITE_URL } from "@/lib/seo/site"
 import { fmt } from "@/lib/seo/format";
 import { POSTS } from "@/content/blog";
 import TrialCta from "@/components/commerce/TrialCta";
+import { RANKINGS } from "@/content/rankings";
+import { pairSlug, pairsWith } from "@/lib/seo/compare";
 
 export const dynamicParams = false;
 
@@ -53,7 +55,11 @@ export default async function ComunaPage({ params }: { params: Promise<{ locale:
   const near = nearby(p, ds.profiles);
   const alt = alternatives(p, ds.profiles);
   const url = localeUrl(l, `/comunas/${slug}`);
-  const posts = POSTS.slice(0, 3);
+  /** articles that mention this comuna first, then the newest */
+  const mentions = (b: (typeof POSTS)[number]) => b.es.body.includes(`/comunas/${slug})`);
+  const posts = [...POSTS.filter(mentions), ...POSTS.filter((b) => !mentions(b))].slice(0, 4);
+  const pairs = pairsWith(slug);
+  const nameOf = (s: string) => ds.profiles.find((x) => x.slug === s)?.name ?? s;
   const embed = `<iframe src="${SITE_URL}/embed/${p.slug}${es ? "" : "?lang=en"}" width="360" height="260" style="border:0" loading="lazy" title="${p.name} · PROMETEO"></iframe>`;
 
   const ld = {
@@ -107,7 +113,7 @@ export default async function ComunaPage({ params }: { params: Promise<{ locale:
       </dl>
 
       <div className="sx-cta">
-        <Link href={`/?q=${encodeURIComponent(p.name)}`} className="at-primary">{es ? `Ver ${p.name} en el mapa` : `See ${p.name} on the map`}</Link>
+        <Link href={`/?q=${encodeURIComponent(p.name)}`} className="at-primary" rel="nofollow">{es ? `Ver ${p.name} en el mapa` : `See ${p.name} on the map`}</Link>
         <Link href="/pricing" className="at-secondary">{es ? "Informe de una dirección" : "Report for an address"}</Link>
       </div>
       <TrialCta />
@@ -154,6 +160,26 @@ export default async function ComunaPage({ params }: { params: Promise<{ locale:
               <Link href={`/comunas/${a.slug}`}>{a.name}</Link>
               {a.types.Hd && <span className="sx-muted"> · {fmt(l, a.types.Hd.med, 1)} UF/m²</span>}
             </li>
+          ))}
+        </ul>
+      </section>
+
+      {pairs.length > 0 && (
+        <section className="sx-section">
+          <h2>{es ? `Comparar ${p.name} con otras comunas` : `Compare ${p.name} with other comunas`}</h2>
+          <ul className="sx-links">
+            {pairs.map(([a, b]) => (
+              <li key={a + b}><Link href={`/comparar/${pairSlug(a, b)}`}>{nameOf(a)} {es ? "o" : "vs"} {nameOf(b)}</Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="sx-section">
+        <h2>{es ? `Dónde queda ${p.name} en los rankings` : `Where ${p.name} stands in the rankings`}</h2>
+        <ul className="sx-links">
+          {RANKINGS.map((r) => (
+            <li key={r.slug}><Link href={`/rankings/${r.slug}`}>{r[l].short}</Link></li>
           ))}
         </ul>
       </section>

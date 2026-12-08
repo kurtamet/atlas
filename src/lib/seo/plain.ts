@@ -21,3 +21,22 @@ export function plainText(source: string, ds: Dataset, l: Locale): string {
     .filter(Boolean)
     .join("\n\n");
 }
+
+/**
+ * Question/answer pairs of an article's FAQ section ("## Preguntas frecuentes" / "## Frequently asked questions",
+ * then "### question" + answer paragraph), as plain text for FAQPage JSON-LD.
+ */
+export function faqOf(source: string, ds: Dataset, l: Locale): Array<{ q: string; a: string }> {
+  const text = (s: string) =>
+    s.replace(/\{\{([^}]+)\}\}/g, (m, tok: string) => inlineValue(tok.trim(), ds, l) ?? m).replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
+  const blocks = source.trim().split(/\n\s*\n/).map((b) => b.trim());
+  const start = blocks.findIndex((b) => /^## (Preguntas frecuentes|Frequently asked questions)/i.test(b));
+  if (start < 0) return [];
+  const out: Array<{ q: string; a: string }> = [];
+  for (let i = start + 1; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b.startsWith("## ")) break;
+    if (b.startsWith("### ") && blocks[i + 1] && !blocks[i + 1].startsWith("#")) out.push({ q: text(b.slice(4)), a: text(blocks[i + 1]) });
+  }
+  return out;
+}
