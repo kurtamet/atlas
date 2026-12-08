@@ -7,6 +7,8 @@ import Markdown from "@/components/blog/Markdown";
 import { loadDataset } from "@/lib/seo/comunas";
 import { asLocale, ldJson, localeUrl, ogImage, pageMeta, SITE_URL } from "@/lib/seo/site";
 import { longDate } from "@/lib/seo/format";
+import { faqOf } from "@/lib/seo/plain";
+import { RANKINGS } from "@/content/rankings";
 import TrialCta from "@/components/commerce/TrialCta";
 
 export const dynamicParams = false;
@@ -34,6 +36,9 @@ export default async function BlogPost({ params }: { params: Promise<{ locale: s
   const ds = await loadDataset();
   const url = localeUrl(l, `/blog/${slug}`);
   const others = POSTS.filter((x) => x.slug !== slug).slice(0, 4);
+  const faq = faqOf(t.body, ds, l);
+  /** rankings this article links to come first, then the rest */
+  const ranks = [...RANKINGS].sort((a, b) => Number(t.body.includes(`/rankings/${b.slug}`)) - Number(t.body.includes(`/rankings/${a.slug}`))).slice(0, 3);
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -60,6 +65,7 @@ export default async function BlogPost({ params }: { params: Promise<{ locale: s
           { "@type": "ListItem", position: 3, name: t.title, item: url },
         ],
       },
+      ...(faq.length ? [{ "@type": "FAQPage", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }] : []),
     ],
   };
   return (
@@ -82,6 +88,9 @@ export default async function BlogPost({ params }: { params: Promise<{ locale: s
         <ul className="sx-links">
           {others.map((o) => (
             <li key={o.slug}><Link href={`/blog/${o.slug}`}>{o[l].title}</Link></li>
+          ))}
+          {ranks.map((r) => (
+            <li key={r.slug}><Link href={`/rankings/${r.slug}`}>{r[l].title}</Link></li>
           ))}
           <li><Link href="/comunas">{es ? "Fichas de las 32 comunas del Gran Santiago" : "Profiles of all 32 Greater Santiago comunas"}</Link></li>
         </ul>

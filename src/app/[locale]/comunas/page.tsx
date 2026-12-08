@@ -76,6 +76,10 @@ export default async function ComunasIndex({ params }: { params: Promise<{ local
           : "PROMETEO overall score: 0–100, mean of percentiles for environment, access, climate and hazards (100 = best). Flood zone: % of residents inside official flood zones."}{" "}
         <Link href="/methods">{es ? "Metodología" : "Methodology"}</Link>
       </p>
+      <p className="sx-note">
+        <Link href="/rankings">{es ? "Rankings: más seguras, mejor transporte, más verdes, más baratas →" : "Rankings: safest, best transit, greenest, cheapest →"}</Link> ·{" "}
+        <Link href="/comparar">{es ? "Comparar dos comunas →" : "Compare two comunas →"}</Link>
+      </p>
     </section>
   );
 }

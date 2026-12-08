@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import LangLinks from "./LangLinks";
 import { useMe } from "@/lib/access";
 import { trialDaysLeft, trialHoursLeft } from "@/lib/commerce/trial";
 
@@ -18,7 +18,6 @@ const NAV = [
 
 export default function Header() {
   const t = useTranslations();
-  const locale = useLocale();
   const pathname = usePathname();
   const { me } = useMe();
   const [open, setOpen] = useState(false);
@@ -75,11 +74,7 @@ export default function Header() {
             <div className="at-menu-foot">
               <Link href="/legal/terms" onClick={() => setOpen(false)}>{t("footer.terms")}</Link>
               <Link href="/legal/privacy" onClick={() => setOpen(false)}>{t("footer.privacy")}</Link>
-              <span className="at-lang">
-                {routing.locales.map((l) => (
-                  <Link key={l} href={pathname} locale={l} aria-current={l === locale ? "true" : undefined}>{l.toUpperCase()}</Link>
-                ))}
-              </span>
+              <LangLinks />
             </div>
           </nav>
         </>

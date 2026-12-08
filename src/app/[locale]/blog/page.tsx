@@ -51,7 +51,9 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
         ))}
       </div>
       <p className="sx-note">
-        <Link href="/comunas">{es ? "Fichas de las 32 comunas →" : "Profiles of all 32 comunas →"}</Link>
+        <Link href="/comunas">{es ? "Fichas de las 32 comunas →" : "Profiles of all 32 comunas →"}</Link> ·{" "}
+        <Link href="/rankings">{es ? "Rankings de comunas →" : "Comuna rankings →"}</Link> ·{" "}
+        <Link href="/comparar">{es ? "Comparar comunas →" : "Compare comunas →"}</Link>
       </p>
     </section>
   );
