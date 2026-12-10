@@ -1,0 +1,47 @@
+# Карта тем PROMETEO (topic map), декабрь 2026
+
+Цель: закрыть частые вопросы покупателей и инвесторов по Сантьяго так, чтобы на каждый был ответ с нашими данными (SII F2890, каталог SII, слои карты). Каждая опора = хаб (рейтинг или большая статья), кластеры ссылаются на хаб, страницы коммун и карту.
+
+Источники вопросов: поисковая выдача Google и блоки «Похожие вопросы» по испанским запросам, заголовки статей порталов и СМИ Чили (Mercado Libre blog, RE/MAX, Meganoticias, Emol, DF, 24horas, T13), FAQ SII. Автодополнение Google и AnswerThePublic из облака недоступны (сеть закрыта); при желании можно прогнать вручную и дополнить.
+
+Статус: ✅ есть, 🆕 добавлено в этом PR, ⏳ бэклог (по приоритету).
+
+## 1. Цены и стоимость (опора: /blog/precio-m2-santiago-2026)
+- ✅ ¿Cuánto cuesta el m² en Santiago? — precio-m2-santiago-2026
+- ✅ Comunas con departamentos más baratos — /rankings/comunas-departamentos-baratos-santiago
+- ✅ ¿Casa o departamento? — casa-o-departamento-santiago
+- 🆕 ¿Cuánto vale mi propiedad? / avalúo fiscal vs valor comercial — avaluo-fiscal-vs-precio-venta-santiago
+- ⏳ ¿Cuánto cuesta un estacionamiento / bodega? (у нас есть UF за единицу Z/L)
+- ⏳ Precio de oficinas y locales comerciales por comuna (типы O/C)
+- ⏳ ¿Cuánto cuesta un terreno en Santiago? (тип W, UF/м² земли)
+
+## 2. Выбор коммуны и района (опора: /rankings/mejores-comunas-para-vivir-santiago)
+- ✅ Mejores comunas para vivir; más seguras; más verdes; mejor transporte (рейтинги)
+- ✅ Сравнения «X vs Y» (/comparar, 19 пар)
+- ✅ Calidad-precio — comunas-calidad-precio-santiago
+- ⏳ Mejores comunas para familias con niños (нужен слой школ/детсадов)
+- ⏳ Mejores comunas para adultos mayores (услуги рядом + рельеф + шум)
+- ⏳ Vivir en <comuna>: pros y contras (усилить страницы коммун, это и есть вопрос «¿es bueno vivir en…?»)
+
+## 3. Риски (опора: /blog/riesgo-inundacion-remocion-santiago)
+- ✅ Inundación, remoción en masa, suelo sísmico; ranking menor riesgo
+- 🆕 ¿Nuevo o usado? Antigüedad y norma sísmica — antiguedad-departamentos-comunas-santiago
+- ⏳ Falla de San Ramón: qué comunas y qué significa al comprar (нужен слой трассы разлома; высокий интерес)
+- ⏳ Islas de calor y temperatura por comuna (слой климата есть)
+
+## 4. Инвестиции (опора: /blog/invertir-departamento-santiago-2026)
+- ✅ Ликвидность и профили — invertir-departamento-santiago-2026
+- ✅ Transporte y precio — transporte-precio-departamento-santiago
+- 🆕 Línea 7 del Metro: precios hoy por comuna — linea-7-metro-precios-comunas
+- ⏳ Líneas 8 y 9 del Metro (Puente Alto, La Pintana, La Florida) — тот же формат, когда добавим эти коммуны
+- ⏳ Comunas con más edificios nuevos = sobreoferta (частично в статье про возраст)
+- ⏳ Rentabilidad de arriendo — нет данных по аренде, только с открытой выдачей в отчёте
+
+## 5. Процесс покупки (опора: /blog/como-evaluar-propiedad-santiago)
+- ✅ Чеклист с открытыми данными
+- ⏳ ¿Qué es el rol de avalúo y cómo buscarlo? (короткая статья, ведёт в поиск по ролю)
+- ⏳ Contribuciones: cómo se calculan sobre el avalúo (только общие правила и ссылки на SII, без цифр, которые устаревают)
+- ⏳ Gastos de compra (notaría, CBR, tasación) — общая тема, слабая связь с нашими данными, низкий приоритет
+
+## Правило
+Новая статья = вопрос из карты + наша цифра + ссылки на хаб, страницы коммун и карту + блок FAQ (в схему FAQPage). Раз в месяц сверять с запросами в Search Console и двигать бэклог.
