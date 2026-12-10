@@ -16,6 +16,9 @@ import { slugify } from "./site.ts";
 export const TYPE_KEYS = ["Hd", "Hc", "O", "C", "I", "W", "Z", "L"] as const;
 export type TypeKey = (typeof TYPE_KEYS)[number];
 export interface TypeStat { med: number; n: number; p25: number; p75: number }
+/** housing stock from the SII catastro (pipeline/catastro_stock.py): avalúo UF/m², median year built, % built 2015+, % before 1980 */
+export interface StockStat { av?: number; n?: number; yr?: number; new?: number; old?: number; units?: number }
+export type StockKey = "Hd" | "Hc";
 
 export interface Profile {
   code: string;
@@ -26,6 +29,7 @@ export interface Profile {
   values: Record<string, number>;
   extras: Record<string, number | string | null>;
   types: Partial<Record<TypeKey, TypeStat>>;
+  stock: Partial<Record<StockKey, StockStat>>;
   deals: { median: number; p25?: number; p75?: number; n: number } | null;
   /** 1 = highest value among the comunas that have the metric; keys are metric ids and type keys */
   ranks: Record<string, number>;
@@ -36,6 +40,7 @@ export interface Dataset {
   profiles: Profile[];
   /** whole-region medians per type */
   rm: Partial<Record<TypeKey, TypeStat>>;
+  rmStock: Partial<Record<StockKey, StockStat>>;
   /** price window, ISO dates */
   period: [string, string];
   total: number;
@@ -64,11 +69,12 @@ export function loadDataset(): Promise<Dataset> {
 }
 
 async function build(): Promise<Dataset> {
-  const [rows, vt, prices, geo] = await Promise.all([
+  const [rows, vt, prices, geo, stock] = await Promise.all([
     loadComunaTable(read),
     read<{ period: [string, string]; types: Record<TypeKey, { comunas: Record<string, TypeStat>; rm: TypeStat }> }>("value-types.json"),
     read<{ comunas: Record<string, { n: number; median: number; p25?: number; p75?: number }> }>("prices-comunas.json"),
     read<Geo>("comunas.geojson"),
+    read<{ rm: Partial<Record<StockKey, StockStat>>; comunas: Record<string, Partial<Record<StockKey, StockStat>>> }>("catastro-stock.json"),
   ]);
   const fc = { type: "FeatureCollection", features: rows.map((r) => ({ type: "Feature", geometry: null, properties: { code: r.code, ...r.values } })) } as unknown as AreaCollection;
   addComposite(fc, null);
@@ -91,6 +97,7 @@ async function build(): Promise<Dataset> {
       values: { ...r.values, ...(typeof q === "number" ? { [COMPOSITE_ID]: q } : {}) },
       extras: r.extras,
       types,
+      stock: stock.comunas[r.code] ?? {},
       deals: pr ? { median: pr.median, p25: pr.p25, p75: pr.p75, n: pr.n } : null,
       ranks: {},
       centroid: g ? centroidOf(g.geometry) : [0, 0],
@@ -111,6 +118,7 @@ async function build(): Promise<Dataset> {
   return {
     profiles: profiles.sort((a, b) => a.name.localeCompare(b.name, "es")),
     rm,
+    rmStock: stock.rm,
     period: [iso(vt.period[0]), iso(vt.period[1])],
     total: profiles.length,
   };

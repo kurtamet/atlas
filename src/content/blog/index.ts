@@ -12,9 +12,12 @@ import seguridad from "./seguridad";
 import transporte from "./transporte";
 import invertir from "./invertir";
 import casaDepto from "./casa-depto";
+import avaluo from "./avaluo-precio";
+import antiguedad from "./antiguedad";
+import linea7 from "./linea-7";
 
 export type { Post } from "./types";
 
-export const POSTS: Post[] = [precio, calidad, riesgos, entorno, checklist, seguridad, transporte, invertir, casaDepto].sort((a, b) => b.date.localeCompare(a.date));
+export const POSTS: Post[] = [precio, calidad, riesgos, entorno, checklist, seguridad, transporte, invertir, casaDepto, avaluo, antiguedad, linea7].sort((a, b) => b.date.localeCompare(a.date));
 
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug);
