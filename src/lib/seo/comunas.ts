@@ -17,7 +17,7 @@ export const TYPE_KEYS = ["Hd", "Hc", "O", "C", "I", "W", "Z", "L"] as const;
 export type TypeKey = (typeof TYPE_KEYS)[number];
 export interface TypeStat { med: number; n: number; p25: number; p75: number }
 /** housing stock from the SII catastro (pipeline/catastro_stock.py): avalúo UF/m², median year built, % built 2015+, % before 1980 */
-export interface StockStat { av?: number; n?: number; yr?: number; new?: number; old?: number; units?: number }
+export interface StockStat { av?: number; n?: number; yr?: number; new?: number; old?: number; units?: number; /** parking rols per 100 apartment rols */ park?: number }
 export type StockKey = "Hd" | "Hc";
 
 export interface Profile {

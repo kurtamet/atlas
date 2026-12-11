@@ -8,6 +8,7 @@ Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY in the environment (read 
 Comuna aggregates only. Apartments are H rols whose SII address has a unit (DP/DEPTO/DPTO/DEP),
 as in catastro_types.py; the rest of H are houses. Avalúo per m² uses rols with >= 15 m² built;
 age uses rols with a known year. A comuna/type needs >= 200 rols to be published.
+Hd.park = parking rols (destino Z) per 100 apartment rols.
 """
 import argparse
 import json
@@ -63,8 +64,12 @@ def main():
     a = ap.parse_args()
     rows = fetch()
     acc = defaultdict(lambda: {"Hd": ([], []), "Hc": ([], [])})
+    parking = defaultdict(int)
     for r in rows:
         for d, ds, m2, yr, av in zip(r["dir"], r["ds"], r["m2"], r["yr"], r["av"]):
+            if ds == "Z":
+                parking[str(r["cut"])] += 1
+                parking["rm"] += 1
             if ds != "H":
                 continue
             t = "Hd" if UNIT.search(d or "") else "Hc"
@@ -74,12 +79,19 @@ def main():
                     avs.append(av / m2)
                 if yr and 1850 < yr <= 2026:
                     yrs.append(yr)
-    comunas = {cut: {t: summary(*v) for t, v in x.items()} for cut, x in acc.items() if cut != "rm"}
+    def stats(key):
+        out = {t: summary(*v) for t, v in acc[key].items()}
+        apts = len(acc[key]["Hd"][1])
+        if apts >= MIN_ROLS:
+            out["Hd"]["park"] = round(100 * parking[key] / apts)
+        return out
+
+    comunas = {cut: stats(cut) for cut in acc if cut != "rm"}
     out = {
         "source": "SII Detalle Catastral (Supabase catastro_mz)",
         "semester": rows[0].get("semester") if rows else None,
         "method": __doc__.strip().split("\n\n")[-1],
-        "rm": {t: summary(*v) for t, v in acc["rm"].items()},
+        "rm": stats("rm"),
         "comunas": dict(sorted(comunas.items())),
     }
     with open(a.out, "w", encoding="utf-8") as f:

@@ -6,7 +6,8 @@
  * {{rm:Hd}} region median, {{rmn:Hd}} region sales, {{from}} / {{to}} price window, {{total}} comunas,
  * {{x:RS01_chg:nunoa}} a numeric extra (signed), {{share:Hd:santiago}} the comuna's % of regional sales.
  * Housing stock (SII catastro): {{st:av:Hd:nunoa}} avalúo UF/m², {{st:yr:Hd:nunoa}} median year built,
- * {{st:new:Hd:nunoa}} % built 2015+, {{st:old:Hd:nunoa}} % before 1980 (omit the slug for the region),
+ * {{st:new:Hd:nunoa}} % built 2015+, {{st:old:Hd:nunoa}} % before 1980, {{st:park:Hd:nunoa}} parking rols per
+ * 100 apartments (omit the slug for the region),
  * {{ratio:Hd:nunoa}} sale median ÷ avalúo median (omit the slug for the region).
  */
 import type { Dataset, Profile, StockKey, StockStat, TypeKey, TypeStat } from "./comunas.ts";
@@ -22,7 +23,7 @@ const isType = (k: string): k is TypeKey => (TYPE_KEYS as readonly string[]).inc
 const decimalsOf = (id: string) => (id === "QX00" ? 0 : METRICS.find((m) => m.id === id)?.decimals ?? 0);
 const typeVal = (l: Locale, v: number) => fmt(l, v, v < 100 ? 1 : 0);
 const isStock = (k: string): k is StockKey => k === "Hd" || k === "Hc";
-const STOCK_FIELDS = ["av", "yr", "new", "old", "n", "units"] as const;
+const STOCK_FIELDS = ["av", "yr", "new", "old", "n", "units", "park"] as const;
 type StockField = (typeof STOCK_FIELDS)[number];
 const isStockField = (k: string): k is StockField => (STOCK_FIELDS as readonly string[]).includes(k);
 /** sale median ÷ avalúo median per m²: how many times the fiscal value buyers actually pay */

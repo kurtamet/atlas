@@ -16,6 +16,8 @@ Comprar nuevo o usado es una de las dudas más frecuentes. La respuesta depende 
 - El **{{st:new:Hd}}%** se construyó desde 2015 y solo el {{st:old:Hd}}% antes de 1980.
 - Las casas son mucho más antiguas: año mediano {{st:yr:Hc}}, y el {{st:old:Hc}}% es anterior a 1980.
 
+{{chart:stock-new}}
+
 {{table:stock-age}}
 
 ## Tres tipos de comuna
@@ -74,6 +76,8 @@ New or resale is one of the most common questions. The answer depends a lot on t
 - The 32 comunas of Greater Santiago have {{st:units:Hd}} apartments in the catastro. The median year built is **{{st:yr:Hd}}**.
 - **{{st:new:Hd}}%** were built in 2015 or later and only {{st:old:Hd}}% before 1980.
 - Houses are much older: median year {{st:yr:Hc}}, and {{st:old:Hc}}% predate 1980.
+
+{{chart:stock-new}}
 
 {{table:stock-age}}
 
