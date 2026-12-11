@@ -19,6 +19,8 @@ Los portales muestran precios de publicación: lo que el vendedor pide. Para sab
 
 ## Ranking de departamentos por comuna
 
+{{chart:apartments}}
+
 {{table:apartments}}
 
 El grupo alto lo forman las comunas del oriente: Vitacura, Lo Barnechea, Las Condes, Ñuñoa, Providencia y La Reina. Luego aparece un grupo intermedio entre 50 y 75 UF/m² que mezcla comunas consolidadas (Macul, San Miguel, La Cisterna) con otras donde en la última década se construyeron muchos edificios en altura, como [Independencia](/comunas/independencia) o [San Joaquín](/comunas/san-joaquin). Ahí la mediana depende mucho de cuántas ventas son de edificios nuevos.
@@ -67,6 +69,8 @@ Listing sites show asking prices. To know what people actually pay you need reco
 - [Ñuñoa](/comunas/nunoa) ({{n:Hd:nunoa}} sales) and [Santiago](/comunas/santiago) ({{n:Hd:santiago}}) have the largest apartment sales volume.
 
 ## Apartments ranked by comuna
+
+{{chart:apartments}}
 
 {{table:apartments}}
 

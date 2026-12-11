@@ -1,12 +1,15 @@
 /**
  * Small server-side renderer for blog articles: headings, paragraphs, lists, callouts, **bold**,
- * [links](/path) and the data directives of src/lib/seo/tables.ts ({{table:key}}, {{cta}}, inline {{Hd:slug}}).
+ * [links](/path), images as their own block: ![alt](/blog/slug/file.webp 1400x900 "caption"), and the data
+ * directives of src/lib/seo/tables.ts ({{table:key}}, {{cta}}, inline {{Hd:slug}}) and charts.ts ({{chart:key}}).
  */
 import { Fragment, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import type { Dataset } from "@/lib/seo/comunas";
 import type { Locale } from "@/lib/seo/site";
 import { dataTable, inlineValue, type Cell } from "@/lib/seo/tables";
+import { chartData } from "@/lib/seo/charts";
+import BarChart from "./BarChart";
 
 interface Ctx { ds: Dataset; l: Locale }
 
@@ -56,6 +59,20 @@ export default function Markdown({ source, ds, l }: { source: string; ds: Datase
             </figure>
           );
         }
+        const chart = b.match(/^\{\{chart:([\w-]+)\}\}$/);
+        if (chart) {
+          const c = chartData(chart[1], ds, l);
+          return c ? <BarChart key={i} c={c} l={l} /> : null;
+        }
+        const img = b.match(/^!\[([^\]]+)\]\((\S+) (\d+)x(\d+)(?: "([^"]*)")?\)$/);
+        if (img)
+          return (
+            <figure className="sx-figure" key={i} style={Number(img[4]) > Number(img[3]) ? { maxWidth: 520 } : undefined}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized webp in public/blog */}
+              <img src={img[2]} alt={img[1]} width={Number(img[3])} height={Number(img[4])} loading="lazy" decoding="async" />
+              {img[5] && <figcaption>{inline(img[5], ctx)}</figcaption>}
+            </figure>
+          );
         if (b === "{{cta}}")
           return (
             <aside className="sx-callout sx-cta-box" key={i}>

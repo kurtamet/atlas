@@ -14,6 +14,8 @@ La Línea 7 del Metro de Santiago está en construcción y, según Metro, conect
 
 De poniente a oriente, la línea pasa por [Renca](/comunas/renca), [Cerro Navia](/comunas/cerro-navia), [Quinta Normal](/comunas/quinta-normal), [Santiago](/comunas/santiago) (con combinación en Puente Cal y Canto con las líneas 2 y 3, y en Baquedano con las líneas 1 y 5), [Providencia](/comunas/providencia), [Las Condes](/comunas/las-condes) y [Vitacura](/comunas/vitacura). Los nombres de estaciones aún pueden cambiar.
 
+{{chart:linea7}}
+
 {{table:linea7}}
 
 ## Dos mitades muy distintas
@@ -74,6 +76,8 @@ Santiago Metro Line 7 is under construction and, according to Metro, will link R
 ## The route
 
 From west to east, the line runs through [Renca](/comunas/renca), [Cerro Navia](/comunas/cerro-navia), [Quinta Normal](/comunas/quinta-normal), [Santiago](/comunas/santiago) (with interchanges at Puente Cal y Canto with lines 2 and 3, and at Baquedano with lines 1 and 5), [Providencia](/comunas/providencia), [Las Condes](/comunas/las-condes) and [Vitacura](/comunas/vitacura). Station names may still change.
+
+{{chart:linea7}}
 
 {{table:linea7}}
 

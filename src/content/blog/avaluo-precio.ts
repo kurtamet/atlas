@@ -20,6 +20,8 @@ Es el valor que el SII asigna a cada rol para calcular el impuesto territorial (
 - En las casas la relación es parecida: avalúo mediano de {{st:av:Hc}} UF/m² contra {{rm:Hc}} UF/m² en compraventas, unas {{ratio:Hc}} veces.
 - La brecha cambia mucho entre comunas: va de unas {{ratio:Hd:recoleta}} veces en [Recoleta](/comunas/recoleta) a {{ratio:Hd:san-ramon}} en [San Ramón](/comunas/san-ramon).
 
+{{chart:avaluo-ratio}}
+
 {{table:avaluo}}
 
 ### Por qué la brecha no es igual en todas partes
@@ -74,6 +76,8 @@ It is the value SII assigns to each rol to calculate property tax (contribucione
 - In the Metropolitan Region the median appraisal of an apartment is **{{st:av:Hd}} UF per built m²**. Sales closed at a median of **{{rm:Hd}} UF/m²**: about **{{ratio:Hd}} times** the appraisal.
 - For houses the ratio is similar: median appraisal of {{st:av:Hc}} UF/m² against {{rm:Hc}} UF/m² in sales, about {{ratio:Hc}} times.
 - The gap varies a lot between comunas: from about {{ratio:Hd:recoleta}} times in [Recoleta](/comunas/recoleta) to {{ratio:Hd:san-ramon}} in [San Ramón](/comunas/san-ramon).
+
+{{chart:avaluo-ratio}}
 
 {{table:avaluo}}
 
