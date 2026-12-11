@@ -11,9 +11,9 @@
 - ✅ Comunas con departamentos más baratos — /rankings/comunas-departamentos-baratos-santiago
 - ✅ ¿Casa o departamento? — casa-o-departamento-santiago
 - 🆕 ¿Cuánto vale mi propiedad? / avalúo fiscal vs valor comercial — avaluo-fiscal-vs-precio-venta-santiago
-- ⏳ ¿Cuánto cuesta un estacionamiento / bodega? (у нас есть UF за единицу Z/L)
-- ⏳ Precio de oficinas y locales comerciales por comuna (типы O/C)
-- ⏳ ¿Cuánto cuesta un terreno en Santiago? (тип W, UF/м² земли)
+- 🆕 ¿Cuánto cuesta un estacionamiento / bodega? — precio-estacionamiento-bodega-santiago (12.12)
+- 🆕 Precio de oficinas y locales comerciales — precio-oficinas-locales-comerciales-santiago (12.12)
+- ⏳ ¿Cuánto cuesta un terreno en Santiago? (тип W: мало сделок по коммунам, ждать больше данных)
 
 ## 2. Выбор коммуны и района (опора: /rankings/mejores-comunas-para-vivir-santiago)
 - ✅ Mejores comunas para vivir; más seguras; más verdes; mejor transporte (рейтинги)
@@ -39,9 +39,9 @@
 
 ## 5. Процесс покупки (опора: /blog/como-evaluar-propiedad-santiago)
 - ✅ Чеклист с открытыми данными
-- ⏳ ¿Qué es el rol de avalúo y cómo buscarlo? (короткая статья, ведёт в поиск по ролю)
+- 🆕 ¿Qué es el rol de avalúo y cómo buscarlo? — rol-avaluo-sii-buscar-propiedad (12.12)
 - ⏳ Contribuciones: cómo se calculan sobre el avalúo (только общие правила и ссылки на SII, без цифр, которые устаревают)
 - ⏳ Gastos de compra (notaría, CBR, tasación) — общая тема, слабая связь с нашими данными, низкий приоритет
 
 ## Правило
-Новая статья = вопрос из карты + наша цифра + ссылки на хаб, страницы коммун и карту + блок FAQ (в схему FAQPage). Раз в месяц сверять с запросами в Search Console и двигать бэклог.
+Новая статья = вопрос из карты + наша цифра + ссылки на хаб, страницы коммун и карту + блок FAQ (в схему FAQPage) + хотя бы одна картинка: график {{chart:key}} (src/lib/seo/charts.ts) и/или скриншот карты `![alt](/blog/<slug>/file.webp WxH "подпись")` в public/blog/<slug>/, ES и EN отдельно. Раз в месяц сверять с запросами в Search Console и двигать бэклог.
