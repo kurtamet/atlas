@@ -52,8 +52,10 @@ export function pageMeta(i: PageMetaInput): Metadata {
   const url = localeUrl(i.locale, i.path);
   const ogLocale = asLocale(i.locale) === "en" ? "en_US" : "es_CL";
   const image = { url: ogImage(i.locale, i.og), width: 1200, height: 630, alt: i.title };
+  // Google cuts titles at ~60 characters: drop the " · PROMETEO" suffix when it would push the title past that
+  const absolute = i.absoluteTitle || `${i.title} · ${SITE_NAME}`.length > 62;
   return {
-    title: i.absoluteTitle ? { absolute: i.title } : i.title,
+    title: absolute ? { absolute: i.title } : i.title,
     description: i.description,
     alternates: alternates(i.locale, i.path),
     robots: i.index === false ? { index: false, follow: false } : undefined,

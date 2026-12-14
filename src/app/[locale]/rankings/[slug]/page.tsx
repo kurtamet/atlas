@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const r = rankingBySlug(slug);
   if (!r) return {};
   const t = r[asLocale(locale)];
-  return pageMeta({ locale, path: `/rankings/${slug}`, title: t.title, description: t.description, modifiedTime: r.updated });
+  return pageMeta({ locale, path: `/rankings/${slug}`, title: t.seoTitle ?? t.title, description: t.seoDescription ?? t.description, modifiedTime: r.updated });
 }
 
 export default async function RankingPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

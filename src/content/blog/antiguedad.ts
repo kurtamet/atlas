@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "¿Departamento nuevo o usado? Dónde están los edificios nuevos y los antiguos en Santiago",
     description: "Año de construcción de casi 900 mil departamentos del catastro del SII: en qué comunas de Santiago predominan los edificios construidos desde 2015, dónde el parque es antiguo y qué revisar en cada caso.",
+    seoTitle: "¿Departamento nuevo o usado? Antigüedad por comuna",
+    seoDescription: "Año de construcción de 900 mil departamentos (SII): dónde predominan los edificios desde 2015, dónde el parque es antiguo y qué revisar en cada caso.",
     body: `
 Comprar nuevo o usado es una de las dudas más frecuentes. La respuesta depende mucho de la comuna, porque la oferta no es igual en toda la ciudad: en algunas comunas casi todo lo que hay son torres de la última década y en otras el parque tiene cuarenta años. El catastro del SII registra el año de construcción de cada rol habitacional, así que se puede medir comuna por comuna.
 
@@ -68,6 +70,8 @@ Aparece en el certificado de avalúo fiscal del SII y en la ficha del rol en el 
   en: {
     title: "New or resale apartment? Where Santiago's new and old buildings are",
     description: "Year built of almost 900,000 apartments in the SII catastro: which Santiago comunas are dominated by buildings from 2015 on, where the stock is old, and what to check in each case.",
+    seoTitle: "New or resale apartment? Building age by comuna",
+    seoDescription: "Year built of 900,000 apartments (SII): where buildings from 2015 on dominate, where the stock is old, and what to check in each case.",
     body: `
 New or resale is one of the most common questions. The answer depends a lot on the comuna, because supply differs across the city: in some comunas almost everything is towers from the last decade, in others the stock is forty years old. The SII catastro records the year built of every residential rol, so it can be measured comuna by comuna.
 

@@ -7,6 +7,8 @@ const r: Ranking = {
     title: "Mejores comunas para vivir en Santiago 2026: ranking con datos oficiales",
     short: "Mejores comunas para vivir",
     description: "Las 32 comunas del Gran Santiago ordenadas por el índice general PROMETEO (0–100): entorno, acceso a servicios, clima y riesgos naturales, junto al precio real del m² según el SII.",
+    seoTitle: "Mejores comunas para vivir en Santiago 2026",
+    seoDescription: "Las 32 comunas ordenadas con datos oficiales: entorno, servicios, clima y riesgos, junto al precio real del m². ¿En qué puesto está la tuya?",
     body: `
 "La mejor comuna" depende de lo que cada uno necesita, pero hay cosas que casi todos valoran: aire y áreas verdes, poco ruido, servicios a pie, buen transporte y no vivir en una zona de amenaza natural. El **índice general PROMETEO** resume eso en un número de 0 a 100 a partir de fuentes oficiales, comuna por comuna. No incluye el precio, para que puedas compararlo con lo que cuesta vivir ahí.
 
@@ -48,6 +50,8 @@ No. Las cifras de delitos dependen mucho de la población flotante y se muestran
     title: "Best comunas to live in Santiago 2026: a ranking from official data",
     short: "Best comunas to live in",
     description: "All 32 Greater Santiago comunas ranked by the PROMETEO overall score (0–100): environment, access to services, climate and natural hazards, next to the actual price per m² from SII.",
+    seoTitle: "Best comunas to live in Santiago 2026",
+    seoDescription: "All 32 comunas ranked with official data: environment, services, climate and hazards, next to the actual price per m². Where does yours rank?",
     body: `
 "The best comuna" depends on what you need, but some things matter to almost everyone: clean air and green space, little noise, services within walking distance, good transit and not living in a natural hazard zone. The **PROMETEO overall score** sums that up as a number from 0 to 100, built from official sources, comuna by comuna. It leaves price out so you can compare it with what living there costs.
 

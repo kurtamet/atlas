@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "¿Casa o departamento en Santiago? El precio por m² comparado comuna por comuna",
     description: "En la mayoría de las comunas el m² construido de casa cuesta mucho menos que el de departamento, pero no en todas. Comparación con compraventas reales del SII y qué explica las diferencias.",
+    seoTitle: "¿Casa o departamento en Santiago? Precio m² por comuna",
+    seoDescription: "En casi todas las comunas el m² de casa cuesta menos que el de departamento, pero no en todas. Comparación con compraventas reales del SII.",
     body: `
 La pregunta aparece en casi toda búsqueda de vivienda: ¿casa o departamento? Más allá de gustos, patio o mantención, hay un dato duro que se puede comparar: cuánto se paga por cada metro cuadrado construido. Con las compraventas inscritas en el SII entre {{from}} y {{to}}, PROMETEO lo calculó para cada comuna.
 
@@ -58,6 +60,8 @@ Sí. Se calcula sobre la superficie construida registrada en el Catastro del SII
   en: {
     title: "House or apartment in Santiago? Price per m² compared comuna by comuna",
     description: "In most comunas a built square metre of house costs much less than one of apartment, but not in all. A comparison with actual SII sales and what explains the gaps.",
+    seoTitle: "House or apartment in Santiago? Price per m² by comuna",
+    seoDescription: "In almost every comuna a house m² costs less than an apartment m², but not in all. Compared with actual SII sales.",
     body: `
 The question comes up in almost every home search: house or apartment? Beyond taste, garden or upkeep, there is one hard number to compare: what is paid per built square metre. With sales recorded by SII between {{from}} and {{to}}, PROMETEO computed it for each comuna.
 

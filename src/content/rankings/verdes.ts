@@ -7,6 +7,8 @@ const r: Ranking = {
     title: "Comunas más verdes y tranquilas de Santiago: vegetación, ruido y aire por comuna",
     short: "Comunas más verdes y tranquilas",
     description: "Ranking de las 32 comunas del Gran Santiago por vegetación (Sentinel-2), ruido diurno (Mapa de Ruido MMA) y material particulado PM2.5 (SINCA). Dónde hay más árboles, menos ruido y mejor aire.",
+    seoTitle: "Comunas más verdes y tranquilas de Santiago",
+    seoDescription: "Vegetación satelital, ruido diurno y PM2.5 en las 32 comunas del Gran Santiago: dónde hay más árboles, menos ruido y mejor aire.",
     body: `
 Árboles, silencio y aire limpio se notan en la vida diaria y también en el precio. PROMETEO midió la vegetación con imágenes satelitales Sentinel-2, el ruido con el Mapa de Ruido del Gran Santiago del Ministerio del Medio Ambiente y el PM2.5 con las estaciones SINCA. Esta es la tabla comuna por comuna, de la más verde a la menos verde.
 
@@ -46,6 +48,8 @@ Por ruido diurno promedio, El Bosque y La Pintana ({{EN03:el-bosque}} dBA). Dent
     title: "Greenest and quietest comunas in Santiago: vegetation, noise and air by comuna",
     short: "Greenest and quietest comunas",
     description: "All 32 Greater Santiago comunas ranked by vegetation (Sentinel-2), daytime noise (Ministry of Environment noise map) and PM2.5 (SINCA). Where there are more trees, less noise and better air.",
+    seoTitle: "Greenest and quietest comunas in Santiago",
+    seoDescription: "Satellite vegetation, daytime noise and PM2.5 in all 32 Greater Santiago comunas: where there are more trees, less noise and cleaner air.",
     body: `
 Trees, quiet and clean air show up in daily life and in price. PROMETEO measured vegetation from Sentinel-2 satellite imagery, noise from the Ministry of Environment's Greater Santiago noise map, and PM2.5 from SINCA stations. This is the comuna-by-comuna table, from greenest to least green.
 

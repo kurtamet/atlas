@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "¿Cuánto cuesta un estacionamiento o una bodega en Santiago? Precios reales por comuna",
     description: "Precio mediano de estacionamientos y bodegas vendidos en el Gran Santiago según el SII, comuna por comuna, con el rango típico y qué revisar antes de comprarlos junto con un departamento o por separado.",
+    seoTitle: "Precio de estacionamientos y bodegas en Santiago",
+    seoDescription: "Un estacionamiento se vende en unas 366 UF y una bodega en 84 UF (mediana SII). Precio por comuna, cuántos hay por departamento y qué revisar.",
     body: `
 Al comprar un departamento, el estacionamiento y la bodega suelen venderse aparte, cada uno con su propio rol. También se compran sueltos, como inversión o para un vecino del edificio. ¿Cuánto se paga realmente por ellos? Con las compraventas inscritas en el SII entre {{from}} y {{to}} se puede responder por comuna.
 
@@ -76,6 +78,8 @@ Depende del edificio y del barrio: el precio de entrada es bajo comparado con un
   en: {
     title: "How much does a parking space or storage unit cost in Santiago? Actual prices by comuna",
     description: "Median price of parking spaces and storage units sold in Greater Santiago according to SII, comuna by comuna, with the typical range and what to check before buying them with an apartment or on their own.",
+    seoTitle: "Parking space and storage prices in Santiago",
+    seoDescription: "A parking space sells for about 366 UF and a storage unit for 84 UF (SII median). Prices by comuna, spaces per apartment and what to check.",
     body: `
 When you buy an apartment, the parking space and storage unit are usually sold separately, each with its own rol. They are also bought on their own, as an investment or by a neighbour in the building. How much do people actually pay for them? With the sales recorded by SII between {{from}} and {{to}}, it can be answered by comuna.
 

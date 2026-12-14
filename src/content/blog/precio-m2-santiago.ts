@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Precio del m² en Santiago 2026: ranking de las 32 comunas con compraventas reales del SII",
     description: "Cuánto se pagó por metro cuadrado de departamentos y casas en cada comuna del Gran Santiago, según compraventas inscritas en el SII. Ranking, rangos típicos y cómo leerlos.",
+    seoTitle: "Precio del m² en Santiago 2026: las 32 comunas (SII)",
+    seoDescription: "¿Cuánto cuesta el m² en tu comuna? Ranking de departamentos y casas con compraventas reales del SII, de 23 a 95 UF/m², con rango típico.",
     body: `
 Los portales muestran precios de publicación: lo que el vendedor pide. Para saber lo que de verdad se paga hay que mirar las compraventas inscritas. El Servicio de Impuestos Internos publica cada transacción de bienes raíces (formulario F2890) y su Catastro registra la superficie construida de cada rol. Al cruzar ambos, PROMETEO calculó el precio pagado por metro cuadrado en cada comuna del Gran Santiago entre {{from}} y {{to}}.
 
@@ -58,6 +60,8 @@ De las compraventas que el SII publica en su sitio de transparencia (F2890) y de
   en: {
     title: "Price per m² in Santiago 2026: ranking of 32 comunas from actual SII sales",
     description: "What buyers actually paid per square metre for apartments and houses in each Greater Santiago comuna, based on sales recorded by Chile's tax service (SII).",
+    seoTitle: "Price per m² in Santiago 2026: all 32 comunas (SII)",
+    seoDescription: "What does a m² cost in your comuna? Apartments and houses ranked from actual SII sales, from 23 to 95 UF/m², with typical ranges.",
     body: `
 Listing sites show asking prices. To know what people actually pay you need recorded sales. Chile's tax service (SII) publishes every property transaction (form F2890), and its property register (Catastro) holds the built area of every rol. By joining the two, PROMETEO computed the price paid per square metre in every Greater Santiago comuna between {{from}} and {{to}}.
 

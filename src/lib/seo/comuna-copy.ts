@@ -48,7 +48,14 @@ export function comunaCopy(p: Profile, ds: Dataset, l: Locale): ComunaCopy {
   const q = v.QX00;
 
   const title = es ? `${p.name}: precio del m², riesgos y calidad de vida` : `${p.name}, Santiago: price per m², hazards and livability`;
-  const metaTitle = es ? `${p.name}: precio m² 2026, riesgos, transporte y entorno` : `${p.name} (Santiago) price per m² 2026, hazards, transit`;
+  // search snippet: "vivir en <comuna>" is how people search, and a price in the title earns the click
+  const metaTitle = hd
+    ? es
+      ? `Vivir en ${p.name}: m² a ${f(hd.med, 1)} UF, seguridad y riesgos`
+      : `Living in ${p.name}: ${f(hd.med, 1)} UF/m², safety, hazards`
+    : es
+      ? `Vivir en ${p.name}: precio m², seguridad y riesgos`
+      : `Living in ${p.name}, Santiago: price per m², safety, hazards`;
 
   const priceLine = hd
     ? es
@@ -65,8 +72,8 @@ export function comunaCopy(p: Profile, ds: Dataset, l: Locale): ComunaCopy {
   const summary = [priceLine + houseLine, scoreLine].filter(Boolean);
 
   const description = es
-    ? `${p.name}${hd ? `: departamentos a ${f(hd.med, 1)} UF/m²` : ""}${hc ? `, casas a ${f(hc.med, 1)} UF/m²` : ""} (SII ${from}–${to}). Riesgo de inundación, ruido, áreas verdes, transporte y seguridad comparados con las ${N} comunas.`
-    : `${p.name}${hd ? `: apartments at ${f(hd.med, 1)} UF/m²` : ""}${hc ? `, houses at ${f(hc.med, 1)} UF/m²` : ""} (SII ${from}–${to}). Flood risk, noise, green space, transit and safety compared across ${N} comunas.`;
+    ? `${hd ? `Departamentos a ${f(hd.med, 1)} UF/m²` : `${p.name}`}${hc ? ` y casas a ${f(hc.med, 1)} UF/m²` : ""} (compraventas SII). ¿Es segura ${p.name}? Delitos, transporte, ruido y riesgos vs. las ${N} comunas.`
+    : `${hd ? `Apartments at ${f(hd.med, 1)} UF/m²` : `${p.name}`}${hc ? `, houses at ${f(hc.med, 1)} UF/m²` : ""} (SII sales). Is ${p.name} safe? Crime, transit, noise and hazards vs all ${N} comunas.`;
 
   const keyFacts: Fact[] = [];
   if (hd) keyFacts.push({ label: es ? "Departamentos" : "Apartments", value: `${f(hd.med, 1)} UF/m²`, note: es ? `puesto ${p.ranks.Hd}/${N}` : `rank ${p.ranks.Hd}/${N}` });

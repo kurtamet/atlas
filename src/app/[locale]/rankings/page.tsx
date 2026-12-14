@@ -11,10 +11,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta({
     locale,
     path: "/rankings",
-    title: es ? "Rankings de comunas de Santiago: seguridad, transporte, áreas verdes, precio y riesgos" : "Santiago comuna rankings: safety, transit, green space, price and hazards",
+    title: es ? "Rankings de comunas de Santiago 2026" : "Santiago comuna rankings 2026",
     description: es
-      ? "Las 32 comunas del Gran Santiago ordenadas con datos oficiales: mejores para vivir, más seguras, mejor transporte, más verdes, departamentos más baratos y menor riesgo natural."
-      : "All 32 Greater Santiago comunas ranked with official data: best to live in, safest, best transit, greenest, cheapest apartments and least natural hazard.",
+      ? "Las 32 comunas con datos oficiales: mejores para vivir, más seguras, mejor transporte, más verdes, departamentos más baratos y menor riesgo."
+      : "All 32 comunas ranked with official data: best to live in, safest, best transit, greenest, cheapest apartments and least hazard.",
   });
 }
 

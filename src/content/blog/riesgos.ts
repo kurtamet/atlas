@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Riesgo de inundación, remoción en masa y suelo sísmico en Santiago: qué comunas están más expuestas",
     description: "Porcentaje de residentes de cada comuna del Gran Santiago que vive en zonas de inundación, remoción en masa o suelo de mala respuesta sísmica, según el MINVU y el Censo 2024.",
+    seoTitle: "Zonas de inundación en Santiago: comunas más expuestas",
+    seoDescription: "¿Tu comuna está en zona de inundación o remoción en masa? % de residentes expuestos en las 32 comunas (MINVU, Censo 2024). Revisa tu dirección.",
     body: `
 Antes de comprar, casi todos revisan metros, orientación y precio. Pocos revisan si la propiedad está en una zona de amenaza natural reconocida por el Estado. En Santiago esa información existe: el Plan Regulador Metropolitano (PRMS) y los estudios de amenaza del MINVU delimitan áreas de inundación, de remoción en masa y de suelos con mala respuesta sísmica. PROMETEO cruzó esas áreas con la población del Censo 2024 manzana por manzana.
 
@@ -43,6 +45,8 @@ Antes de comprar, casi todos revisan metros, orientación y precio. Pocos revisa
   en: {
     title: "Flood, landslide and seismic soil risk in Santiago: which comunas are most exposed",
     description: "Share of residents of each Greater Santiago comuna living in flood zones, landslide zones or very poor seismic soil, according to MINVU and the 2024 Census.",
+    seoTitle: "Flood and landslide zones in Santiago by comuna",
+    seoDescription: "Is your comuna in a flood or landslide zone? Share of residents exposed in all 32 comunas (MINVU, 2024 Census). Check your address on the map.",
     body: `
 Before buying, almost everyone checks size, orientation and price. Few check whether the property sits in a natural hazard zone recognised by the State. In Santiago that information exists: the Metropolitan Zoning Plan (PRMS) and MINVU hazard studies map flood areas, landslide areas and soils with poor seismic response. PROMETEO crossed those areas with 2024 Census population, block by block.
 

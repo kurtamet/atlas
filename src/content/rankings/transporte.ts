@@ -7,6 +7,8 @@ const r: Ranking = {
     title: "Comunas con mejor transporte público de Santiago: buses, metro y servicios a pie",
     short: "Mejor transporte público",
     description: "Ranking de las 32 comunas del Gran Santiago por salidas de buses y metro en hora punta cerca de cada edificio (DTPM) y por servicios cotidianos a pie, con el precio del m².",
+    seoTitle: "Comunas con mejor transporte público de Santiago",
+    seoDescription: "Buses y metro en hora punta cerca de cada edificio (DTPM) y servicios a pie en las 32 comunas, con el precio del m². ¿Dónde se vive sin auto?",
     body: `
 Vivir cerca de buen transporte ahorra tiempo todos los días y sostiene el valor de una propiedad. PROMETEO midió, para cada edificio del Gran Santiago, cuántas salidas de buses y metro hay en hora punta (7 a 9 h) a menos de 500 metros, y cuántos servicios cotidianos hay a pocos minutos caminando. Luego promedió por comuna.
 
@@ -46,6 +48,8 @@ Del GTFS de DTPM (Red Metropolitana de Movilidad y Metro), con todas las salidas
     title: "Santiago comunas with the best public transport: buses, metro and walkable services",
     short: "Best public transport",
     description: "All 32 Greater Santiago comunas ranked by peak-hour bus and metro departures near each building (DTPM) and by daily services within walking distance, next to the price per m².",
+    seoTitle: "Santiago comunas with the best public transport",
+    seoDescription: "Peak-hour buses and metro near each building (DTPM) and walkable services in all 32 comunas, with price per m². Where can you live without a car?",
     body: `
 Living near good transit saves time every day and supports property value. For every building in Greater Santiago, PROMETEO counted the peak-hour (7 to 9 am) bus and metro departures within 500 metres, and the daily services a few minutes' walk away. Then it averaged by comuna.
 

@@ -11,10 +11,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta({
     locale,
     path: "/comparar",
-    title: es ? "Comparar comunas de Santiago: precio, seguridad, transporte y entorno" : "Compare Santiago comunas: price, safety, transit and surroundings",
+    title: es ? "Comparar comunas de Santiago: ¿cuál conviene?" : "Compare Santiago comunas: which one to choose?",
     description: es
-      ? "Comparaciones lado a lado de las comunas que más se evalúan al comprar en Santiago: Ñuñoa o Providencia, Las Condes o Vitacura, La Florida o Peñalolén y más, con datos del SII y fuentes oficiales."
-      : "Side-by-side comparisons of the comunas people weigh most when buying in Santiago: Ñuñoa or Providencia, Las Condes or Vitacura, La Florida or Peñalolén and more, with SII and official data.",
+      ? "¿Ñuñoa o Providencia? ¿Las Condes o Vitacura? Las comunas que más se comparan, lado a lado: precio real del m² (SII), seguridad, transporte y riesgos."
+      : "Ñuñoa or Providencia? Las Condes or Vitacura? The most compared comunas side by side: actual price per m² (SII), safety, transit and hazards.",
   });
 }
 

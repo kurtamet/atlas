@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Avalúo fiscal vs. precio real: cuánto vale de verdad una propiedad en Santiago",
     description: "En el Gran Santiago un departamento se vende, en mediana, por unas dos veces su avalúo fiscal por m², y en algunas comunas por casi cuatro. Comparamos el avalúo del SII con las compraventas reales en 32 comunas y explicamos cómo estimar el valor de una propiedad.",
+    seoTitle: "Avalúo fiscal vs. precio real de venta en Santiago",
+    seoDescription: "Un departamento se vende por unas 2 veces su avalúo fiscal por m², y hasta 4 en algunas comunas. Cómo estimar cuánto vale tu propiedad con el rol.",
     body: `
 "¿Cuánto vale mi propiedad?" es una de las preguntas más buscadas por quien vende, compra o hereda. La primera cifra que aparece suele ser el **avalúo fiscal** del SII, porque figura en el certificado de avalúo y en el cobro de contribuciones. Pero el avalúo no es el precio de mercado. Para medir cuánto se separan, cruzamos el avalúo de todos los departamentos y casas del catastro con las compraventas inscritas entre {{from}} y {{to}}.
 
@@ -64,6 +66,8 @@ En [Ñuñoa](/comunas/nunoa) la mediana de compraventas equivale a unas {{ratio:
   en: {
     title: "Fiscal appraisal vs real price: what a property in Santiago is actually worth",
     description: "In Greater Santiago an apartment sells, at the median, for about twice its SII fiscal appraisal per m², and in some comunas for almost four times. We compare the appraisal with actual sales in 32 comunas and explain how to estimate a property's value.",
+    seoTitle: "Fiscal appraisal vs real sale price in Santiago",
+    seoDescription: "Apartments sell for about 2 times their fiscal appraisal per m², up to 4 in some comunas. How to estimate what your property is worth from its rol.",
     body: `
 "What is my property worth?" is one of the most searched questions by anyone selling, buying or inheriting. The first figure people find is usually the SII **avalúo fiscal** (fiscal appraisal), because it appears on the appraisal certificate and on the property tax bill. But the appraisal is not the market price. To measure the gap, we crossed the appraisal of every apartment and house in the catastro with the sales recorded between {{from}} and {{to}}.
 

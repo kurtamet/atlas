@@ -7,6 +7,8 @@ const r: Ranking = {
     title: "Comunas con menos riesgo natural de Santiago: inundación, remoción en masa y suelo sísmico",
     short: "Menos riesgo natural",
     description: "Las 32 comunas del Gran Santiago ordenadas de menor a mayor proporción de residentes en zonas oficiales de inundación, remoción en masa y suelo de muy mala respuesta sísmica (MINVU, Censo 2024).",
+    seoTitle: "Comunas con menos riesgo natural en Santiago",
+    seoDescription: "Inundación, remoción en masa y suelo sísmico: % de residentes expuestos en las 32 comunas (MINVU, Censo 2024), de menor a mayor riesgo.",
     body: `
 Ninguna comuna de Santiago está libre de sismos, pero algunas tienen mucha más población sobre zonas de amenaza reconocidas por el Estado. PROMETEO cruzó las áreas de riesgo del MINVU (Plan Regulador Metropolitano y estudios de amenaza) con la población del Censo 2024, manzana por manzana. Esta tabla las ordena de menor a mayor exposición.
 
@@ -46,6 +48,8 @@ Búscala en el mapa de PROMETEO: las capas de inundación, remoción en masa y s
     title: "Santiago comunas with the least natural hazard: flooding, landslides and seismic soil",
     short: "Least natural hazard",
     description: "All 32 Greater Santiago comunas sorted from the lowest to the highest share of residents in official flood, landslide and very poor seismic soil zones (MINVU, 2024 Census).",
+    seoTitle: "Santiago comunas with the least natural hazard",
+    seoDescription: "Flooding, landslides and seismic soil: share of residents exposed in all 32 comunas (MINVU, 2024 Census), from least to most hazard.",
     body: `
 No Santiago comuna is free of earthquakes, but some have far more people living on state-recognised hazard zones. PROMETEO crossed MINVU hazard areas (Metropolitan Zoning Plan and hazard studies) with 2024 Census population, block by block. This table sorts them from least to most exposed.
 

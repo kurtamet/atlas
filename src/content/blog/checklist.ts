@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Cómo evaluar una propiedad en Santiago antes de comprar: checklist con datos abiertos",
     description: "Guía paso a paso para revisar precio, rol, avalúo, riesgos naturales, ruido, transporte y seguridad de una propiedad en Santiago usando fuentes oficiales y gratuitas.",
+    seoTitle: "Cómo evaluar una propiedad antes de comprar: checklist",
+    seoDescription: "Paso a paso con fuentes oficiales y gratuitas: rol y avalúo, precio real, riesgos, ruido, transporte y seguridad. Qué revisar antes de firmar.",
     body: `
 Comprar una vivienda es la decisión financiera más grande para la mayoría de las familias, y en Chile gran parte de la información para evaluarla es pública. El problema es que está repartida entre el SII, el MINVU, el Ministerio del Medio Ambiente, el DTPM y la policía. Esta guía ordena qué revisar y dónde.
 
@@ -62,6 +64,8 @@ Si quieres todo lo anterior en un solo documento para una dirección concreta, e
   en: {
     title: "How to evaluate a property in Santiago before buying: a checklist with open data",
     description: "Step-by-step guide to checking price, rol, assessed value, natural hazards, noise, transit and safety of a property in Santiago, Chile, using free official sources.",
+    seoTitle: "How to evaluate a property before buying: checklist",
+    seoDescription: "Step by step with free official sources: rol and appraisal, actual price, hazards, noise, transit and safety. What to check before you sign.",
     body: `
 Buying a home is the largest financial decision most families make, and in Chile much of the information needed to assess it is public. The problem is that it is spread across SII, MINVU, the Ministry of Environment, DTPM and the police. This guide puts in order what to check and where.
 
