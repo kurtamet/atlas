@@ -7,6 +7,8 @@ const r: Ranking = {
     title: "Comunas con departamentos más baratos de Santiago 2026: precio real por m² (SII)",
     short: "Departamentos más baratos",
     description: "Dónde está el m² de departamento más económico del Gran Santiago según compraventas inscritas en el SII, con rango típico, volumen de ventas e índice de calidad de cada comuna.",
+    seoTitle: "Comunas con departamentos más baratos de Santiago",
+    seoDescription: "¿Dónde está el m² más barato? Desde unas 23 UF/m². Ranking 2026 con compraventas reales del SII, rango típico e índice de calidad por comuna.",
     body: `
 Si el presupuesto manda, la primera pregunta es dónde rinde más cada UF. Esta tabla ordena las comunas del Gran Santiago desde el departamento más económico al más caro, con precios pagados en compraventas reales inscritas en el SII entre {{from}} y {{to}}, no precios de publicación.
 
@@ -46,6 +48,8 @@ La mediana de la Región Metropolitana es {{rm:Hd}} UF por m² construido, sobre
     title: "Santiago comunas with the cheapest apartments 2026: actual price per m² (SII)",
     short: "Cheapest apartments",
     description: "Where the cheapest apartment square metre in Greater Santiago is, from sales recorded by Chile's tax service (SII), with typical range, sales volume and the overall score of each comuna.",
+    seoTitle: "Santiago comunas with the cheapest apartments",
+    seoDescription: "Where is the cheapest m²? From about 23 UF/m². 2026 ranking from actual SII sales, with typical range and quality score per comuna.",
     body: `
 When budget comes first, the question is where each UF goes furthest. This table sorts Greater Santiago comunas from the cheapest apartment to the most expensive, with prices paid in actual sales recorded by SII between {{from}} and {{to}}, not asking prices.
 

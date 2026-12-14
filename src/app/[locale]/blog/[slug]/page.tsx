@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const p = postBySlug(slug);
   if (!p) return {};
   const t = p[asLocale(locale)];
-  return pageMeta({ locale, path: `/blog/${slug}`, title: t.title, description: t.description, type: "article", publishedTime: p.date, modifiedTime: p.updated, og: { b: slug } });
+  return pageMeta({ locale, path: `/blog/${slug}`, title: t.seoTitle ?? t.title, description: t.seoDescription ?? t.description, type: "article", publishedTime: p.date, modifiedTime: p.updated, og: { b: slug } });
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ locale: string; slug: string }> }) {

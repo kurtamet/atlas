@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Las comunas con mejor relación calidad-precio de Santiago: transporte, entorno y UF/m²",
     description: "Qué comunas del Gran Santiago dan más calidad de vida y transporte público por cada UF pagada por m². Ranking con datos del SII, DTPM, MINVU y MMA.",
+    seoTitle: "Comunas con mejor calidad-precio de Santiago 2026",
+    seoDescription: "¿Dónde rinde más cada UF? Comunas ordenadas por calidad de vida, transporte y entorno por cada UF/m² pagada, con datos del SII, DTPM y MINVU.",
     body: `
 Comprar en la comuna más cara no garantiza vivir mejor, y la más barata puede salir cara si queda lejos de todo o en zona de inundación. Para comparar con algo más que intuición, PROMETEO combina el precio real por m² (compraventas del SII) con un **índice general de 0 a 100** que resume entorno, acceso a servicios y transporte, clima y riesgos naturales de cada comuna.
 
@@ -43,6 +45,8 @@ La tabla divide el índice general por el precio mediano del m² de departamento
   en: {
     title: "Santiago comunas with the best value for money: transit, environment and UF/m²",
     description: "Which Greater Santiago comunas give the most livability and public transport for every UF paid per m². Ranking built on SII, DTPM, MINVU and Ministry of Environment data.",
+    seoTitle: "Best value-for-money comunas in Santiago 2026",
+    seoDescription: "Where does each UF go furthest? Comunas ranked by livability, transit and environment per UF/m² paid, from SII, DTPM and MINVU data.",
     body: `
 Buying in the most expensive comuna does not guarantee a better life, and the cheapest one can turn out costly if it is far from everything or in a flood zone. To compare with more than intuition, PROMETEO combines the actual price per m² (SII sales) with a **0–100 overall score** that sums up environment, access to services and transit, climate and natural hazards for each comuna.
 

@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: es ? "Blog: datos del mercado inmobiliario de Santiago" : "Blog: Santiago real-estate data",
     description: es
       ? "Análisis con datos abiertos del SII, MINVU, MMA y DTPM: precio del m² por comuna, riesgos naturales, entorno, transporte y guías para comprar en Santiago."
-      : "Analysis with open data from SII, MINVU, the Ministry of Environment and DTPM: price per m² by comuna, natural hazards, environment, transit and buying guides for Santiago.",
+      : "Open-data analysis (SII, MINVU, DTPM): price per m² by comuna, natural hazards, environment, transit and buying guides for Santiago.",
   });
 }
 

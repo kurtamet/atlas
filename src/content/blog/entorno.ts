@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Áreas verdes, ruido y contaminación por comuna en Santiago: el mapa ambiental con datos satelitales",
     description: "Qué comunas del Gran Santiago son más verdes, más tranquilas y con mejor aire. Ranking con imágenes Sentinel-2, el Mapa de Ruido del MMA y estaciones SINCA.",
+    seoTitle: "Áreas verdes, ruido y aire por comuna en Santiago",
+    seoDescription: "Vegetación satelital (Sentinel-2), ruido (MMA) y PM2.5 (SINCA) en las 32 comunas: dónde hay más árboles, menos ruido y mejor aire.",
     body: `
 El entorno no aparece en la escritura, pero se nota todos los días: la sombra de los árboles en verano, el ruido de la avenida de noche, el aire en invierno. PROMETEO mide tres cosas en cada comuna del Gran Santiago con fuentes públicas y comparables.
 
@@ -34,6 +36,8 @@ Las áreas verdes bajan la temperatura en verano y se asocian a precios más alt
   en: {
     title: "Green space, noise and air pollution by comuna in Santiago: an environmental map from satellite data",
     description: "Which Greater Santiago comunas are greenest, quietest and have the cleanest air. Ranking from Sentinel-2 imagery, the Ministry of Environment noise map and SINCA stations.",
+    seoTitle: "Green space, noise and air by comuna in Santiago",
+    seoDescription: "Satellite vegetation (Sentinel-2), noise (MMA) and PM2.5 (SINCA) in all 32 comunas: where there are more trees, less noise and cleaner air.",
     body: `
 The environment is not in the deed, but you feel it every day: tree shade in summer, avenue noise at night, the air in winter. PROMETEO measures three things in every Greater Santiago comuna with public, comparable sources.
 

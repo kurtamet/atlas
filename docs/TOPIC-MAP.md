@@ -33,6 +33,7 @@
 - ✅ Ликвидность и профили — invertir-departamento-santiago-2026
 - ✅ Transporte y precio — transporte-precio-departamento-santiago
 - 🆕 Línea 7 del Metro: precios hoy por comuna — linea-7-metro-precios-comunas
+- 🆕 ¿Qué comunas tienen más plusvalía? + Ñuñoa / La Cisterna / Estación Central — plusvalia-comunas-santiago (14.12, из Search Console)
 - ⏳ Líneas 8 y 9 del Metro (Puente Alto, La Pintana, La Florida) — тот же формат, когда добавим эти коммуны
 - ⏳ Comunas con más edificios nuevos = sobreoferta (частично в статье про возраст)
 - ⏳ Rentabilidad de arriendo — нет данных по аренде, только с открытой выдачей в отчёте
@@ -42,6 +43,14 @@
 - 🆕 ¿Qué es el rol de avalúo y cómo buscarlo? — rol-avaluo-sii-buscar-propiedad (12.12)
 - ⏳ Contribuciones: cómo se calculan sobre el avalúo (только общие правила и ссылки на SII, без цифр, которые устаревают)
 - ⏳ Gastos de compra (notaría, CBR, tasación) — общая тема, слабая связь с нашими данными, низкий приоритет
+
+## Из Search Console (14.12.2026, 28 дней: 11 кликов, 193 показа)
+- Главный кластер запросов: **plusvalía** (комуны с лучшей plusvalía, «comprar en pozo», Ñuñoa vs La Cisterna vs Estación Central, barrios del centro). Закрыто статьёй про plusvalía + 3 новыми сравнениями.
+- **Безопасность**: «comunas más peligrosas», «conchalí es peligroso». Рейтинг безопасности переименован в «más seguras y más peligrosas», добавлен вопрос в FAQ.
+- **Rol/avalúo**: «rol sii», «avaluo fiscal por rol», «mapas de roles sii», «sii avaluo fiscal detallado». Заголовок статьи про rol переписан под эти запросы.
+- ⏳ Barrios del centro de Santiago (Lastarria, Barrio Brasil, Santa Isabel...): где покупать квартиру. Нужны наши зоны ~600 м с названиями районов.
+- ⏳ Departamentos de lujo: Vitacura vs Las Condes (есть сравнение; можно статью о верхнем сегменте, p75 цен).
+- ⏳ Повторять разбор выгрузки раз в месяц.
 
 ## Правило
 Новая статья = вопрос из карты + наша цифра + ссылки на хаб, страницы коммун и карту + блок FAQ (в схему FAQPage) + хотя бы одна картинка: график {{chart:key}} (src/lib/seo/charts.ts) и/или скриншот карты `![alt](/blog/<slug>/file.webp WxH "подпись")` в public/blog/<slug>/, ES и EN отдельно. Раз в месяц сверять с запросами в Search Console и двигать бэклог.

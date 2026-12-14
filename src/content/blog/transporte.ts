@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "¿Más transporte, departamento más caro? Lo que de verdad explica el precio del m² en Santiago",
     description: "Cruzamos el precio real del m² (SII) con buses y metro (DTPM), servicios a pie, áreas verdes, ruido y delitos en las 32 comunas. El resultado contradice una idea muy repetida.",
+    seoTitle: "¿El Metro sube el precio del m² en Santiago?",
+    seoDescription: "Cruzamos el precio real del m² (SII) con buses y metro, servicios a pie, áreas verdes y delitos en 32 comunas. El resultado contradice una idea muy repetida.",
     body: `
 "Cerca del Metro vale más" es una de las frases más repetidas del mercado inmobiliario. Dentro de una misma comuna suele ser cierto. Pero si se comparan comunas entre sí, los datos de Santiago cuentan otra historia: la frecuencia de transporte público no es lo que separa una comuna cara de una barata.
 
@@ -65,6 +67,8 @@ Independencia y San Miguel combinan buena conectividad y servicios a pie con dep
   en: {
     title: "More transit, pricier apartment? What really explains the price per m² in Santiago",
     description: "We crossed the actual price per m² (SII) with buses and metro (DTPM), walkable services, green space, noise and crime across 32 comunas. The result contradicts a common belief.",
+    seoTitle: "Does the Metro raise the price per m² in Santiago?",
+    seoDescription: "We crossed actual price per m² (SII) with buses and metro, walkable services, green space and crime in 32 comunas. The result contradicts a common belief.",
     body: `
 "Near the Metro means more expensive" is one of the most repeated lines in real estate. Within a single comuna it is often true. But when you compare comunas with each other, Santiago's data tells a different story: public transport frequency is not what separates an expensive comuna from a cheap one.
 

@@ -11,10 +11,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta({
     locale,
     path: "/comunas",
-    title: es ? "Precio del m² por comuna en Santiago 2026: ranking con datos del SII" : "Price per m² by comuna in Santiago 2026: SII data ranking",
+    title: es ? "Precio del m² por comuna en Santiago 2026 (SII)" : "Price per m² by comuna in Santiago 2026 (SII)",
     description: es
-      ? `Ranking de las ${ds.total} comunas del Gran Santiago: UF/m² de departamentos y casas según compraventas del SII, índice de calidad general, transporte y riesgo de inundación.`
-      : `Ranking of ${ds.total} Greater Santiago comunas: UF per m² for apartments and houses from SII sales, overall livability score, transit and flood risk.`,
+      ? `¿Cuánto cuesta el m² en tu comuna? Las ${ds.total} comunas del Gran Santiago con precios reales del SII, seguridad, transporte y riesgos.`
+      : `What does a m² cost in your comuna? All ${ds.total} Greater Santiago comunas with actual SII prices, safety, transit and hazards.`,
   });
 }
 

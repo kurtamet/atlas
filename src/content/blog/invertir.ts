@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Invertir en departamentos en Santiago 2026: dónde se compra y se vende de verdad",
     description: "Cinco comunas concentran casi seis de cada diez compraventas de departamentos del Gran Santiago. Volumen, precio y rango típico por comuna según el SII, y qué mirar antes de invertir.",
+    seoTitle: "Dónde invertir en departamentos en Santiago 2026",
+    seoDescription: "5 comunas concentran casi 6 de cada 10 ventas de departamentos. Liquidez, precio por m² y rango típico por comuna (SII), y qué mirar antes de invertir.",
     body: `
 Quien compra para arrendar suele empezar por el precio y el arriendo esperado. Hay una tercera variable que se mira menos y pesa mucho cuando llega el momento de vender: la **liquidez**, es decir, cuántas compraventas hay en la comuna. Un mercado profundo permite vender más rápido y con menos descuento. Con los registros del SII se puede medir.
 
@@ -65,6 +67,8 @@ Porque determina cuánto tardas en vender y con cuánto descuento. En comunas co
   en: {
     title: "Investing in apartments in Santiago 2026: where properties actually change hands",
     description: "Five comunas account for almost six in ten apartment sales in Greater Santiago. Volume, price and typical range by comuna from SII records, and what to check before investing.",
+    seoTitle: "Where to invest in apartments in Santiago 2026",
+    seoDescription: "5 comunas account for almost 6 in 10 apartment sales. Liquidity, price per m² and typical range by comuna (SII), and what to check before investing.",
     body: `
 Buy-to-let investors usually start with price and expected rent. A third variable gets less attention but matters a lot when it is time to sell: **liquidity**, meaning how many sales the comuna has. A deep market lets you sell faster and at a smaller discount. SII records make it measurable.
 

@@ -57,6 +57,34 @@ export function chartData(key: string, ds: Dataset, l: Locale): BarChartData | n
       return typeChart(ds, l, "C", 20, { es: ["Locales comerciales: UF por m² construido", "UF/m²", "precio mediano de locales comerciales en UF por m²"], en: ["Retail units: UF per built m²", "UF/m²", "median retail price in UF per m²"] });
     case "apartments":
       return typeChart(ds, l, "Hd", 50, { es: ["Departamentos: UF por m² construido", "UF/m²", "precio mediano de departamentos en UF por m²"], en: ["Apartments: UF per built m²", "UF/m²", "median apartment price in UF per m²"] });
+    case "liquidity": {
+      const rows = P.filter((p) => p.types.Hd).sort((a, b) => b.types.Hd!.n - a.types.Hd!.n).slice(0, 15);
+      if (!rows.length) return null;
+      const win = `${monthYear(l, ds.period[0])}–${monthYear(l, ds.period[1])}`;
+      return {
+        title: es ? `Compraventas de departamentos por comuna, las 15 con más ventas (${win})` : `Apartment sales by comuna, the 15 with the most sales (${win})`,
+        unit: es ? "ventas" : "sales",
+        decimals: 0,
+        bars: rows.map((p) => bar(p, p.types.Hd!.n)),
+        note: es ? "Compraventas inscritas de una unidad principal (SII F2890 + Detalle Catastral)." : "Recorded sales of one main unit (SII F2890 + Detalle Catastral).",
+        alt: es ? `Gráfico de barras: número de compraventas de departamentos, de ${rows[0].name} (${rows[0].types.Hd!.n}) a ${rows.at(-1)!.name} (${rows.at(-1)!.types.Hd!.n}).` : `Bar chart: number of apartment sales, from ${rows[0].name} (${rows[0].types.Hd!.n}) to ${rows.at(-1)!.name} (${rows.at(-1)!.types.Hd!.n}).`,
+      };
+    }
+    case "value-score": {
+      const rows = P.filter((p) => p.types.Hd && p.types.Hd.n >= 50 && p.values.QX00 !== undefined)
+        .map((p) => ({ p, r: Math.round((100 * p.values.QX00) / p.types.Hd!.med) / 10 }))
+        .sort((a, b) => b.r - a.r)
+        .slice(0, 15);
+      if (!rows.length) return null;
+      return {
+        title: es ? "Puntos del índice general por cada 10 UF/m² de departamento (las 15 mejores)" : "Overall score points per 10 UF/m² of apartment (top 15)",
+        unit: es ? "puntos" : "points",
+        decimals: 1,
+        bars: rows.map(({ p, r }) => bar(p, r)),
+        note: es ? "Índice general PROMETEO (0–100: entorno, acceso, clima y riesgos) dividido por la mediana de compraventas de departamentos (SII). Solo comunas con al menos 50 ventas." : "PROMETEO overall score (0–100: environment, access, climate, hazards) divided by the apartment sales median (SII). Only comunas with at least 50 sales.",
+        alt: es ? `Gráfico de barras: calidad por precio, de ${rows[0].p.name} (${rows[0].r}) a ${rows.at(-1)!.p.name} (${rows.at(-1)!.r}) puntos por cada 10 UF/m².` : `Bar chart: quality per price, from ${rows[0].p.name} (${rows[0].r}) to ${rows.at(-1)!.p.name} (${rows.at(-1)!.r}) points per 10 UF/m².`,
+      };
+    }
     case "avaluo-ratio": {
       const rows = P.map((p) => ({ p, r: avaluoRatio(p.types.Hd, p.stock.Hd) })).filter((x): x is { p: Profile; r: number } => typeof x.r === "number").sort((a, b) => b.r - a.r);
       const rmr = avaluoRatio(ds.rm.Hd, ds.rmStock.Hd);

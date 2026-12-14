@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Cómo leer las cifras de delitos por comuna en Santiago: CEAD, ENUSC y la trampa de la población flotante",
     description: "Por qué Santiago Centro parece la comuna más peligrosa, qué mide cada fuente oficial y cómo usar los datos de seguridad al elegir dónde comprar o arrendar.",
+    seoTitle: "Delitos por comuna en Santiago: cómo leer CEAD y ENUSC",
+    seoDescription: "¿Por qué Santiago Centro parece la comuna más peligrosa? Qué mide cada cifra oficial de delitos y cómo usarla al elegir dónde vivir.",
     body: `
 "¿Es segura la comuna?" es casi siempre la primera pregunta al buscar vivienda. Las respuestas que circulan suelen basarse en una sola cifra, a veces mal leída. En Chile hay dos fuentes oficiales que miden cosas distintas, y entender la diferencia cambia las conclusiones.
 
@@ -64,6 +66,8 @@ Maipú ({{RS01:maipu}} casos por 100 mil, {{Hd:maipu}} UF/m²), Peñalolén ({{R
   en: {
     title: "How to read crime figures by comuna in Santiago: CEAD, ENUSC and the daytime-population trap",
     description: "Why downtown Santiago looks like the most dangerous comuna, what each official source measures, and how to use safety data when choosing where to buy or rent.",
+    seoTitle: "Crime by comuna in Santiago: reading CEAD and ENUSC",
+    seoDescription: "Why does downtown Santiago look like the most dangerous comuna? What each official crime figure measures and how to use it to choose where to live.",
     body: `
 "Is the comuna safe?" is almost always the first question when house-hunting. The answers going around are usually based on a single figure, sometimes misread. Chile has two official sources that measure different things, and understanding the difference changes the conclusions.
 

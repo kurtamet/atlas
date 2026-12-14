@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Línea 7 del Metro: precios por m² hoy en las comunas por donde pasará",
     description: "La Línea 7 unirá Renca y Vitacura, con apertura proyectada para 2028. Precio por m² de departamentos y casas, transporte actual y antigüedad del parque en cada comuna del trazado, con datos del SII.",
+    seoTitle: "Línea 7 del Metro: precio del m² en sus comunas",
+    seoDescription: "Renca–Vitacura, apertura proyectada para 2028: cuánto cuesta hoy el m² en cada comuna del trazado, de 23 a 95 UF/m² (SII), y qué revisar.",
     body: `
 La Línea 7 del Metro de Santiago está en construcción y, según Metro, conectará Renca con Vitacura en unos 37 minutos, con 19 estaciones y unos 26 km de trazado. La apertura está proyectada para 2028. Una línea nueva es una de las razones más citadas para comprar "antes de que suba", así que conviene ver de dónde parte cada comuna: cuánto cuesta hoy el m², cuánto transporte tiene ya y qué tipo de edificios se venden.
 
@@ -70,6 +72,8 @@ Los estudios sobre líneas anteriores en Santiago muestran alzas cerca de las es
   en: {
     title: "Metro Line 7: today's price per m² in the comunas along the route",
     description: "Line 7 will link Renca and Vitacura, with opening planned for 2028. Price per m² for apartments and houses, current transit and age of the stock in every comuna on the route, from SII data.",
+    seoTitle: "Metro Line 7: price per m² in its comunas",
+    seoDescription: "Renca–Vitacura, planned for 2028: what a m² costs today in each comuna on the route, from 23 to 95 UF/m² (SII), and what to check.",
     body: `
 Santiago Metro Line 7 is under construction and, according to Metro, will link Renca and Vitacura in about 37 minutes, with 19 stations and about 26 km of track. Opening is planned for 2028. A new line is one of the most cited reasons to buy "before prices rise", so it helps to see where each comuna starts from: what a m² costs today, how much transit it already has and what kind of buildings sell.
 

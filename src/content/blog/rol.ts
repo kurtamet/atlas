@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Qué es el rol de avalúo del SII y cómo buscar una propiedad por su rol",
     description: "El rol identifica cada departamento, casa, estacionamiento y bodega ante el SII. Qué significa cada número, dónde encontrarlo, qué datos entrega y cómo usarlo para ver precio, avalúo y entorno en el mapa.",
+    seoTitle: "Rol SII: busca el avalúo fiscal por rol en un mapa",
+    seoDescription: "Qué es el rol de avalúo, dónde encontrarlo y cómo buscar cualquier rol del Gran Santiago en un mapa: superficie, año, destino y avalúo fiscal, gratis.",
     body: `
 Cada propiedad en Chile tiene un **rol de avalúo**: el número con que el Servicio de Impuestos Internos (SII) la identifica para el avalúo fiscal y las contribuciones. Es el dato más útil para revisar una propiedad antes de comprar, porque no depende de cómo esté escrita la dirección en un aviso. Solo en las 32 comunas del Gran Santiago que cubre PROMETEO, el catastro del SII tiene más de 3 millones de roles.
 
@@ -78,6 +80,8 @@ Sí. En el mapa de PROMETEO escribe el rol y la comuna, por ejemplo «rol 3006-4
   en: {
     title: "What the SII rol number is and how to look up a property by its rol",
     description: "The rol identifies every apartment, house, parking space and storage unit with Chile's tax service (SII). What each number means, where to find it, what it tells you and how to use it to see price, appraisal and surroundings on the map.",
+    seoTitle: "SII rol: look up the fiscal appraisal by rol on a map",
+    seoDescription: "What the SII rol is, where to find it and how to look up any rol in Greater Santiago on a map: area, year, use and fiscal appraisal, free.",
     body: `
 Every property in Chile has a **rol de avalúo**: the number the Servicio de Impuestos Internos (SII) uses to identify it for the fiscal appraisal and property tax. It is the most useful piece of data for checking a property before buying, because it does not depend on how an address is written in a listing. In the 32 Greater Santiago comunas that PROMETEO covers alone, the SII catastro holds more than 3 million rols.
 

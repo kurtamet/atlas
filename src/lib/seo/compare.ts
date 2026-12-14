@@ -27,6 +27,10 @@ export const PAIRS: Array<[string, string]> = [
   ["maipu", "pudahuel"],
   ["maipu", "cerrillos"],
   ["quilicura", "huechuraba"],
+  // from Search Console queries (2026-12)
+  ["nunoa", "la-cisterna"],
+  ["la-cisterna", "estacion-central"],
+  ["nunoa", "estacion-central"],
 ];
 
 export const pairSlug = (a: string, b: string) => `${a}-vs-${b}`;
@@ -139,10 +143,12 @@ export function compareCopy(A: Profile, B: Profile, ds: Dataset, l: Locale): Com
   const [safer, riskier] = risk(A) <= risk(B) ? [A, B] : [B, A];
   if (hz(riskier)) v.push(es ? `Riesgos naturales: ${riskier.name} tiene ${hz(riskier)}${hz(safer) ? `; ${safer.name}, ${hz(safer)}` : `, mientras ${safer.name} tiene poca exposición`}. Revisa la dirección exacta en el mapa.` : `Natural hazards: ${riskier.name} has ${hz(riskier)}${hz(safer) ? `; ${safer.name}, ${hz(safer)}` : `, while ${safer.name} has little exposure`}. Check the exact address on the map.`);
 
-  const title = es ? `${A.name} o ${B.name}: ¿dónde conviene comprar? Precio, seguridad y entorno` : `${A.name} vs ${B.name}: where to buy? Price, safety and surroundings`;
+  const title = es ? `${A.name} o ${B.name}: ¿dónde conviene comprar?` : `${A.name} or ${B.name}: where to buy in Santiago?`;
+  const pa = A.types.Hd?.med, pb = B.types.Hd?.med;
+  const prices = pa && pb ? (es ? `Departamentos: ${A.name} ${f(pa, 1)} vs. ${B.name} ${f(pb, 1)} UF/m² (SII). ` : `Apartments: ${A.name} ${f(pa, 1)} vs ${B.name} ${f(pb, 1)} UF/m² (SII). `) : "";
   const description = es
-    ? `Comparación de ${A.name} y ${B.name} con datos oficiales: precio real del m² (SII), delitos (CEAD), transporte, áreas verdes, ruido y riesgos naturales.`
-    : `${A.name} and ${B.name} compared with official data: actual price per m² (SII), crime (CEAD), transit, green space, noise and natural hazards.`;
+    ? `${prices}Seguridad, transporte, entorno y riesgos lado a lado.`
+    : `${prices}Safety, transit, surroundings and hazards side by side.`;
   const lead = es
     ? `${A.name} y ${B.name} suelen estar en la misma lista de quien busca vivienda en Santiago. Aquí están lado a lado, con compraventas reales del SII y fuentes públicas de seguridad, transporte, entorno y riesgo. En verde, el mejor valor de cada fila.`
     : `${A.name} and ${B.name} are often on the same shortlist for people looking for a home in Santiago. Here they are side by side, with actual SII sales and public sources on safety, transit, environment and hazards. Green marks the better value in each row.`;

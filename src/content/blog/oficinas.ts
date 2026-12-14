@@ -7,6 +7,8 @@ const post: Post = {
   es: {
     title: "Precio de oficinas y locales comerciales en Santiago por comuna: UF/m² de compraventas reales",
     description: "Cuánto se paga por m² de oficina y de local comercial en cada comuna del Gran Santiago según las compraventas inscritas en el SII, por qué Santiago centro es tan barato y qué revisar antes de invertir.",
+    seoTitle: "Precio del m² de oficinas y locales en Santiago",
+    seoDescription: "Oficinas a 60 UF/m² y locales a 45 UF/m² (mediana de compraventas SII). Ranking por comuna y por qué en el centro cuestan la mitad.",
     body: `
 Oficinas y locales comerciales son la otra mitad del mercado para inversionistas: rentas más altas que la vivienda, pero también más riesgo de vacancia. Los portales muestran precios de publicación; aquí usamos lo que efectivamente se pagó, según las compraventas inscritas en el SII entre {{from}} y {{to}}.
 
@@ -66,6 +68,8 @@ En Providencia ({{n:O:providencia}} ventas), Las Condes ({{n:O:las-condes}}) y S
   en: {
     title: "Office and retail prices in Santiago by comuna: UF/m² from actual sales",
     description: "What buyers pay per m² for offices and retail units in each Greater Santiago comuna according to SII-recorded sales, why downtown Santiago is so cheap, and what to check before investing.",
+    seoTitle: "Office and retail price per m² in Santiago",
+    seoDescription: "Offices at 60 UF/m² and retail at 45 UF/m² (SII sales median). Ranked by comuna, and why downtown costs half.",
     body: `
 Offices and retail units are the other half of the market for investors: higher yields than housing, but also more vacancy risk. Portals show asking prices; here we use what was actually paid, according to the sales recorded by SII between {{from}} and {{to}}.
 
