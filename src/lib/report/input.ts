@@ -61,6 +61,8 @@ export interface ReportInput {
   mix?: Mix | null;
   /** price benchmark of the unit's (or the building's main) kind, and the estimate for the picked unit */
   valuation?: Valuation | null;
+  /** benchmark of every property type with sales in the zone or comuna (offices, retail, apartments…) */
+  typeBench?: Valuation[] | null;
 }
 
 function percentile(all: AreaLike | null, id: string, v: number): number | null {
@@ -104,6 +106,7 @@ export function buildReportInput(a: {
   unit?: Unit | null;
   mix?: Mix | null;
   valuation?: Valuation | null;
+  typeBench?: Valuation[] | null;
 }): ReportInput {
   const metrics = METRICS.map((m) => metricValue(m, a.zone, a.comuna, a.zones, a.comunas)).filter((x): x is MetricValue => !!x);
   const by = (id: string) => metrics.find((m) => m.id === id)?.favour;
@@ -146,6 +149,7 @@ export function buildReportInput(a: {
     unit: a.unit ?? null,
     mix: a.mix ?? null,
     valuation: a.valuation ?? null,
+    typeBench: a.typeBench ?? null,
   };
 }
 
@@ -153,7 +157,8 @@ export function buildReportInput(a: {
 export function promptPayload(i: ReportInput) {
   return { locale: i.locale, object: i.object, metrics: i.metrics, walk: i.walk, metroName: i.metroName, hazards: i.hazards, price: i.price, flags: i.flags, scores: i.scores, extras: i.extras, catastro: i.catastro ?? null,
     unit: i.unit ? { kind: i.unit.kind, rol: i.unit.rol, address: i.unit.dir, m2: i.unit.m2 || null, year: i.unit.yr || null, avaluoUF: i.unit.av || null } : null,
-    buildingUnits: i.mix ?? null, valuation: i.valuation ?? null };
+    buildingUnits: i.mix ?? null, valuation: i.valuation ?? null,
+    typeBench: i.typeBench?.map(({ kind, basis, level, n, med, p25, p75 }) => ({ kind, basis, level, n, med, p25, p75 })) ?? null };
 }
 
 /** verdict from scores and flags alone: used for the free preview and the no-AI draft */

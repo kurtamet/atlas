@@ -129,9 +129,29 @@ export default function ReportDocument({ input, ai, source }: { input: ReportInp
             )}
             <p>{d(`valueBench_${val.basis}`, benchArgs)}{val.rmMed && val.level !== "RM" ? ` ${d("valueRm", { med: num(val.rmMed, 1) })}` : ""}</p>
             {val.estimate && <p className="rd-note">{val.basis === "unit" ? d("estimateNoteUnit") : d("estimateNote", { m2: num(val.area ?? 0) })}</p>}
-            {input.price && <h4 className="rd-h4">{d("comunaContext")}</h4>}
           </>
         )}
+        {input.typeBench && input.typeBench.length > 1 && (
+          <>
+            <h4 className="rd-h4">{d("typeTable")}</h4>
+            <table className="rd-table rd-types">
+              <thead><tr><th>{d("typeKind")}</th><th>{d("typeMed")}</th><th>{d("typeRange")}</th><th>{d("typeN")}</th><th>{d("typeWhere")}</th></tr></thead>
+              <tbody>
+                {input.typeBench.map((b) => (
+                  <tr key={b.kind} className={b.kind === val?.kind ? "on" : undefined}>
+                    <td>{u(`type_${b.kind}`)}</td>
+                    <td>{num(b.med, 1)} UF/m²</td>
+                    <td>{num(b.p25, 1)}–{num(b.p75, 1)}</td>
+                    <td>{num(b.n)}</td>
+                    <td>{u(`where_${b.level}`)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="rd-note">{d("typeTableNote")}</p>
+          </>
+        )}
+        {val && input.price && <h4 className="rd-h4">{d("comunaContext")}</h4>}
         {input.price ? (
           <>
             <p>{d("priceLine", { comuna: input.object.comuna, median: num(input.price.median), p25: num(input.price.p25), p75: num(input.price.p75), n: num(input.price.n) })}</p>

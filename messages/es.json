@@ -428,7 +428,16 @@
       "search": "Buscar por número (p. ej. DP 501, OF 32)",
       "refine": "{n} más: escribe el número para filtrar.",
       "none": "Sin unidades con ese filtro.",
-      "teaserValue": "Incluye el valor estimado de {unit} según ventas recientes del mismo tipo, riesgos, entorno y qué verificar. PDF de 4 páginas."
+      "teaserValue": "Incluye el valor estimado de {unit} según ventas recientes del mismo tipo, riesgos, entorno y qué verificar. PDF de 4 páginas.",
+      "typeLabel": "Valor de referencia para",
+      "type_Hd": "Departamentos",
+      "type_Hc": "Casas",
+      "type_O": "Oficinas",
+      "type_C": "Locales",
+      "type_I": "Industria y bodegas",
+      "type_W": "Terrenos",
+      "priceTitle": "Precio por tipo de propiedad",
+      "pickType": "Elige el tipo de propiedad para ver su precio por m² en la zona y usarlo en el informe."
     }
   },
   "report": {
@@ -561,7 +570,14 @@
     "tileBench": "{kind}, UF/m² {where}",
     "comunaContext": "Contexto: todas las compraventas de la comuna",
     "fb_valueEst": "Según ventas recientes de {kind} {where}, el valor estimado de esta unidad está entre {low} y {high} UF. Es una estimación estadística, no una tasación.",
-    "fb_valueBench": "Las ventas recientes de {kind} {where} tienen una mediana de {med} UF/m². El precio de esta unidad no se conoce."
+    "fb_valueBench": "Las ventas recientes de {kind} {where} tienen una mediana de {med} UF/m². El precio de esta unidad no se conoce.",
+    "typeTable": "Precios por tipo de propiedad",
+    "typeKind": "Tipo",
+    "typeMed": "Mediana",
+    "typeRange": "Mitad central",
+    "typeN": "Ventas",
+    "typeWhere": "Base",
+    "typeTableNote": "Compraventas 2024–2026 (SII). UF por m² construido; terrenos, UF por m² de terreno. Base: zona (~600 m) si hay suficientes ventas, si no la comuna o la región. En negrita, el tipo elegido para este informe."
   },
   "trends": {
     "loading": "Cargando datos…",

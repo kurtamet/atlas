@@ -5,7 +5,7 @@ import { TrialHint } from "./commerce/TrialCta";
 import ObjectReport, { type PriceInfo } from "./ObjectReport";
 import { buildReportInput } from "@/lib/report/input";
 import { catastroOf } from "@/lib/object/catastro";
-import { ACCESSORY, KINDS, loadTypePrices, mainKind, mixOf, unitKind, unitLabel, valuation, type TypePricesFile, type Unit } from "@/lib/object/units";
+import { ACCESSORY, KINDS, allValuations, benchKinds, loadTypePrices, mainKind, mixOf, unitKind, unitLabel, valuation, type TypePricesFile, type Unit, type UnitKind } from "@/lib/object/units";
 import UnitPicker from "./UnitPicker";
 import BuyReport from "./commerce/BuyReport";
 import { ReportInfoButton } from "./commerce/ReportInfo";
@@ -53,6 +53,8 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
   const [fetched, setFetched] = useState<{ key: string; units: Unit[] } | null>(null);
   const [picked, setPicked] = useState<{ key: string; unit: Unit | null } | null>(null);
   const [picking, setPicking] = useState<"card" | "buy" | null>(null);
+  // property type the price benchmark is about, chosen without picking a unit (offices in a mixed tower…)
+  const [typeSel, setTypeSel] = useState<{ key: string; kind: UnitKind } | null>(null);
   const [typePrices, setTypePrices] = useState<TypePricesFile | null>(null);
   const locale = useLocale();
   const cat = catastroOf(osm);
@@ -78,8 +80,12 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
   const units = rolUnit ? [rolUnit] : fetched?.key === objKey ? fetched.units : null;
   // a house or a single shop: the report is about that unit without asking
   const mainUnits = units?.filter((u) => !ACCESSORY.has(u.kind)) ?? [];
-  const unit = picked?.key === objKey ? picked.unit : rolUnit ?? (mainUnits.length === 1 ? mainUnits[0] : null);
-  const setUnit = (u: Unit | null) => setPicked({ key: objKey, unit: u });
+  const selKind = typeSel?.key === objKey ? typeSel.kind : null;
+  const anyUnit = picked?.key === objKey ? picked.unit : rolUnit ?? (mainUnits.length === 1 ? mainUnits[0] : null);
+  // a unit of another type than the chosen one is not what the report values
+  const unit = anyUnit && (!selKind || anyUnit.kind === selKind) ? anyUnit : null;
+  const setUnit = (u: Unit | null) => { setPicked({ key: objKey, unit: u }); if (u) setTypeSel(null); };
+  const setKind = (k: UnitKind) => setTypeSel({ key: objKey, kind: k });
   useEffect(() => {
     let live = true;
     loadCtx().then(([p, h]) => live && setFacts(pointFacts(lngLat, p, h))).catch(() => live && setFacts(null));
@@ -91,24 +97,46 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
   const obs = facts ? observations(facts, { zone, comuna }) : null;
   const mix = units?.length ? mixOf(units) : null;
   // kind of what the report is about: the picked unit, else the building's main kind (tile fallback: homes)
-  const kind = unit?.kind ?? (mix ? mainKind(mix) : cat?.ds === "H" ? null : cat?.ds ? unitKind(cat.ds) : null);
   const where = { zone: zone ? String(zone.id) : null, cut: comuna?.code as string | number | undefined };
+  const kind = selKind ?? unit?.kind ?? (mix ? mainKind(mix) : cat?.ds === "H" ? null : cat?.ds ? unitKind(cat.ds) : null);
+  // types with sales here; the building's own type stays selectable even without local sales
+  const kindOptions = (() => {
+    const ks = benchKinds(typePrices, where);
+    return kind && !ks.includes(kind) && !ACCESSORY.has(kind) && kind !== "X" ? [kind, ...ks] : ks;
+  })();
   const bench = valuation(typePrices, kind, where);
   const makeInput = () => {
     if (!facts || !obs) return null;
     return buildReportInput({
       locale: locale === "en" ? "en" : "es", title: unit && !rolKey ? `${title} · ${unitLabel(unit.dir)}` : title, lngLat, area, height: Number.isFinite(height) && height > 0 ? height : undefined, facts, obs, zone, comuna, zones, comunas, price, pricePeriod,
       catastro: cat ? { ...cat, ...(osm.rol ? { rol: String(osm.rol) } : {}) } : null,
-      unit, mix, valuation: valuation(typePrices, kind, where, unit?.m2),
+      unit, mix, valuation: valuation(typePrices, kind, where, unit?.m2), typeBench: allValuations(typePrices, where),
     });
   };
   const canPick = (units?.length ?? 0) > 1;
   const unitLine = (u: Unit) => [t(`unit.kind_${u.kind}`), unitLabel(u.dir) !== u.dir || !rolKey ? unitLabel(u.dir) : null, u.m2 ? t("cat.m2", { m2: u.m2 }) : null, u.yr ? t("cat.year", { y: u.yr }) : null].filter(Boolean).join(" · ");
-  const unitSlot = canPick ? (
-    <div className="pm-unit-pick">
-      <div><small>{t("unit.reportFor")}</small><b>{unit ? unitLine(unit) : t("unit.wholeBuilding")}</b></div>
-      <button type="button" className="at-secondary" onClick={() => { setBuying(false); setPicking("buy"); }}>{t(unit ? "unit.change" : "unit.pick")}</button>
+  const typeChips = kindOptions.length > 1 ? (
+    <div className="pm-type-pick">
+      <small>{t("unit.typeLabel")}</small>
+      <div className="pm-unit-tabs" role="radiogroup" aria-label={t("unit.typeLabel")}>
+        {kindOptions.map((k) => (
+          <button key={k} type="button" role="radio" aria-checked={kind === k} className={kind === k ? "on" : ""} onClick={() => { setKind(k); track("report_type", { kind: k }); }}>
+            {t(`unit.type_${k}`)}
+          </button>
+        ))}
+      </div>
     </div>
+  ) : null;
+  const unitSlot = canPick || typeChips ? (
+    <>
+      {typeChips}
+      {canPick && (
+        <div className="pm-unit-pick">
+          <div><small>{t("unit.reportFor")}</small><b>{unit ? unitLine(unit) : t("unit.wholeBuilding")}</b></div>
+          <button type="button" className="at-secondary" onClick={() => { setBuying(false); setPicking("buy"); }}>{t(unit ? "unit.change" : "unit.pick")}</button>
+        </div>
+      )}
+    </>
   ) : null;
   const getReport = () => setBuying(true);
   // teaser: the card shows the first findings; the paid report explains all of them
@@ -155,9 +183,22 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
             <br />
             <small>{osm.rol ? t(osm.how === "m" ? "cat.noteRolMz" : "cat.noteRol") : t("cat.note")}</small>
           </p>
+          {typeChips}
           {canPick && (
             <button type="button" className="at-secondary at-unit-btn" onClick={() => setPicking("card")}>{t(unit ? "unit.change" : "unit.pickCard")}</button>
           )}
+        </div>
+      )}
+
+      {!cat && typeChips && (
+        <div className="at-observation">
+          <strong>{t("unit.priceTitle")}</strong>
+          <p>
+            {bench
+              ? t(`unit.bench_${bench.basis}`, { kind: t(`unit.kindsGen_${bench.kind}`), where: t(`unit.where_${bench.level}`), med: bench.med.toLocaleString(locale), p25: bench.p25.toLocaleString(locale), p75: bench.p75.toLocaleString(locale), n: bench.n.toLocaleString(locale) })
+              : t("unit.pickType")}
+          </p>
+          {typeChips}
         </div>
       )}
 
