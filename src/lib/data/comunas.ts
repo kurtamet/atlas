@@ -36,7 +36,7 @@ export async function loadComunaTable(load: Loader = fetchLoader): Promise<Comun
     load<{ comunas: Dict<number> }>("transit.json"),
     load<{ comunas: Dict<number> }>("access.json"),
     load<{ comunas: Dict<{ SO01: number; pop?: number }> }>("censo.json"),
-    load<{ comunas: Dict<{ EN03: number }> }>("noise.json"),
+    load<{ comunas: Dict<{ EN03: number; day65?: number; night55?: number }> }>("noise.json"),
     load<{ comunas: Dict<Dict<number>> }>("hazards.json"),
     load<{ comunas: Dict<number> }>("ndvi.json"),
     load<{ comunas: Dict<Dict<number>> }>("climate.json"),
@@ -50,7 +50,7 @@ export async function loadComunaTable(load: Loader = fetchLoader): Promise<Comun
     const c = String(p.code);
     const merged: Dict<unknown> = {
       ...(hazards.comunas[c] ?? {}), ...(climate.comunas[c] ?? {}), ...(enusc.comunas[c] ?? {}), ...(air.comunas[c] ?? {}), ...(crime.comunas[c] ?? {}),
-      IN04: transit.comunas[c], IN01: access.comunas[c], SO01: censo.comunas[c]?.SO01, pop: censo.comunas[c]?.pop, EN03: noise.comunas[c]?.EN03, EN04: ndvi.comunas[c], EC02: prices.comunas[c]?.median, EC01: value.comunas[c],
+      IN04: transit.comunas[c], IN01: access.comunas[c], SO01: censo.comunas[c]?.SO01, pop: censo.comunas[c]?.pop, EN03: noise.comunas[c]?.EN03, EN03_day65: noise.comunas[c]?.day65, EN03_night55: noise.comunas[c]?.night55, EN04: ndvi.comunas[c], EC02: prices.comunas[c]?.median, EC01: value.comunas[c],
     };
     const values: Dict<number> = {}, extras: Dict<number | string | null> = {};
     for (const [k, v] of Object.entries(merged)) {

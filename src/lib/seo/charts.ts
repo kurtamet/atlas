@@ -127,6 +127,55 @@ export function chartData(key: string, ds: Dataset, l: Locale): BarChartData | n
         alt: es ? `Gráfico de barras: precio por m² de departamentos en las comunas de la Línea 7, de ${rows[0].name} (${rows[0].types.Hd!.med}) a ${rows.at(-1)!.name} (${rows.at(-1)!.types.Hd!.med}).` : `Bar chart: apartment price per m² in the Line 7 comunas, from ${rows[0].name} (${rows[0].types.Hd!.med}) to ${rows.at(-1)!.name} (${rows.at(-1)!.types.Hd!.med}).`,
       };
     }
+    case "hot-days": {
+      const rows = P.filter((p) => p.values.CL01 !== undefined).sort((a, b) => b.values.CL01 - a.values.CL01);
+      if (!rows.length) return null;
+      return {
+        title: es ? "Días al año con máxima sobre 30 °C, por comuna (1980–2010)" : "Days a year with a maximum above 30 °C, by comuna (1980–2010)",
+        unit: es ? "días" : "days",
+        decimals: 0,
+        bars: rows.map((p) => bar(p, Math.round(p.values.CL01))),
+        note: es ? "ARClim (Ministerio del Medio Ambiente, CR2), promedio histórico 1980–2010." : "ARClim (Ministry of Environment, CR2), 1980–2010 historical average.",
+        alt: es ? `Gráfico de barras: días calurosos al año, de ${rows[0].name} (${Math.round(rows[0].values.CL01)}) a ${rows.at(-1)!.name} (${Math.round(rows.at(-1)!.values.CL01)}).` : `Bar chart: hot days a year, from ${rows[0].name} (${Math.round(rows[0].values.CL01)}) to ${rows.at(-1)!.name} (${Math.round(rows.at(-1)!.values.CL01)}).`,
+      };
+    }
+    case "night-noise": {
+      const rows = P.filter((p) => typeof p.extras.EN03_night55 === "number").map((p) => ({ p, v: Math.round((p.extras.EN03_night55 as number) * 100) })).sort((a, b) => b.v - a.v);
+      if (!rows.length) return null;
+      return {
+        title: es ? "Población expuesta a más de 55 dB de noche, % por comuna" : "Residents exposed to more than 55 dB at night, % by comuna",
+        unit: "%",
+        decimals: 0,
+        bars: rows.map(({ p, v }) => bar(p, v)),
+        note: es ? "Ministerio del Medio Ambiente, Mapa de Ruido del Gran Santiago Urbano 2023." : "Ministry of Environment, Greater Santiago Urban Noise Map 2023.",
+        alt: es ? `Gráfico de barras: porcentaje de residentes con ruido nocturno alto, de ${rows[0].p.name} (${rows[0].v}%) a ${rows.at(-1)!.p.name} (${rows.at(-1)!.v}%).` : `Bar chart: share of residents with high night noise, from ${rows[0].p.name} (${rows[0].v}%) to ${rows.at(-1)!.p.name} (${rows.at(-1)!.v}%).`,
+      };
+    }
+    case "walkable": {
+      const rows = P.filter((p) => p.values.IN01 !== undefined).sort((a, b) => b.values.IN01 - a.values.IN01).slice(0, 16);
+      if (!rows.length) return null;
+      return {
+        title: es ? "Índice de servicios a pie, las 16 comunas más caminables (0–100)" : "Walkable services index, the 16 most walkable comunas (0–100)",
+        unit: "",
+        decimals: 0,
+        bars: rows.map((p) => bar(p, p.values.IN01)),
+        note: es ? "Alimentos, salud, farmacias y paraderos a 5–20 minutos caminando de cada edificio (Overture Maps), promedio por comuna." : "Groceries, health, pharmacies and stops within a 5–20 minute walk of each building (Overture Maps), comuna average.",
+        alt: es ? `Gráfico de barras: servicios a pie, de ${rows[0].name} (${rows[0].values.IN01}) a ${rows.at(-1)!.name} (${rows.at(-1)!.values.IN01}).` : `Bar chart: walkable services, from ${rows[0].name} (${rows[0].values.IN01}) to ${rows.at(-1)!.name} (${rows.at(-1)!.values.IN01}).`,
+      };
+    }
+    case "apartments-p75": {
+      const rows = P.filter((p) => p.types.Hd && p.types.Hd.n >= 300).sort((a, b) => b.types.Hd!.p75 - a.types.Hd!.p75).slice(0, 12);
+      if (!rows.length || !ds.rm.Hd) return null;
+      return {
+        title: es ? "Departamentos: umbral del 25% más caro (p75)" : "Apartments: top-25% threshold (p75)",
+        unit: "UF/m²",
+        decimals: 1,
+        bars: rows.map((p) => bar(p, p.types.Hd!.p75)),
+        ref: { value: ds.rm.Hd.p75, label: es ? "p75 RM" : "RM p75" },
+        note: es ? "Compraventas inscritas en el SII (F2890 + Detalle Catastral). Solo comunas con al menos 300 ventas." : "Sales recorded by SII (F2890 + Detalle Catastral). Only comunas with at least 300 sales.",
+        alt: es ? `Gráfico de barras: p75 del precio por m² de departamentos, de ${rows[0].name} (${rows[0].types.Hd!.p75}) a ${rows.at(-1)!.name} (${rows.at(-1)!.types.Hd!.p75}).` : `Bar chart: apartment price per m² p75, from ${rows[0].name} (${rows[0].types.Hd!.p75}) to ${rows.at(-1)!.name} (${rows.at(-1)!.types.Hd!.p75}).`,
+      };
+    }
     default:
       return null;
   }

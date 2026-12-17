@@ -20,14 +20,15 @@
 - ✅ Сравнения «X vs Y» (/comparar, 19 пар)
 - ✅ Calidad-precio — comunas-calidad-precio-santiago
 - ⏳ Mejores comunas para familias con niños (нужен слой школ/детсадов)
-- ⏳ Mejores comunas para adultos mayores (услуги рядом + рельеф + шум)
+- ✅ Mejores comunas para adultos mayores — mejores-comunas-adultos-mayores-santiago (17.12)
 - ⏳ Vivir en <comuna>: pros y contras (усилить страницы коммун, это и есть вопрос «¿es bueno vivir en…?»)
 
 ## 3. Риски (опора: /blog/riesgo-inundacion-remocion-santiago)
 - ✅ Inundación, remoción en masa, suelo sísmico; ranking menor riesgo
 - 🆕 ¿Nuevo o usado? Antigüedad y norma sísmica — antiguedad-departamentos-comunas-santiago
 - ⏳ Falla de San Ramón: qué comunas y qué significa al comprar (нужен слой трассы разлома; высокий интерес)
-- ⏳ Islas de calor y temperatura por comuna (слой климата есть)
+- ✅ Comunas más calurosas (ARClim, días >30 °C hoy y 2035–2065) — comunas-mas-calurosas-santiago (17.12)
+- ✅ Ruido nocturno por comuna (MMA 2023, % expuestos noche/día) — ruido-nocturno-comunas-santiago (17.12)
 
 ## 4. Инвестиции (опора: /blog/invertir-departamento-santiago-2026)
 - ✅ Ликвидность и профили — invertir-departamento-santiago-2026
@@ -41,7 +42,7 @@
 ## 5. Процесс покупки (опора: /blog/como-evaluar-propiedad-santiago)
 - ✅ Чеклист с открытыми данными
 - 🆕 ¿Qué es el rol de avalúo y cómo buscarlo? — rol-avaluo-sii-buscar-propiedad (12.12)
-- ⏳ Contribuciones: cómo se calculan sobre el avalúo (только общие правила и ссылки на SII, без цифр, которые устаревают)
+- ⏳ Contribuciones (17.12 отложено: цифры меняются каждый семестр, плюс обсуждается отмена налога на основное жильё; писать, когда будет ясность): cómo se calculan sobre el avalúo (только общие правила и ссылки на SII, без цифр, которые устаревают)
 - ⏳ Gastos de compra (notaría, CBR, tasación) — общая тема, слабая связь с нашими данными, низкий приоритет
 
 ## Из Search Console (14.12.2026, 28 дней: 11 кликов, 193 показа)
@@ -49,7 +50,7 @@
 - **Безопасность**: «comunas más peligrosas», «conchalí es peligroso». Рейтинг безопасности переименован в «más seguras y más peligrosas», добавлен вопрос в FAQ.
 - **Rol/avalúo**: «rol sii», «avaluo fiscal por rol», «mapas de roles sii», «sii avaluo fiscal detallado». Заголовок статьи про rol переписан под эти запросы.
 - ⏳ Barrios del centro de Santiago (Lastarria, Barrio Brasil, Santa Isabel...): где покупать квартиру. Нужны наши зоны ~600 м с названиями районов.
-- ⏳ Departamentos de lujo: Vitacura vs Las Condes (есть сравнение; можно статью о верхнем сегменте, p75 цен).
+- ✅ Departamentos de lujo: segmento alto por p75 — departamentos-lujo-santiago-segmento-alto (17.12)
 - ⏳ Повторять разбор выгрузки раз в месяц.
 
 ## Правило
