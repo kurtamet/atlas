@@ -4,6 +4,7 @@
  *
  * Inline: {{Hd:nunoa}} type median, {{IN04:santiago}} metric value, {{rank:Hd:nunoa}}, {{n:Hd:nunoa}},
  * {{rm:Hd}} region median, {{rmn:Hd}} region sales, {{from}} / {{to}} price window, {{total}} comunas,
+ * {{pct:EN03_night55:nunoa}} a 0–1 extra as %, {{hot2050:nunoa}} hot days 2035–65, {{p75:Hd:nunoa}} upper quartile,
  * {{x:RS01_chg:nunoa}} a numeric extra (signed), {{share:Hd:santiago}} the comuna's % of regional sales.
  * Housing stock (SII catastro): {{st:av:Hd:nunoa}} avalúo UF/m², {{st:yr:Hd:nunoa}} median year built,
  * {{st:new:Hd:nunoa}} % built 2015+, {{st:old:Hd:nunoa}} % before 1980, {{st:park:Hd:nunoa}} parking rols per
@@ -59,6 +60,18 @@ export function inlineValue(token: string, ds: Dataset, l: Locale): string | nul
   if (parts[0] === "x" && parts.length === 3) {
     const v = by(parts[2])?.extras[parts[1]];
     return typeof v === "number" ? `${v > 0 ? "+" : ""}${fmt(l, v)}` : null;
+  }
+  if (parts[0] === "pct" && parts.length === 3) {
+    const v = by(parts[2])?.extras[parts[1]];
+    return typeof v === "number" ? fmt(l, v * 100) : null;
+  }
+  if (parts[0] === "hot2050" && parts.length === 2) {
+    const p = by(parts[1]), now = p?.values.CL01, d = p?.extras.CL01_d;
+    return typeof now === "number" && typeof d === "number" ? fmt(l, now + d) : null;
+  }
+  if (parts[0] === "p75" && isType(parts[1]) && parts.length === 3) {
+    const s = by(parts[2])?.types[parts[1]];
+    return s ? typeVal(l, s.p75) : null;
   }
   if (parts[0] === "share" && isType(parts[1])) {
     const s = by(parts[2])?.types[parts[1]], rm = ds.rm[parts[1]];
@@ -251,6 +264,51 @@ export function dataTable(key: string, ds: Dataset, l: Locale): DataTable | null
         note: es
           ? "De poniente a oriente. Precios: SII F2890 + Detalle Catastral; transporte: DTPM GTFS (buses y metro existentes a menos de 500 m de cada edificio). Recoleta solo toca la línea en Baquedano."
           : "West to east. Prices: SII F2890 + Detalle Catastral; transit: DTPM GTFS (existing bus and metro within 500 m of each building). Recoleta only touches the line at Baquedano.",
+      };
+    }
+    case "heat": {
+      const rows = P.filter((p) => p.values.CL01 !== undefined).sort((a, b) => b.values.CL01 - a.values.CL01);
+      const fut = (p: Profile) => (typeof p.extras.CL01_d === "number" ? f(p.values.CL01 + p.extras.CL01_d) : dash);
+      return {
+        caption: es ? "Días al año sobre 30 °C por comuna: clima histórico y proyección 2035–2065" : "Days a year above 30 °C by comuna: historical climate and 2035–2065 projection",
+        head: ["#", "Comuna", es ? "Días >30 °C (1980–2010)" : "Days >30 °C (1980–2010)", es ? "Proyección 2035–2065" : "2035–2065 projection", es ? "Vegetación (NDVI)" : "Vegetation (NDVI)", es ? "Deptos UF/m²" : "Apts UF/m²"],
+        rows: rows.map((p, i) => [String(i + 1), link(p), f(p.values.CL01), fut(p), f(p.values.EN04, 2), f(p.types.Hd?.med, 1)]),
+        note: es
+          ? "Clima: ARClim (Ministerio del Medio Ambiente, CR2), días con máxima sobre 30 °C, promedio 1980–2010 y escenario SSP2-4.5 para 2035–2065. Resolución de origen ~5 km. NDVI: Sentinel-2, enero 2026."
+          : "Climate: ARClim (Ministry of Environment, CR2), days with a maximum above 30 °C, 1980–2010 average and SSP2-4.5 scenario for 2035–2065. Source resolution ~5 km. NDVI: Sentinel-2, January 2026.",
+      };
+    }
+    case "night-noise": {
+      const pc = (v: unknown) => (typeof v === "number" ? `${f(v * 100)}%` : dash);
+      const rows = P.filter((p) => typeof p.extras.EN03_night55 === "number").sort((a, b) => (a.extras.EN03_night55 as number) - (b.extras.EN03_night55 as number));
+      return {
+        caption: es ? "Ruido de noche y de día: % de la población expuesta por comuna (de menos a más ruido nocturno)" : "Night and day noise: % of residents exposed by comuna (least night noise first)",
+        head: ["#", "Comuna", es ? "Noche > 55 dB" : "Night > 55 dB", es ? "Día > 65 dB" : "Day > 65 dB", es ? "Ruido diurno medio (dBA)" : "Average day noise (dBA)", es ? "Deptos UF/m²" : "Apts UF/m²"],
+        rows: rows.map((p, i) => [String(i + 1), link(p), pc(p.extras.EN03_night55), pc(p.extras.EN03_day65), f(p.values.EN03), f(p.types.Hd?.med, 1)]),
+        note: es
+          ? "Fuente: Ministerio del Medio Ambiente, Mapa de Ruido del Gran Santiago Urbano 2023 (población expuesta por comuna). 55 dB de noche y 65 dB de día son los umbrales que usa el MMA para exposición alta."
+          : "Source: Ministry of Environment, Greater Santiago Urban Noise Map 2023 (population exposed by comuna). 55 dB at night and 65 dB by day are the thresholds the ministry uses for high exposure.",
+      };
+    }
+    case "seniors": {
+      const rows = P.filter((p) => p.values.IN01 !== undefined).sort((a, b) => b.values.IN01 - a.values.IN01 || (b.values.IN04 ?? 0) - (a.values.IN04 ?? 0));
+      const pc = (v: unknown) => (typeof v === "number" ? `${f(v * 100)}%` : dash);
+      return {
+        caption: es ? "Lo que pesa al envejecer en un barrio: servicios a pie, transporte, ruido nocturno, calor y seguridad" : "What matters when ageing in place: walkable services, transit, night noise, heat and safety",
+        head: ["#", "Comuna", es ? "Servicios a pie (0–100)" : "Walkable services (0–100)", es ? "Salidas/h (7–9 h)" : "Departures/h (7–9 am)", es ? "Noche > 55 dB" : "Night > 55 dB", es ? "Días >30 °C" : "Days >30 °C", es ? "Delitos violentos /100 mil" : "Violent crime /100k", es ? "Deptos UF/m²" : "Apts UF/m²"],
+        rows: rows.map((p, i) => [String(i + 1), link(p), f(p.values.IN01), f(p.values.IN04), pc(p.extras.EN03_night55), f(p.values.CL01), f(p.values.RS01), f(p.types.Hd?.med, 1)]),
+        note: es
+          ? "Ordenado por servicios a pie (alimentos, salud, farmacias y paraderos a 5–20 minutos caminando, Overture Maps). Transporte: DTPM GTFS. Ruido: MMA 2023. Calor: ARClim 1980–2010. Delitos: CEAD 2025."
+          : "Sorted by walkable services (groceries, health, pharmacies and stops within a 5–20 minute walk, Overture Maps). Transit: DTPM GTFS. Noise: Ministry of Environment 2023. Heat: ARClim 1980–2010. Crime: CEAD 2025.",
+      };
+    }
+    case "luxury": {
+      const rows = P.filter((p) => p.types.Hd && p.types.Hd.n >= 300).sort((a, b) => b.types.Hd!.p75 - a.types.Hd!.p75).slice(0, 12);
+      return {
+        caption: es ? `El segmento alto: desde qué precio un departamento está en el 25% más caro de su comuna (${window})` : `The top segment: the price from which an apartment is in its comuna's most expensive 25% (${window})`,
+        head: ["#", "Comuna", es ? "Umbral 25% más caro (p75, UF/m²)" : "Top-25% threshold (p75, UF/m²)", es ? "Mediana UF/m²" : "Median UF/m²", es ? "Ventas" : "Sales", es ? "Casas p75 UF/m²" : "Houses p75 UF/m²"],
+        rows: rows.map((p, i) => [String(i + 1), link(p), f(p.types.Hd!.p75, 1), f(p.types.Hd!.med, 1), f(p.types.Hd!.n), f(p.types.Hc?.p75, 1)]),
+        note: es ? "p75: tres de cada cuatro compraventas de departamentos de la comuna se cerraron bajo este valor por m². Solo comunas con al menos 300 ventas. Fuente: SII, cálculo PROMETEO." : "p75: three in four apartment sales in the comuna closed below this value per m². Only comunas with at least 300 sales. Source: SII, PROMETEO calculation.",
       };
     }
     default:

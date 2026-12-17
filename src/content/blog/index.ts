@@ -19,9 +19,13 @@ import rol from "./rol";
 import estacionamiento from "./estacionamiento";
 import oficinas from "./oficinas";
 import plusvalia from "./plusvalia";
+import calor from "./calor";
+import adultosMayores from "./adultos-mayores";
+import lujo from "./lujo";
+import ruidoNoche from "./ruido-noche";
 
 export type { Post } from "./types";
 
-export const POSTS: Post[] = [precio, calidad, riesgos, entorno, checklist, seguridad, transporte, invertir, casaDepto, avaluo, antiguedad, linea7, rol, estacionamiento, oficinas, plusvalia].sort((a, b) => b.date.localeCompare(a.date));
+export const POSTS: Post[] = [precio, calidad, riesgos, entorno, checklist, seguridad, transporte, invertir, casaDepto, avaluo, antiguedad, linea7, rol, estacionamiento, oficinas, plusvalia, calor, adultosMayores, lujo, ruidoNoche].sort((a, b) => b.date.localeCompare(a.date));
 
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug);
