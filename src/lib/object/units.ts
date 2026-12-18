@@ -86,3 +86,17 @@ export function valuation(file: TypePricesFile | null, kind: UnitKind | null, wh
 let pricesPromise: Promise<TypePricesFile | null> | null = null;
 export const loadTypePrices = () =>
   (pricesPromise ??= fetch("/data/value-types.json").then((r) => (r.ok ? r.json() : null)).catch(() => null));
+
+/** kinds a user can ask a price benchmark for: priced by area, with sales in this zone or comuna */
+export const BENCH_KINDS: UnitKind[] = ["Hd", "Hc", "O", "C", "I", "W"];
+export function benchKinds(file: TypePricesFile | null, where: { zone?: string | null; cut?: string | number | null }): UnitKind[] {
+  if (!file) return [];
+  return BENCH_KINDS.filter((k) => {
+    const e = file.types[k];
+    return !!e && (!!(where.zone && e.zones[where.zone]) || (where.cut != null && !!e.comunas[String(where.cut)]));
+  });
+}
+/** the benchmark of every kind with sales here, for the report's comparison table */
+export function allValuations(file: TypePricesFile | null, where: { zone?: string | null; cut?: string | number | null }): Valuation[] {
+  return benchKinds(file, where).map((k) => valuation(file, k, where)).filter((v): v is Valuation => !!v);
+}

@@ -428,7 +428,16 @@
       "search": "Search by number (e.g. DP 501, OF 32)",
       "refine": "{n} more: type the number to filter.",
       "none": "No units match.",
-      "teaserValue": "Includes the estimated value of {unit} from recent sales of the same type, risks, surroundings and what to check. 4-page PDF."
+      "teaserValue": "Includes the estimated value of {unit} from recent sales of the same type, risks, surroundings and what to check. 4-page PDF.",
+      "typeLabel": "Reference value for",
+      "type_Hd": "Apartments",
+      "type_Hc": "Houses",
+      "type_O": "Offices",
+      "type_C": "Retail",
+      "type_I": "Industrial and warehouses",
+      "type_W": "Land",
+      "priceTitle": "Price by property type",
+      "pickType": "Pick the property type to see its price per m² in the area and use it in the report."
     }
   },
   "report": {
@@ -561,7 +570,14 @@
     "tileBench": "{kind}, UF/m² {where}",
     "comunaContext": "Context: all sales in the comuna",
     "fb_valueEst": "Based on recent sales of {kind} {where}, the estimated value of this unit is between {low} and {high} UF. It is a statistical estimate, not an appraisal.",
-    "fb_valueBench": "Recent sales of {kind} {where} have a median of {med} UF/m². This unit's own price is not known."
+    "fb_valueBench": "Recent sales of {kind} {where} have a median of {med} UF/m². This unit's own price is not known.",
+    "typeTable": "Prices by property type",
+    "typeKind": "Type",
+    "typeMed": "Median",
+    "typeRange": "Middle half",
+    "typeN": "Sales",
+    "typeWhere": "Basis",
+    "typeTableNote": "Sales 2024–2026 (SII). UF per built m²; land, UF per land m². Basis: zone (~600 m) when there are enough sales, otherwise the comuna or the region. In bold, the type chosen for this report."
   },
   "trends": {
     "loading": "Loading data…",
