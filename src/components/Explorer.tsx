@@ -186,18 +186,19 @@ export default function Explorer() {
     setMetricId(f === "composite" ? COMPOSITE_ID : metricsOfFamily(f)[0].id);
   }
 
-  function selectArea(level: "C" | "D", props: Record<string, string | number>, address?: string, object?: ObjectPick) {
+  function selectArea(level: "C" | "D", props: Record<string, string | number>, address?: string, object?: ObjectPick, comunaCode?: string) {
     if (level === "C") {
       const comuna = comunaByCode.get(String(props.code));
       setSelection({ kind: "area", level, id: String(props.code), comuna, address, object });
     } else {
       const zone = zones?.features.find((z) => z.properties.id === props.id);
-      setSelection({ kind: "area", level, id: String(props.id), zone, comuna: comunaByCode.get(String(props.comuna)), address, object });
+      // a zone that crosses a comuna border belongs to one comuna; an object takes the comuna it stands in
+      setSelection({ kind: "area", level, id: String(props.id), zone, comuna: comunaByCode.get(comunaCode ?? String(props.comuna)), address, object });
     }
     setAreaOpen(false);
     setSheetFull(false);
     if (isPhone()) setLayersOpen(false);
-    if (object) track("object_open", { level, comuna: String(level === "C" ? props.name : comunaByCode.get(String(props.comuna))?.properties.name ?? ""), via: address ? "search" : "map" });
+    if (object) track("object_open", { level, comuna: String(level === "C" ? props.name : comunaByCode.get(comunaCode ?? String(props.comuna))?.properties.name ?? ""), via: address ? "search" : "map" });
     else track("area_open", { level, comuna: String(level === "C" ? props.name : comunaByCode.get(String(props.comuna))?.properties.name ?? "") });
   }
 
@@ -205,7 +206,7 @@ export default function Explorer() {
   function selectObject(obj: ObjectPick, address?: string): boolean {
     const zone = findContaining(zones, obj.lngLat);
     const comuna = findContaining(comunas, obj.lngLat);
-    if (zone) selectArea("D", zone.properties, address, obj);
+    if (zone) selectArea("D", zone.properties, address, obj, comuna ? String(comuna.properties.code) : undefined);
     else if (comuna) selectArea("C", comuna.properties, address, obj);
     else return false;
     if (!address) {
@@ -333,8 +334,15 @@ export default function Explorer() {
 
   // deep link: /?q=<address, comuna or criteria> runs the search once comunas are loaded (used by comuna pages and the blog)
   const deepLinked = useRef(false);
+  // waits for the zones too (a few seconds at most), so an address gets its ~600 m zone and not only the comuna
+  const [zonesWaited, setZonesWaited] = useState(false);
   useEffect(() => {
-    if (!comunas || deepLinked.current) return;
+    if (!comunas || zones) return;
+    const id = setTimeout(() => setZonesWaited(true), 6000);
+    return () => clearTimeout(id);
+  }, [comunas, zones]);
+  useEffect(() => {
+    if (!comunas || (!zones && !zonesWaited) || deepLinked.current) return;
     deepLinked.current = true;
     const q = new URLSearchParams(window.location.search).get("q")?.trim();
     if (!q) return;
@@ -343,7 +351,7 @@ export default function Explorer() {
       void runSearch(q);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [comunas]);
+  }, [comunas, zones, zonesWaited]);
 
   const selectedRef = selection?.kind === "area" ? { level: selection.level as Level, id: selection.id } : null;
   const highlighted = selection?.kind === "matches" ? selection.items.map((i) => i.code) : [];
