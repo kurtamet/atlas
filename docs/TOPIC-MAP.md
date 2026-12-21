@@ -13,6 +13,7 @@
 - 🆕 ¿Cuánto vale mi propiedad? / avalúo fiscal vs valor comercial — avaluo-fiscal-vs-precio-venta-santiago
 - 🆕 ¿Cuánto cuesta un estacionamiento / bodega? — precio-estacionamiento-bodega-santiago (12.12)
 - 🆕 Precio de oficinas y locales comerciales — precio-oficinas-locales-comerciales-santiago (12.12)
+- ✅ ¿Dónde comprar casa en Santiago? — donde-comprar-casa-santiago (21.12)
 - ⏳ ¿Cuánto cuesta un terreno en Santiago? (тип W: мало сделок по коммунам, ждать больше данных)
 
 ## 2. Выбор коммуны и района (опора: /rankings/mejores-comunas-para-vivir-santiago)
@@ -21,12 +22,12 @@
 - ✅ Calidad-precio — comunas-calidad-precio-santiago
 - ⏳ Mejores comunas para familias con niños (нужен слой школ/детсадов)
 - ✅ Mejores comunas para adultos mayores — mejores-comunas-adultos-mayores-santiago (17.12)
-- ⏳ Vivir en <comuna>: pros y contras (усилить страницы коммун, это и есть вопрос «¿es bueno vivir en…?»)
+- ✅ Vivir en <comuna>: pros y contras — vivir-en-santiago-centro-pros-contras, vivir-en-nunoa-pros-contras (21.12, таблица {{table:profile-<slug>}}); ⏳ следующие: Providencia, La Florida, Las Condes, Maipú, San Miguel
 
 ## 3. Риски (опора: /blog/riesgo-inundacion-remocion-santiago)
 - ✅ Inundación, remoción en masa, suelo sísmico; ranking menor riesgo
 - 🆕 ¿Nuevo o usado? Antigüedad y norma sísmica — antiguedad-departamentos-comunas-santiago
-- ⏳ Falla de San Ramón: qué comunas y qué significa al comprar (нужен слой трассы разлома; высокий интерес)
+- ✅ Falla de San Ramón — falla-san-ramon-comprar-propiedad (21.12; без слоя трассы, по отчёту Cámara 2023; когда разлом попадёт в PRMS, обновить)
 - ✅ Comunas más calurosas (ARClim, días >30 °C hoy y 2035–2065) — comunas-mas-calurosas-santiago (17.12)
 - ✅ Ruido nocturno por comuna (MMA 2023, % expuestos noche/día) — ruido-nocturno-comunas-santiago (17.12)
 
@@ -43,7 +44,7 @@
 - ✅ Чеклист с открытыми данными
 - 🆕 ¿Qué es el rol de avalúo y cómo buscarlo? — rol-avaluo-sii-buscar-propiedad (12.12)
 - ⏳ Contribuciones (17.12 отложено: цифры меняются каждый семестр, плюс обсуждается отмена налога на основное жильё; писать, когда будет ясность): cómo se calculan sobre el avalúo (только общие правила и ссылки на SII, без цифр, которые устаревают)
-- ⏳ Gastos de compra (notaría, CBR, tasación) — общая тема, слабая связь с нашими данными, низкий приоритет
+- ⏳ Gastos de compra (notaría, CBR, tasación) — общая тема, слабая связь с нашими данными, низкий приоритет; 21.12 источники расходятся по суммам (только частные сайты), нужен официальный тариф CBR
 
 ## Из Search Console (14.12.2026, 28 дней: 11 кликов, 193 показа)
 - Главный кластер запросов: **plusvalía** (комуны с лучшей plusvalía, «comprar en pozo», Ñuñoa vs La Cisterna vs Estación Central, barrios del centro). Закрыто статьёй про plusvalía + 3 новыми сравнениями.

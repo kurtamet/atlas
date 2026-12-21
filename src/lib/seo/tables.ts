@@ -311,7 +311,81 @@ export function dataTable(key: string, ds: Dataset, l: Locale): DataTable | null
         note: es ? "p75: tres de cada cuatro compraventas de departamentos de la comuna se cerraron bajo este valor por m². Solo comunas con al menos 300 ventas. Fuente: SII, cálculo PROMETEO." : "p75: three in four apartment sales in the comuna closed below this value per m². Only comunas with at least 300 sales. Source: SII, PROMETEO calculation.",
       };
     }
+    case "houses-market": {
+      const rows = P.filter((p) => p.types.Hc && p.types.Hc.n >= 300).sort((a, b) => b.types.Hc!.n - a.types.Hc!.n);
+      return {
+        caption: es ? `Casas: dónde se compran más, a qué precio y de qué edad (${window})` : `Houses: where most are bought, at what price and how old (${window})`,
+        head: ["#", "Comuna", es ? "Ventas de casas" : "House sales", es ? "Mediana UF/m²" : "Median UF/m²", es ? "Rango típico" : "Typical range", es ? "Año típico de construcción" : "Typical year built", es ? "Índice general" : "Overall score"],
+        rows: rows.map((p, i) => {
+          const s = p.types.Hc!;
+          return [String(i + 1), link(p), f(s.n), f(s.med, 1), `${f(s.p25, 1)}–${f(s.p75, 1)}`, p.stock.Hc?.yr ? String(p.stock.Hc.yr) : dash, f(p.values.QX00)];
+        }),
+        note: es
+          ? "Compraventas inscritas de casas (SII F2890 + Detalle Catastral), UF por m² construido con el terreno incluido en el precio. Año típico: mediana del año de construcción de todas las casas de la comuna (catastro SII 2026-2). Solo comunas con al menos 300 ventas."
+          : "Recorded house sales (SII F2890 + Detalle Catastral), UF per built m² with the land included in the price. Typical year: median year built of all houses in the comuna (SII catastro 2026-2). Only comunas with at least 300 sales.",
+      };
+    }
+    case "san-ramon": {
+      const slugs = ["lo-barnechea", "vitacura", "las-condes", "la-reina", "penalolen", "la-florida"];
+      const rows = slugs.map((x) => P.find((p) => p.slug === x)).filter((p): p is Profile => !!p);
+      return {
+        caption: es ? "Comunas de la ciudad sobre el piedemonte de la falla San Ramón: población, precio y otras amenazas" : "City comunas on the San Ramón fault foothills: population, price and other hazards",
+        head: ["Comuna", es ? "Población (Censo 2024)" : "Population (2024 Census)", es ? "Deptos UF/m²" : "Apts UF/m²", es ? "Casas UF/m²" : "Houses UF/m²", es ? "Residentes en remoción en masa" : "Residents in landslide zones", es ? "Deptos: año típico" : "Apts: typical year"],
+        rows: rows.map((p) => [link(p), typeof p.pop === "number" ? f(p.pop) : dash, f(p.types.Hd?.med, 1), f(p.types.Hc?.med, 1), p.values.RS09 !== undefined ? `${f(p.values.RS09)}%` : dash, p.stock.Hd?.yr ? String(p.stock.Hd.yr) : dash]),
+        note: es
+          ? "Puente Alto y Pirque, también en el área de influencia de la falla, no están entre las 32 comunas que cubre PROMETEO. La falla no está en las capas oficiales del PRMS, por eso no aparece como columna de riesgo. Remoción en masa: MINVU con población del Censo 2024."
+          : "Puente Alto and Pirque, also in the fault's area of influence, are not among the 32 comunas PROMETEO covers. The fault is not in the official zoning-plan layers, so it has no hazard column. Landslides: MINVU with 2024 Census population.",
+      };
+    }
     default:
+      if (key.startsWith("profile-")) return profileTable(key.slice(8), ds, l);
       return null;
   }
+}
+
+/** one comuna against the region: {{table:profile-<slug>}}, for "vivir en <comuna>" articles */
+function profileTable(slug: string, ds: Dataset, l: Locale): DataTable | null {
+  const es = l === "es";
+  const p = ds.profiles.find((x) => x.slug === slug);
+  if (!p) return null;
+  const N = ds.total;
+  const f = (v: number | undefined, d = 0) => (typeof v === "number" ? fmt(l, v, d) : dash);
+  const med = (get: (x: Profile) => number | undefined) => {
+    const v = ds.profiles.map(get).filter((x): x is number => typeof x === "number").sort((a, b) => a - b);
+    return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : undefined;
+  };
+  /** rank where 1 = best for the reader: high is better unless lowBetter */
+  const rank = (get: (x: Profile) => number | undefined, lowBetter: boolean) => {
+    const v = get(p);
+    if (typeof v !== "number") return dash;
+    const better = ds.profiles.filter((x) => { const o = get(x); return typeof o === "number" && (lowBetter ? o < v : o > v); }).length;
+    return `${better + 1}/${N}`;
+  };
+  const pct = (v: unknown) => (typeof v === "number" ? `${f(v * 100)}%` : dash);
+  type Row = [string, (x: Profile) => number | undefined, number, boolean | null, string?];
+  const rowsDef: Row[] = [
+    [es ? "Departamentos, UF/m²" : "Apartments, UF/m²", (x) => x.types.Hd?.med, 1, null],
+    [es ? "Casas, UF/m²" : "Houses, UF/m²", (x) => x.types.Hc?.med, 1, null],
+    [es ? "Compraventas de departamentos" : "Apartment sales", (x) => x.types.Hd?.n, 0, null],
+    [es ? "Índice general (0–100)" : "Overall score (0–100)", (x) => x.values.QX00, 0, false],
+    [es ? "Servicios a pie (0–100)" : "Walkable services (0–100)", (x) => x.values.IN01, 0, false],
+    [es ? "Transporte: salidas/h en hora punta" : "Transit: peak departures/h", (x) => x.values.IN04, 0, false],
+    [es ? "Delitos violentos por 100 mil hab." : "Violent crime per 100k", (x) => x.values.RS01, 0, true],
+    [es ? "Hogares víctimas (ENUSC), %" : "Victim households (ENUSC), %", (x) => x.values.RS03, 1, true],
+    [es ? "Vegetación (NDVI)" : "Vegetation (NDVI)", (x) => x.values.EN04, 2, false],
+    [es ? "Residentes con ruido nocturno > 55 dB" : "Residents with night noise > 55 dB", (x) => (typeof x.extras.EN03_night55 === "number" ? x.extras.EN03_night55 : undefined), -1, true],
+    [es ? "Días al año sobre 30 °C" : "Days a year above 30 °C", (x) => x.values.CL01, 0, true],
+    [es ? "Residentes en zona de inundación, %" : "Residents in flood zones, %", (x) => x.values.RS07, 0, true],
+    [es ? "Densidad (hab/km²)" : "Density (people/km²)", (x) => x.values.SO01, 0, null],
+  ];
+  return {
+    caption: es ? `${p.name} frente a las demás comunas del Gran Santiago` : `${p.name} against the other Greater Santiago comunas`,
+    head: [es ? "Indicador" : "Indicator", p.name, es ? "Mediana de las comunas" : "Median of comunas", es ? "Puesto (1 = mejor)" : "Rank (1 = best)"],
+    rows: rowsDef
+      .filter(([, get]) => typeof get(p) === "number")
+      .map(([label, get, d, lowBetter]) => [label, d < 0 ? pct(get(p)) : f(get(p), d), d < 0 ? pct(med(get)) : f(med(get), d), lowBetter === null ? dash : rank(get, lowBetter)]),
+    note: es
+      ? "Fuentes: SII (precios), CEAD 2025 y ENUSC 2024 (seguridad), DTPM y Overture (acceso), Sentinel-2, MMA 2023 y ARClim (entorno y clima), MINVU y Censo 2024 (riesgo y densidad). Precio, ventas y densidad no tienen «mejor» y no se ordenan."
+      : "Sources: SII (prices), CEAD 2025 and ENUSC 2024 (safety), DTPM and Overture (access), Sentinel-2, Ministry of Environment 2023 and ARClim (environment and climate), MINVU and 2024 Census (hazards and density). Price, sales and density have no 'better' and are not ranked.",
+  };
 }

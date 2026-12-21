@@ -57,6 +57,8 @@ export function chartData(key: string, ds: Dataset, l: Locale): BarChartData | n
       return typeChart(ds, l, "C", 20, { es: ["Locales comerciales: UF por m² construido", "UF/m²", "precio mediano de locales comerciales en UF por m²"], en: ["Retail units: UF per built m²", "UF/m²", "median retail price in UF per m²"] });
     case "apartments":
       return typeChart(ds, l, "Hd", 50, { es: ["Departamentos: UF por m² construido", "UF/m²", "precio mediano de departamentos en UF por m²"], en: ["Apartments: UF per built m²", "UF/m²", "median apartment price in UF per m²"] });
+    case "houses":
+      return typeChart(ds, l, "Hc", 300, { es: ["Casas: UF por m² construido", "UF/m²", "precio mediano de casas en UF por m²"], en: ["Houses: UF per built m²", "UF/m²", "median house price in UF per m²"] });
     case "liquidity": {
       const rows = P.filter((p) => p.types.Hd).sort((a, b) => b.types.Hd!.n - a.types.Hd!.n).slice(0, 15);
       if (!rows.length) return null;
