@@ -1,6 +1,6 @@
 "use client";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Map as MLMap, Marker, StyleSpecification, MapGeoJSONFeature, FilterSpecification, ExpressionSpecification } from "maplibre-gl";
 import type { Metric, Level } from "@/lib/layers/registry";
 import { familyById } from "@/lib/layers/registry";
@@ -132,6 +132,8 @@ export default function MapView(props: Props) {
   const mapRef = useRef<MLMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
   const ready = useRef(false);
+  // the map loads async: a marker or camera command set before that (/?q= links) is applied once it exists
+  const [created, setCreated] = useState(false);
   const latest = useRef(props);
   latest.current = props;
 
@@ -156,6 +158,7 @@ export default function MapView(props: Props) {
         attributionControl: { compact: true },
       });
       mapRef.current = map;
+      setCreated(true);
       map.on("error", (e) => console.warn("[map]", e.error?.message ?? e));
       map.once("style.load", () => {
         ready.current = true;
@@ -197,6 +200,7 @@ export default function MapView(props: Props) {
       mapRef.current?.remove();
       mapRef.current = null;
       ready.current = false;
+      setCreated(false);
     };
   }, []);
 
@@ -253,7 +257,7 @@ export default function MapView(props: Props) {
       const maplibre = await import("maplibre-gl");
       markerRef.current = new maplibre.Marker({ color: "#234f43" }).setLngLat(props.marker).addTo(map);
     })();
-  }, [props.marker]);
+  }, [props.marker, created]);
 
   // camera commands
   useEffect(() => {
@@ -262,7 +266,7 @@ export default function MapView(props: Props) {
     if (!map || !c) return;
     if (c.kind === "fly" && c.center) map.flyTo({ center: c.center, zoom: c.zoom ?? map.getZoom(), duration: 900 });
     if (c.kind === "fit" && c.bbox) map.fitBounds(c.bbox, { padding: { top: 60, bottom: 120, left: 260, right: 300 }, duration: 900, maxZoom: 13 });
-  }, [props.command]);
+  }, [props.command, created]);
 
   return <div ref={container} className="at-map-canvas" />;
 }
