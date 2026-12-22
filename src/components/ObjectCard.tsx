@@ -5,7 +5,7 @@ import { TrialHint } from "./commerce/TrialCta";
 import ObjectReport, { type PriceInfo } from "./ObjectReport";
 import { buildReportInput } from "@/lib/report/input";
 import { catastroOf } from "@/lib/object/catastro";
-import { ACCESSORY, KINDS, allValuations, benchKinds, loadTypePrices, mainKind, mixOf, unitKind, unitLabel, valuation, type TypePricesFile, type Unit, type UnitKind } from "@/lib/object/units";
+import { ACCESSORY, KINDS, atNumber, allValuations, benchKinds, loadTypePrices, mainKind, mixOf, unitKind, unitLabel, valuation, type TypePricesFile, type Unit, type UnitKind } from "@/lib/object/units";
 import UnitPicker from "./UnitPicker";
 import BuyReport from "./commerce/BuyReport";
 import { ReportInfoButton } from "./commerce/ReportInfo";
@@ -50,7 +50,8 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
   const [facts, setFacts] = useState<PointFacts | null>(null);
   const [open, setOpen] = useState(false);
   const [buying, setBuying] = useState(false);
-  const [fetched, setFetched] = useState<{ key: string; units: Unit[] } | null>(null);
+  const [fetched, setFetched] = useState<{ key: string; units: Unit[]; failed?: boolean } | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
   const [picked, setPicked] = useState<{ key: string; unit: Unit | null } | null>(null);
   const [picking, setPicking] = useState<"card" | "buy" | null>(null);
   // property type the price benchmark is about, chosen without picking a unit (offices in a mixed tower…)
@@ -61,27 +62,32 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
   const rolKey = osm.rol ? String(osm.rol) : null;
   const objKey = rolKey ?? `${lngLat[0]},${lngLat[1]}`;
   useEffect(() => { loadTypePrices().then(setTypePrices); }, []);
-  // the SII rols of this building (a rol search hit is one known unit, built below)
-  const hasCat = Boolean(cat);
+  // the SII rols of this building or searched address (a rol search hit is one known unit, built below)
+  const houseNo = osm.hn ? String(osm.hn) : null;
+  const wantsUnits = !rolKey && (Boolean(cat) || Boolean(houseNo));
   useEffect(() => {
-    if (rolKey || !hasCat) return;
+    if (!wantsUnits) return;
     let live = true;
     const key = `${lngLat[0]},${lngLat[1]}`;
     const rings = footprint?.type === "Polygon" ? [footprint.coordinates[0]] : footprint?.type === "MultiPolygon" ? footprint.coordinates.map((p) => p[0]) : [];
     fetch("/api/units", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lng: lngLat[0], lat: lngLat[1], rings }) })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { units?: Unit[] } | null) => { if (live && d?.units) setFetched({ key, units: d.units }); })
-      .catch(() => {});
+      .then((d: { units?: Unit[] } | null) => { if (live) setFetched({ key, units: d?.units ?? [], failed: !d?.units }); })
+      .catch(() => { if (live) setFetched({ key, units: [], failed: true }); });
     return () => { live = false; };
-  }, [lngLat, footprint, rolKey, hasCat]);
+  }, [lngLat, footprint, wantsUnits]);
   const rolUnit: Unit | null = rolKey
     ? { rol: rolKey, cut: Number(comuna?.code ?? 0), dir: String(osm.dir ?? ""), ds: String(osm.ds ?? ""), kind: unitKind(String(osm.ds ?? ""), String(osm.dir ?? "")), m2: Number(osm.m2u) || 0, yr: Number(osm.yr) || 0, av: Number(osm.av) || 0 }
     : null;
-  const units = rolUnit ? [rolUnit] : fetched?.key === objKey ? fetched.units : null;
+  const found = fetched?.key === objKey ? fetched : null;
+  // a searched address: only the rols with its number; when SII has none, the nearest ones, marked as such
+  const atAddress = houseNo && found ? found.units.filter((u) => atNumber(u.dir, houseNo)) : null;
+  const nearOnly = atAddress?.length === 0;
+  const units = rolUnit ? [rolUnit] : atAddress?.length ? atAddress : found && !found.failed ? found.units : null;
   // a house or a single shop: the report is about that unit without asking
   const mainUnits = units?.filter((u) => !ACCESSORY.has(u.kind)) ?? [];
   const selKind = typeSel?.key === objKey ? typeSel.kind : null;
-  const anyUnit = picked?.key === objKey ? picked.unit : rolUnit ?? (mainUnits.length === 1 ? mainUnits[0] : null);
+  const anyUnit = picked?.key === objKey ? picked.unit : rolUnit ?? (mainUnits.length === 1 && !nearOnly ? mainUnits[0] : null);
   // a unit of another type than the chosen one is not what the report values
   const unit = anyUnit && (!selKind || anyUnit.kind === selKind) ? anyUnit : null;
   const setUnit = (u: Unit | null) => { setPicked({ key: objKey, unit: u }); if (u) setTypeSel(null); };
@@ -95,7 +101,7 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
   const area = footprintArea(footprint);
   const height = Number(osm.render_height);
   const obs = facts ? observations(facts, { zone, comuna }) : null;
-  const mix = units?.length ? mixOf(units) : null;
+  const mix = units?.length && !nearOnly ? mixOf(units) : null;
   // kind of what the report is about: the picked unit, else the building's main kind (tile fallback: homes)
   const where = { zone: zone ? String(zone.id) : null, cut: comuna?.code as string | number | undefined };
   const kind = selKind ?? unit?.kind ?? (mix ? mainKind(mix) : cat?.ds === "H" ? null : cat?.ds ? unitKind(cat.ds) : null);
@@ -113,7 +119,8 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
       unit, mix, valuation: valuation(typePrices, kind, where, unit?.m2), typeBench: allValuations(typePrices, where),
     });
   };
-  const canPick = (units?.length ?? 0) > 1;
+  const canPick = (units?.length ?? 0) > 1 || (nearOnly && (units?.length ?? 0) > 0);
+  const copyRol = (rol: string) => { navigator.clipboard?.writeText(rol).then(() => setCopied(rol)).catch(() => {}); };
   const unitLine = (u: Unit) => [t(`unit.kind_${u.kind}`), unitLabel(u.dir) !== u.dir || !rolKey ? unitLabel(u.dir) : null, u.m2 ? t("cat.m2", { m2: u.m2 }) : null, u.yr ? t("cat.year", { y: u.yr }) : null].filter(Boolean).join(" · ");
   const typeChips = kindOptions.length > 1 ? (
     <div className="pm-type-pick">
@@ -161,6 +168,33 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
         </p>
       </div>
 
+      {wantsUnits && (
+        <div className="at-observation pm-rols">
+          <strong>{t("unit.rolsHead")}</strong>
+          {unit && (
+            <>
+              <div className="pm-rol-line">
+                <b>{unit.rol}</b>
+                <button type="button" className="at-secondary" onClick={() => copyRol(unit.rol)}>{t(copied === unit.rol ? "unit.copied" : "unit.copy")}</button>
+              </div>
+              <p>{[unitLabel(unit.dir) !== unit.dir ? unit.dir : null, unitLine(unit), comuna?.name ? String(comuna.name) : null].filter(Boolean).join(" · ")}</p>
+            </>
+          )}
+          {!unit && (
+            <p>
+              {!found ? t("unit.rolsLoading")
+                : found.failed ? t("unit.rolsFailed")
+                : !units?.length ? t("unit.rolsNone")
+                : nearOnly ? t("unit.rolsNear", { n: units.length })
+                : t(houseNo ? "unit.rolsCount" : "unit.rolsBuilding", { n: units.length })}
+            </p>
+          )}
+          {canPick && (
+            <button type="button" className="at-secondary at-unit-btn" onClick={() => { setPicking("card"); track("rol_list"); }}>{t(unit ? "unit.rolsOther" : "unit.rolsShow")}</button>
+          )}
+        </div>
+      )}
+
       {cat && (
         <div className="at-observation">
           <strong>{osm.rol ? t("cat.titleRol", { rol: String(osm.rol) }) : t("cat.title")}</strong>
@@ -174,7 +208,6 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
                   cat.m2u ? t(cat.u > 1 ? "cat.m2unit" : "cat.m2", { m2: cat.m2u }) : null,
                 ].filter(Boolean).join(" · ")}
             {mix && !rolKey && cat.yr ? <><br />{t("cat.year", { y: cat.yr })}{cat.m2u ? ` · ${t("cat.m2unit", { m2: cat.m2u })}` : ""}</> : null}
-            {unit && <><br /><b>{t("unit.selected")}</b> {unitLine(unit)}</>}
             {unit?.av && !rolKey ? <><br />{t("cat.avaluoRol", { uf: unit.av.toLocaleString(locale) })}</> : cat.av ? <><br />{t(osm.rol ? "cat.avaluoRol" : "cat.avaluo", { uf: cat.av.toLocaleString(locale) })}</> : null}
             {cat.ufm2 && cat.nd ? <><br />{t("cat.sales", { ufm2: Math.round(cat.ufm2), n: cat.nd })}</> : null}
             {bench && (
@@ -184,9 +217,6 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
             <small>{osm.rol ? t(osm.how === "m" ? "cat.noteRolMz" : "cat.noteRol") : t("cat.note")}</small>
           </p>
           {typeChips}
-          {canPick && (
-            <button type="button" className="at-secondary at-unit-btn" onClick={() => setPicking("card")}>{t(unit ? "unit.change" : "unit.pickCard")}</button>
-          )}
         </div>
       )}
 
@@ -237,7 +267,7 @@ export default function ObjectCard({ lngLat, footprint, osm, zone, comuna, title
         </>
       )}
       {buying && <BuyReport title={unit && !rolKey ? `${title} · ${unitLabel(unit.dir)}` : title} makeInput={makeInput} unitSlot={unitSlot} onClose={() => setBuying(false)} />}
-      {picking && units && <UnitPicker units={units} value={unit} onPick={setUnit} onClose={() => { if (picking === "buy") setBuying(true); setPicking(null); }} />}
+      {picking && units && <UnitPicker mode={picking === "buy" ? "report" : "rols"} units={units} value={unit} onPick={setUnit} onClose={() => { if (picking === "buy") setBuying(true); setPicking(null); }} />}
       {open && facts && obs && (
         <ObjectReport
           onClose={() => setOpen(false)}

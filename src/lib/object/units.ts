@@ -32,6 +32,14 @@ export function unitLabel(dir: string): string {
   return (m ? m[0] : dir).trim() || dir;
 }
 
+/** does an SII address carry this house number? ("AV IRARRAZAVAL 2150 DP 501" is at 2150, not at 501) */
+export function atNumber(dir: string, number: string): boolean {
+  const n = number.match(/\d+/)?.[0];
+  if (!n) return false;
+  const street = dir.replace(/\b(DP|DEPTO|DPTO|DEP|OF|LC|LOC|LOCAL|BX|BD|BDB|BOD|ES|EST|CA|CASA|SL|TORRE|BL)\.?\s*[A-Z]?-?\d.*$/, "");
+  return new RegExp(`(^|\\D)0*${Number(n)}(\\D|$)`).test(street);
+}
+
 export type Mix = Partial<Record<UnitKind, number>>;
 export function mixOf(units: Unit[]): Mix {
   const m: Mix = {};

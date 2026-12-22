@@ -312,7 +312,8 @@ export default function Explorer() {
           const label = [p.street ? `${p.street} ${p.housenumber ?? ""}`.trim() : p.name, p.district ?? p.city].filter(Boolean).join(", ");
           setMarker(pt);
           fly({ kind: "fly", center: pt, zoom: 17 });
-          if (!selectObject({ lngLat: pt, footprint: null, osm: {} }, label)) {
+          // with a house number the card can list the SII rols at that address
+          if (!selectObject({ lngLat: pt, footprint: null, osm: p.housenumber ? { hn: String(p.housenumber) } : {} }, label)) {
             setSelection(null);
             setMessage(t("search.outside"));
             return;
