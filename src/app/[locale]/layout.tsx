@@ -61,6 +61,7 @@ export default async function LocaleLayout({
         "@id": `${SITE_URL}/#website`,
         url: localeUrl(locale, "/"),
         name: SITE_NAME,
+        alternateName: ["prometeo.land", locale === "en" ? "PROMETEO Santiago property map" : "PROMETEO mapa inmobiliario de Santiago"],
         description: t("description"),
         inLanguage: locale,
         publisher: { "@id": `${SITE_URL}/#org` },

@@ -31,6 +31,11 @@ export const PAIRS: Array<[string, string]> = [
   ["nunoa", "la-cisterna"],
   ["la-cisterna", "estacion-central"],
   ["nunoa", "estacion-central"],
+  // 2026-12-22 export: "comunas emergentes" questions
+  ["la-cisterna", "cerrillos"],
+  ["independencia", "estacion-central"],
+  ["cerrillos", "estacion-central"],
+  ["nunoa", "san-miguel"],
 ];
 
 export const pairSlug = (a: string, b: string) => `${a}-vs-${b}`;
@@ -147,8 +152,8 @@ export function compareCopy(A: Profile, B: Profile, ds: Dataset, l: Locale): Com
   const pa = A.types.Hd?.med, pb = B.types.Hd?.med;
   const prices = pa && pb ? (es ? `Departamentos: ${A.name} ${f(pa, 1)} vs. ${B.name} ${f(pb, 1)} UF/m² (SII). ` : `Apartments: ${A.name} ${f(pa, 1)} vs ${B.name} ${f(pb, 1)} UF/m² (SII). `) : "";
   const description = es
-    ? `${prices}Seguridad, transporte, entorno y riesgos lado a lado.`
-    : `${prices}Safety, transit, surroundings and hazards side by side.`;
+    ? `${prices}Seguridad, transporte, ruido y riesgos lado a lado, con mapa gratis por dirección.`
+    : `${prices}Safety, transit, noise and hazards side by side, with a free map by address.`;
   const lead = es
     ? `${A.name} y ${B.name} suelen estar en la misma lista de quien busca vivienda en Santiago. Aquí están lado a lado, con compraventas reales del SII y fuentes públicas de seguridad, transporte, entorno y riesgo. En verde, el mejor valor de cada fila.`
     : `${A.name} and ${B.name} are often on the same shortlist for people looking for a home in Santiago. Here they are side by side, with actual SII sales and public sources on safety, transit, environment and hazards. Green marks the better value in each row.`;

@@ -18,7 +18,8 @@
 
 ## 2. Выбор коммуны и района (опора: /rankings/mejores-comunas-para-vivir-santiago)
 - ✅ Mejores comunas para vivir; más seguras; más verdes; mejor transporte (рейтинги)
-- ✅ Сравнения «X vs Y» (/comparar, 19 пар)
+- ✅ Сравнения «X vs Y» (/comparar, 26 пар; 22.12 +La Cisterna–Cerrillos, Independencia–Estación Central, Cerrillos–Estación Central, Ñuñoa–San Miguel)
+- ✅ Las Condes o Vitacura — las-condes-o-vitacura-donde-comprar-departamento (22.12, таблица {{table:set-a+b+c}})
 - ✅ Calidad-precio — comunas-calidad-precio-santiago
 - ⏳ Mejores comunas para familias con niños (нужен слой школ/детсадов)
 - ✅ Mejores comunas para adultos mayores — mejores-comunas-adultos-mayores-santiago (17.12)
@@ -37,12 +38,14 @@
 - 🆕 Línea 7 del Metro: precios hoy por comuna — linea-7-metro-precios-comunas
 - 🆕 ¿Qué comunas tienen más plusvalía? + Ñuñoa / La Cisterna / Estación Central — plusvalia-comunas-santiago (14.12, из Search Console)
 - ⏳ Líneas 8 y 9 del Metro (Puente Alto, La Pintana, La Florida) — тот же формат, когда добавим эти коммуны
-- ⏳ Comunas con más edificios nuevos = sobreoferta (частично в статье про возраст)
+- ✅ Comunas emergentes cerca del Metro + как оценить plusvalía района — comunas-emergentes-invertir-departamento-santiago (22.12)
 - ⏳ Rentabilidad de arriendo — нет данных по аренде, только с открытой выдачей в отчёте
 
 ## 5. Процесс покупки (опора: /blog/como-evaluar-propiedad-santiago)
 - ✅ Чеклист с открытыми данными
 - 🆕 ¿Qué es el rol de avalúo y cómo buscarlo? — rol-avaluo-sii-buscar-propiedad (12.12)
+- ✅ Comprar en verde / en blanco + cómo saber si la inmobiliaria es confiable (LGUC 138 bis, art. 18, декалог SERNAC 12.2026) — comprar-departamento-en-verde-inmobiliaria-confiable (22.12)
+- ✅ Rol: статья расширена под «rol por dirección / por RUT / manzana y predio / certificado detallado» (22.12)
 - ⏳ Contribuciones (17.12 отложено: цифры меняются каждый семестр, плюс обсуждается отмена налога на основное жильё; писать, когда будет ясность): cómo se calculan sobre el avalúo (только общие правила и ссылки на SII, без цифр, которые устаревают)
 - ⏳ Gastos de compra (notaría, CBR, tasación) — общая тема, слабая связь с нашими данными, низкий приоритет; 21.12 источники расходятся по суммам (только частные сайты), нужен официальный тариф CBR
 
@@ -53,6 +56,12 @@
 - ⏳ Barrios del centro de Santiago (Lastarria, Barrio Brasil, Santa Isabel...): где покупать квартиру. Нужны наши зоны ~600 м с названиями районов.
 - ✅ Departamentos de lujo: segmento alto por p75 — departamentos-lujo-santiago-segmento-alto (17.12)
 - ⏳ Повторять разбор выгрузки раз в месяц.
+
+## Из Search Console (22.12.2026, 3 месяца: 16 кликов, 769 показов)
+- Показы ×10 за неделю (13→150/день), CTR упал из‑за состава: ~32% показов запросов — англ. мусор «noisy/dangerous X near me» (боты, ноль ценности), ~29% — длинные разговорные вопросы (AI‑режим Google, кликов почти нет), мобильный CTR 0,45% против 4,4% на ПК.
+- Реальные кластеры: rol/avalúo по адресу (43 запроса, страница на 17‑й позиции), plusvalía в «emergentes» (La Cisterna, Cerrillos, Estación Central, Independencia), Las Condes vs Vitacura, «inmobiliaria confiable», «en pozo/en verde», cap rate.
+- Главная: title был «Cada lugar, en contexto» (не объясняет сервис) → «mapa de precios y riesgos de propiedades en Santiago», описание начинается с «Gratis».
+- ⏳ Идея: показывать роли юнитов здания бесплатно (сейчас в платном отчёте) — самый частый запрос; решение за Александром.
 
 ## Правило
 Новая статья = вопрос из карты + наша цифра + ссылки на хаб, страницы коммун и карту + блок FAQ (в схему FAQPage) + хотя бы одна картинка: график {{chart:key}} (src/lib/seo/charts.ts) и/или скриншот карты `![alt](/blog/<slug>/file.webp WxH "подпись")` в public/blog/<slug>/, ES и EN отдельно. Раз в месяц сверять с запросами в Search Console и двигать бэклог.
