@@ -29,7 +29,7 @@ export async function llmsTxt(): Promise<string> {
   const lines = [
     HEADER(monthYear("en", ds.period[0]), monthYear("en", ds.period[1]), fmt("en", rm.med, 1), fmt("en", rm.n)),
     "## Main pages",
-    `- [Interactive map](${localeUrl(l, "/")}): search an address, rol (SII property id) or comuna; layers by zoom level`,
+    `- [Interactive map](${localeUrl(l, "/")}): search an address, rol (SII property id) or comuna; an address with its number lists the rol of every unit there, free; layers by zoom level`,
     `- [All comunas ranked by price per m²](${localeUrl(l, "/comunas")}) ([English](${localeUrl("en", "/comunas")}))`,
     `- [Methodology](${localeUrl(l, "/methods")}) and [About](${localeUrl("en", "/about")})`,
     `- [Pricing of property reports](${localeUrl("en", "/pricing")})`,

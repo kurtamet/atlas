@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { unitKind, unitLabel, mixOf, mainKind, valuation, type TypePricesFile, type Unit } from "./units";
+import { atNumber, unitKind, unitLabel, mixOf, mainKind, valuation, type TypePricesFile, type Unit } from "./units";
 import { buildReportInput, promptPayload } from "../report/input";
 import { ruleDraft } from "../report/fallback";
 import { ReportAI } from "../report/schema";
@@ -21,6 +21,13 @@ describe("units", () => {
     expect(unitKind("Z", "X 1 ES 12")).toBe("Z");
     expect(unitKind("K", "")).toBe("X");
     expect(unitLabel("A VESPUCIO SUR 80 OF 21")).toBe("OF 21");
+  });
+  it("matches the house number, not the unit number", () => {
+    expect(atNumber("AV.IRARRAZAVAL 2150 BD 2", "2150")).toBe(true);
+    expect(atNumber("AV IRARRAZAVAL 100 DP 2150", "2150")).toBe(false);
+    expect(atNumber("SANTA ISABEL 384", "385")).toBe(false);
+    expect(atNumber("SANTA ISABEL 0385 A", "385-B")).toBe(true);
+    expect(atNumber("SANTA ISABEL 385", "s/n")).toBe(false);
   });
   it("finds the main kind of a tower with parking", () => {
     const mix = mixOf([u("A 1 DP 1", "H"), u("A 1 DP 2", "H"), u("A 1 ES 1", "Z"), u("A 1 ES 2", "Z"), u("A 1 ES 3", "Z"), u("A 1 LC 1", "C")]);

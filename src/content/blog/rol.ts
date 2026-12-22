@@ -66,7 +66,7 @@ Con el rol, el catastro del SII entrega:
 
 El SII te da el rol y el avalúo. Lo que no te dice es cuánto se paga de verdad en la comuna ni qué hay alrededor. Para eso está el mapa de PROMETEO:
 
-1. Escribe en el buscador del [mapa](/) el rol y la comuna, por ejemplo «rol 3006-45 Ñuñoa». También puedes escribir la dirección: la ficha del edificio muestra cuántas unidades tiene, el año, la superficie típica y el avalúo mediano del catastro.
+1. Escribe en el buscador del [mapa](/) el rol y la comuna, por ejemplo «rol 3006-45 Ñuñoa». También puedes escribir la dirección con su número: la ficha muestra gratis, con **Ver el rol de cada unidad**, el rol y el avalúo fiscal de cada departamento, oficina, estacionamiento y bodega de esa dirección.
 2. La ficha muestra la dirección registrada por el SII, el tipo de unidad, la superficie, el año y el avalúo, junto con el precio mediano de compraventas de ese tipo de propiedad en la comuna.
 3. Debajo aparecen el transporte, los servicios a pie y los riesgos del lugar. Si es un edificio, puedes elegir la unidad exacta (departamento, oficina, estacionamiento o bodega) para el informe.
 
@@ -93,7 +93,7 @@ Aparece en el certificado de avalúo fiscal, en el cupón de contribuciones, en 
 
 ### ¿Cómo saber el rol de una propiedad por dirección?
 
-En sii.cl, en la búsqueda de certificados de avalúo para terceros por rol o dirección: indicas comuna y calle, eliges la propiedad y ves su rol. Es gratis y no pide clave.
+En sii.cl, en la búsqueda de certificados de avalúo para terceros por rol o dirección: indicas comuna y calle, eliges la propiedad y ves su rol. Es gratis y no pide clave. En el Gran Santiago también puedes escribir la dirección con su número en el [mapa de PROMETEO](/): la ficha muestra gratis el rol de cada unidad.
 
 ### ¿Qué es manzana y predio en el SII?
 
@@ -173,7 +173,7 @@ With the rol, the SII catastro gives:
 
 SII gives you the rol and the appraisal. What it does not tell you is what people actually pay in the comuna or what is around the property. That is what the PROMETEO map is for:
 
-1. Type the rol and comuna into the [map](/) search box, for example “rol 3006-45 Ñuñoa”. You can also type the address: the building card shows how many units it has, the year, the typical area and the median appraisal from the catastro.
+1. Type the rol and comuna into the [map](/) search box, for example “rol 3006-45 Ñuñoa”. You can also type the address with its number: under **See the rol of each unit** the card shows, free, the rol and fiscal appraisal of every apartment, office, parking space and storage unit at that address.
 2. The card shows the address recorded by SII, unit type, area, year and appraisal, together with the median sale price of that property type in the comuna.
 3. Below are transit, walkable services and hazards for the spot. In a building you can pick the exact unit (apartment, office, parking or storage) for the report.
 
@@ -200,7 +200,7 @@ It appears on the fiscal appraisal certificate, the property tax slip, the deed 
 
 ### How do I find a property's rol by address?
 
-On sii.cl, in the third-party appraisal certificate search by rol or address: enter the comuna and street, pick the property and you will see its rol. It is free and needs no password.
+On sii.cl, in the third-party appraisal certificate search by rol or address: enter the comuna and street, pick the property and you will see its rol. It is free and needs no password. In Greater Santiago you can also type the address with its number into the [PROMETEO map](/): the card shows the rol of every unit, free.
 
 ### What are manzana and predio in SII?
 

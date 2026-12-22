@@ -466,6 +466,10 @@ a.pm-offer:hover{border-color:var(--at-brand)}
 .pm-unit-pick b{display:block;font-weight:600}
 .pm-unit-pick small{display:block;color:var(--at-muted);font-size:12px}
 .at-unit-btn{margin-top:6px}
+.pm-unit-row span b,.pm-unit-row span small{display:block;text-align:left}
+.pm-unit-rol{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.pm-rol-line{display:flex;align-items:center;gap:10px;margin-top:4px}
+.pm-rol-line b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;user-select:all}
 .rd-estimate{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border:1px solid #cfd8d3;border-left:4px solid #234f43;border-radius:6px;padding:10px 14px;margin:6px 0 10px;background:#f4f7f5}
 .rd-estimate span{font-size:9pt;text-transform:uppercase;letter-spacing:.05em;color:#5f6b65}
 .rd-estimate b{font-size:16pt;font-weight:700;color:#1f2a26}
