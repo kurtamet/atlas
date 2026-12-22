@@ -7,7 +7,7 @@ const post: Post = {
   es: {
     title: "Cómo evaluar una propiedad en Santiago antes de comprar: checklist con datos abiertos",
     description: "Guía paso a paso para revisar precio, rol, avalúo, riesgos naturales, ruido, transporte y seguridad de una propiedad en Santiago usando fuentes oficiales y gratuitas.",
-    seoTitle: "Cómo evaluar una propiedad antes de comprar: checklist",
+    seoTitle: "Cómo evaluar una propiedad y su barrio antes de comprar",
     seoDescription: "Paso a paso con fuentes oficiales y gratuitas: rol y avalúo, precio real, riesgos, ruido, transporte y seguridad. Qué revisar antes de firmar.",
     body: `
 Comprar una vivienda es la decisión financiera más grande para la mayoría de las familias, y en Chile gran parte de la información para evaluarla es pública. El problema es que está repartida entre el SII, el MINVU, el Ministerio del Medio Ambiente, el DTPM y la policía. Esta guía ordena qué revisar y dónde.

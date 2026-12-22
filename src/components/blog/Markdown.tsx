@@ -40,7 +40,7 @@ export default function Markdown({ source, ds, l }: { source: string; ds: Datase
     <>
       {blocks.map((raw, i) => {
         const b = raw.trim();
-        const table = b.match(/^\{\{table:([\w-]+)\}\}$/);
+        const table = b.match(/^\{\{table:([\w+-]+)\}\}$/);
         if (table) {
           const t = dataTable(table[1], ds, l);
           if (!t) return null;

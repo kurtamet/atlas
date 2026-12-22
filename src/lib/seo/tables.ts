@@ -4,7 +4,7 @@
  *
  * Inline: {{Hd:nunoa}} type median, {{IN04:santiago}} metric value, {{rank:Hd:nunoa}}, {{n:Hd:nunoa}},
  * {{rm:Hd}} region median, {{rmn:Hd}} region sales, {{from}} / {{to}} price window, {{total}} comunas,
- * {{pct:EN03_night55:nunoa}} a 0–1 extra as %, {{hot2050:nunoa}} hot days 2035–65, {{p75:Hd:nunoa}} upper quartile,
+ * {{pct:EN03_night55:nunoa}} a 0–1 extra as %, {{hot2050:nunoa}} hot days 2035–65, {{p75:Hd:nunoa}} / {{p25:Hd:nunoa}} upper / lower quartile,
  * {{x:RS01_chg:nunoa}} a numeric extra (signed), {{share:Hd:santiago}} the comuna's % of regional sales.
  * Housing stock (SII catastro): {{st:av:Hd:nunoa}} avalúo UF/m², {{st:yr:Hd:nunoa}} median year built,
  * {{st:new:Hd:nunoa}} % built 2015+, {{st:old:Hd:nunoa}} % before 1980, {{st:park:Hd:nunoa}} parking rols per
@@ -69,9 +69,9 @@ export function inlineValue(token: string, ds: Dataset, l: Locale): string | nul
     const p = by(parts[1]), now = p?.values.CL01, d = p?.extras.CL01_d;
     return typeof now === "number" && typeof d === "number" ? fmt(l, now + d) : null;
   }
-  if (parts[0] === "p75" && isType(parts[1]) && parts.length === 3) {
+  if ((parts[0] === "p75" || parts[0] === "p25") && isType(parts[1]) && parts.length === 3) {
     const s = by(parts[2])?.types[parts[1]];
-    return s ? typeVal(l, s.p75) : null;
+    return s ? typeVal(l, parts[0] === "p75" ? s.p75 : s.p25) : null;
   }
   if (parts[0] === "share" && isType(parts[1])) {
     const s = by(parts[2])?.types[parts[1]], rm = ds.rm[parts[1]];
@@ -339,8 +339,40 @@ export function dataTable(key: string, ds: Dataset, l: Locale): DataTable | null
     }
     default:
       if (key.startsWith("profile-")) return profileTable(key.slice(8), ds, l);
+      if (key.startsWith("set-")) return setTable(key.slice(4).split("+"), ds, l);
       return null;
   }
+}
+
+/** a few comunas side by side, as columns: {{table:set-la-cisterna+cerrillos+estacion-central}} */
+function setTable(slugs: string[], ds: Dataset, l: Locale): DataTable | null {
+  const es = l === "es";
+  const ps = slugs.map((s) => ds.profiles.find((p) => p.slug === s)).filter((p): p is Profile => !!p);
+  if (ps.length < 2 || ps.length !== slugs.length) return null;
+  const f = (v: number | undefined, d = 0) => (typeof v === "number" ? fmt(l, v, d) : dash);
+  const pct = (v: unknown) => (typeof v === "number" ? `${f(v * 100)}%` : dash);
+  const rows: Array<[string, (p: Profile) => string]> = [
+    [es ? "Departamentos, mediana UF/m²" : "Apartments, median UF/m²", (p) => f(p.types.Hd?.med, 1)],
+    [es ? "Rango típico UF/m² (p25–p75)" : "Typical range UF/m² (p25–p75)", (p) => (p.types.Hd ? `${f(p.types.Hd.p25, 1)}–${f(p.types.Hd.p75, 1)}` : dash)],
+    [es ? "Compraventas de departamentos" : "Apartment sales", (p) => f(p.types.Hd?.n)],
+    [es ? "Departamentos construidos desde 2015" : "Apartments built 2015 or later", (p) => (typeof p.stock.Hd?.new === "number" ? `${f(p.stock.Hd.new)}%` : dash)],
+    [es ? "Precio ÷ avalúo fiscal" : "Price ÷ fiscal appraisal", (p) => { const r = avaluoRatio(p.types.Hd, p.stock.Hd); return typeof r === "number" ? `${f(r, 1)}×` : dash; }],
+    [es ? "Índice general (0–100)" : "Overall score (0–100)", (p) => f(p.values.QX00)],
+    [es ? "Servicios a pie (0–100)" : "Walkable services (0–100)", (p) => f(p.values.IN01)],
+    [es ? "Transporte: salidas/h en hora punta" : "Transit: peak departures/h", (p) => f(p.values.IN04)],
+    [es ? "Delitos violentos por 100 mil hab." : "Violent crime per 100k", (p) => f(p.values.RS01)],
+    [es ? "Hogares víctimas (ENUSC)" : "Victim households (ENUSC)", (p) => (typeof p.values.RS03 === "number" ? `${f(p.values.RS03, 1)}%` : dash)],
+    [es ? "Ruido nocturno > 55 dB (residentes)" : "Night noise > 55 dB (residents)", (p) => pct(p.extras.EN03_night55)],
+    [es ? "Residentes en zona de inundación" : "Residents in flood zones", (p) => (typeof p.values.RS07 === "number" ? `${f(p.values.RS07)}%` : dash)],
+  ];
+  return {
+    caption: es ? `${ps.map((p) => p.name).join(", ")}: lado a lado` : `${ps.map((p) => p.name).join(", ")}: side by side`,
+    head: [es ? "Indicador" : "Indicator", ...ps.map((p) => p.name)],
+    rows: [[es ? "Ficha de la comuna" : "Comuna profile", ...ps.map(link)], ...rows.map(([label, get]) => [label, ...ps.map(get)])],
+    note: es
+      ? `Precios: compraventas SII ${monthYear(l, ds.period[0])}–${monthYear(l, ds.period[1])} (F2890 + Detalle Catastral); antigüedad y avalúo: catastro SII 2026-2. Seguridad: CEAD 2025 y ENUSC 2024. Acceso: DTPM y Overture. Ruido: MMA 2023. Inundación: MINVU con Censo 2024.`
+      : `Prices: SII sales ${monthYear(l, ds.period[0])}–${monthYear(l, ds.period[1])} (F2890 + Detalle Catastral); age and appraisal: SII catastro 2026-2. Safety: CEAD 2025 and ENUSC 2024. Access: DTPM and Overture. Noise: Ministry of Environment 2023. Floods: MINVU with 2024 Census.`,
+  };
 }
 
 /** one comuna against the region: {{table:profile-<slug>}}, for "vivir en <comuna>" articles */

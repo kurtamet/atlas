@@ -8,7 +8,7 @@ export function plainText(source: string, ds: Dataset, l: Locale): string {
     .trim()
     .split(/\n\s*\n/)
     .map((b) => {
-      const table = b.trim().match(/^\{\{table:([\w-]+)\}\}$/);
+      const table = b.trim().match(/^\{\{table:([\w+-]+)\}\}$/);
       if (table) {
         const t = dataTable(table[1], ds, l);
         if (!t) return "";
