@@ -853,7 +853,7 @@
     "planFor_basic": "Compradores activos e inversionistas que evalúan unas pocas propiedades al mes.",
     "planFor_partner": "Corredores y equipos que respaldan con datos cada captación y cada recomendación.",
     "planFor_unlimited": "Inmobiliarias, flippers y oficinas con flujo constante de propiedades.",
-    "perMonth": "/mes",
+    "perMonth": "al mes",
     "planSave": "{each} por informe; {n} sueltos costarían {value}",
     "unlimitedSave": "Informes sin límite: conviene desde {n} informes al mes",
     "fReports": "{n} informes completos al mes",

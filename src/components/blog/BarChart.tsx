@@ -21,7 +21,7 @@ export default function BarChart({ c, l }: { c: BarChartData; l: Locale }) {
         {c.bars.map((b, i) => {
           const y = TOP + i * ROW;
           return (
-            <g key={b.href + i}>
+            <g key={i}>
               <text x={LABEL - 8} y={y + ROW / 2} className="sx-chart-label" textAnchor="end" dominantBaseline="central">{b.label}</text>
               <rect x={LABEL} y={y + 3} width={Math.max(1, x(b.value) - LABEL)} height={ROW - 6} rx={2} className={b.highlight ? "sx-chart-bar sx-chart-hi" : "sx-chart-bar"} />
               <text x={x(b.value) + 6} y={y + ROW / 2} className="sx-chart-value" dominantBaseline="central">{label(b.value)}</text>
