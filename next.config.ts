@@ -9,6 +9,16 @@ const nextConfig: NextConfig = {
     "/embed/[slug]": ["./public/data/*.json", "./public/data/*.geojson"],
     "/og": ["./public/data/*.json", "./public/data/*.geojson"],
   },
+  // Google crawled URLs it read out of old page payloads (a chart's React key "/comunas/nunoa1", the price
+  // suffix "/mes"); send those to the real pages instead of leaving 404s
+  async redirects() {
+    return [
+      { source: "/comunas/:slug([a-z-]*[a-z])(\\d+)", destination: "/comunas/:slug", permanent: true },
+      { source: "/en/comunas/:slug([a-z-]*[a-z])(\\d+)", destination: "/en/comunas/:slug", permanent: true },
+      { source: "/mes", destination: "/pricing", permanent: true },
+      { source: "/month", destination: "/en/pricing", permanent: true },
+    ];
+  },
 };
 
 export default createNextIntlPlugin()(nextConfig);

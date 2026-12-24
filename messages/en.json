@@ -853,7 +853,7 @@
     "planFor_basic": "Active buyers and investors who look at a few properties a month.",
     "planFor_partner": "Agents and teams who back every listing and recommendation with data.",
     "planFor_unlimited": "Developers, flippers and offices with a steady flow of properties.",
-    "perMonth": "/month",
+    "perMonth": "per month",
     "planSave": "{each} per report; {n} single reports would cost {value}",
     "unlimitedSave": "Unlimited reports: pays off from {n} reports a month",
     "fReports": "{n} full reports a month",
