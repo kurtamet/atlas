@@ -23,7 +23,7 @@
 - ✅ Calidad-precio — comunas-calidad-precio-santiago
 - ⏳ Mejores comunas para familias con niños (нужен слой школ/детсадов)
 - ✅ Mejores comunas para adultos mayores — mejores-comunas-adultos-mayores-santiago (17.12)
-- ✅ Vivir en <comuna>: pros y contras — vivir-en-santiago-centro-pros-contras, vivir-en-nunoa-pros-contras (21.12, таблица {{table:profile-<slug>}}), vivir-en-providencia / la-florida / maipu / san-miguel-pros-contras (24.12); ⏳ следующие: Las Condes, Macul, Peñalolén, Independencia
+- ✅ Vivir en <comuna>: pros y contras — vivir-en-santiago-centro-pros-contras, vivir-en-nunoa-pros-contras (21.12, таблица {{table:profile-<slug>}}), vivir-en-providencia / la-florida / maipu / san-miguel-pros-contras (24.12), las-condes / macul / penalolen / independencia (28.12); ⏳ следующие: La Reina, Recoleta, Huechuraba, Quilicura, Estación Central, La Cisterna
 
 ## 3. Риски (опора: /blog/riesgo-inundacion-remocion-santiago)
 - ✅ Inundación, remoción en masa, suelo sísmico; ranking menor riesgo
@@ -67,6 +67,9 @@
 - 26 адресов вида /comunas/la-cisterna12 — это React-ключ `href + i` у столбиков графиков (BarChart): ключ попадал в RSC-данные страницы, и Google принял его за ссылку. Ключ заменён на индекс, со старых адресов стоит 301 на коммуну (next.config.ts).
 - /mes и /month — строка «/mes» (суффикс цены) в переводах, которые уходят в каждую страницу. Заменено на «al mes» / «per month», 301 на /pricing.
 - Правило: не класть строки, похожие на путь («/что-то»), в React key и в тексты интерфейса.
+
+## «Заблокировано в robots.txt» (28.12.2026)
+- В robots.txt были закрыты /account, /admin, /report. Ссылка на /account стоит в шапке каждой страницы, поэтому Google находил её и показывал как заблокированную. Теперь закрыт только /api/, а эти страницы Google может открыть и увидеть noindex (уйдут в «Исключено тегом noindex», это нормально).
 
 ## Правило
 Новая статья = вопрос из карты + наша цифра + ссылки на хаб, страницы коммун и карту + блок FAQ (в схему FAQPage) + хотя бы одна картинка: график {{chart:key}} (src/lib/seo/charts.ts) и/или скриншот карты `![alt](/blog/<slug>/file.webp WxH "подпись")` в public/blog/<slug>/, ES и EN отдельно. Раз в месяц сверять с запросами в Search Console и двигать бэклог.

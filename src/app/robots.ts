@@ -1,8 +1,12 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo/site";
 
-/** private areas; everything else (map, comunas, blog, trends, legal) is open to search and AI crawlers */
-const PRIVATE = ["/api/", "/account", "/admin", "/report", "/en/account", "/en/admin", "/en/report"];
+/**
+ * Only the API is closed to crawlers. Account, admin and report pages stay crawlable on purpose: they carry a
+ * noindex meta tag, and Google can only see that tag if robots.txt lets it fetch the page. Blocking them here made
+ * every header link to /account show up in Search Console as "Blocked by robots.txt".
+ */
+const PRIVATE = ["/api/"];
 
 /**
  * AI assistants and answer engines are welcome explicitly (GEO): being read by them is how PROMETEO gets cited.

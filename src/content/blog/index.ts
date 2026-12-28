@@ -34,9 +34,13 @@ import vivirProvidencia from "./vivir-providencia";
 import vivirLaFlorida from "./vivir-la-florida";
 import vivirMaipu from "./vivir-maipu";
 import vivirSanMiguel from "./vivir-san-miguel";
+import vivirLasCondes from "./vivir-las-condes";
+import vivirMacul from "./vivir-macul";
+import vivirPenalolen from "./vivir-penalolen";
+import vivirIndependencia from "./vivir-independencia";
 
 export type { Post } from "./types";
 
-export const POSTS: Post[] = [precio, calidad, riesgos, entorno, checklist, seguridad, transporte, invertir, casaDepto, avaluo, antiguedad, linea7, rol, estacionamiento, oficinas, plusvalia, calor, adultosMayores, lujo, ruidoNoche, fallaSanRamon, comprarCasa, vivirSantiago, vivirNunoa, emergentes, condesVitacura, enVerde, vivirProvidencia, vivirLaFlorida, vivirMaipu, vivirSanMiguel].sort((a, b) => b.date.localeCompare(a.date));
+export const POSTS: Post[] = [precio, calidad, riesgos, entorno, checklist, seguridad, transporte, invertir, casaDepto, avaluo, antiguedad, linea7, rol, estacionamiento, oficinas, plusvalia, calor, adultosMayores, lujo, ruidoNoche, fallaSanRamon, comprarCasa, vivirSantiago, vivirNunoa, emergentes, condesVitacura, enVerde, vivirProvidencia, vivirLaFlorida, vivirMaipu, vivirSanMiguel, vivirLasCondes, vivirMacul, vivirPenalolen, vivirIndependencia].sort((a, b) => b.date.localeCompare(a.date));
 
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug);
