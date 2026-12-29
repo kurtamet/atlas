@@ -3,6 +3,7 @@ import type { Post } from "./types";
 const post: Post = {
   slug: "areas-verdes-ruido-aire-santiago",
   date: "2026-11-27",
+  updated: "2026-12-29",
   tags: ["medio ambiente", "ruido", "áreas verdes"],
   es: {
     title: "Áreas verdes, ruido y contaminación por comuna en Santiago: el mapa ambiental con datos satelitales",
@@ -31,6 +32,16 @@ El entorno no aparece en la escritura, pero se nota todos los días: la sombra d
 Las áreas verdes bajan la temperatura en verano y se asocian a precios más altos. El ruido es uno de los motivos más frecuentes de arrepentimiento después de mudarse, y cambia mucho entre una calle interior y una que da a una avenida. Por eso conviene mirar la dirección exacta: en el mapa de PROMETEO el ruido y la vegetación se ven por zona, y la ficha de cada edificio muestra el nivel de su entorno.
 
 {{cta}}
+
+## Preguntas frecuentes
+
+### ¿Cuál es la comuna más verde de Santiago?
+
+Por vegetación medida con satélite (NDVI), {{top:EN04:high:3}}. Las menos verdes son {{top:EN04:low:3}}.
+
+### ¿Qué comuna de Santiago tiene el aire más limpio?
+
+Lo Barnechea, con {{EN01:lo-barnechea}} µg/m³ de PM2.5 en promedio anual 2023–2025. Aun así, todas las comunas superan los 5 µg/m³ que recomienda la OMS como promedio anual.
 `,
   },
   en: {
@@ -60,6 +71,16 @@ The environment is not in the deed, but you feel it every day: tree shade in sum
 Green space cools neighbourhoods in summer and is associated with higher prices. Noise is one of the most common reasons for regret after moving, and it changes a lot between an inner street and one facing an avenue. That is why the exact address matters: the PROMETEO map shows noise and vegetation by zone, and each building card shows the level around it.
 
 {{cta}}
+
+## Frequently asked questions
+
+### Which is the greenest comuna in Santiago?
+
+By satellite-measured vegetation (NDVI), {{top:EN04:high:3}}. The least green are {{top:EN04:low:3}}.
+
+### Which Santiago comuna has the cleanest air?
+
+Lo Barnechea, with an annual mean of {{EN01:lo-barnechea}} µg/m³ of PM2.5 for 2023–2025. Even so, every comuna is above the 5 µg/m³ annual mean recommended by the WHO.
 `,
   },
 };

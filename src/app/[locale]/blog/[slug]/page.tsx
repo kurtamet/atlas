@@ -10,6 +10,9 @@ import { longDate } from "@/lib/seo/format";
 import { faqOf } from "@/lib/seo/plain";
 import { RANKINGS } from "@/content/rankings";
 import TrialCta from "@/components/commerce/TrialCta";
+import AddressSearch from "@/components/AddressSearch";
+import ShortAnswer from "@/components/ShortAnswer";
+import { shortAnswer } from "@/lib/seo/answers";
 
 export const dynamicParams = false;
 
@@ -76,12 +79,15 @@ export default async function BlogPost({ params }: { params: Promise<{ locale: s
       </nav>
       <p className="at-eyebrow">
         <time dateTime={p.date}>{longDate(l, p.date)}</time> · {es ? "Equipo PROMETEO" : "PROMETEO team"}
+        {p.updated && p.updated !== p.date && <> · {es ? "actualizado el " : "updated "}<time dateTime={p.updated}>{longDate(l, p.updated)}</time></>}
       </p>
       <h1>{t.title}</h1>
       <p className="at-lead">{t.description}</p>
+      <ShortAnswer text={shortAnswer(slug, ds, l)} l={l} />
       <div className="sx-body">
         <Markdown source={t.body} ds={ds} l={l} />
       </div>
+      <AddressSearch from="article" />
       <TrialCta />
       <section className="sx-section">
         <h2>{es ? "Sigue leyendo" : "Keep reading"}</h2>

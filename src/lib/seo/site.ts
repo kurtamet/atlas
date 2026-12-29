@@ -58,7 +58,8 @@ export function pageMeta(i: PageMetaInput): Metadata {
     title: absolute ? { absolute: i.title } : i.title,
     description: i.description,
     alternates: alternates(i.locale, i.path),
-    robots: i.index === false ? { index: false, follow: false } : undefined,
+    // full-length text snippets and large image previews in Search, AI Overviews and Discover
+    robots: i.index === false ? { index: false, follow: false } : { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 },
     openGraph: {
       type: i.type ?? "website",
       url,

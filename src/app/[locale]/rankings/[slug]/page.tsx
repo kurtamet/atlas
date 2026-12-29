@@ -11,6 +11,9 @@ import { faqOf } from "@/lib/seo/plain";
 import { asLocale, ldJson, localeUrl, pageMeta } from "@/lib/seo/site";
 import { longDate } from "@/lib/seo/format";
 import TrialCta from "@/components/commerce/TrialCta";
+import AddressSearch from "@/components/AddressSearch";
+import ShortAnswer from "@/components/ShortAnswer";
+import { shortAnswer } from "@/lib/seo/answers";
 
 export const dynamicParams = false;
 
@@ -77,9 +80,11 @@ export default async function RankingPage({ params }: { params: Promise<{ locale
       </p>
       <h1>{t.title}</h1>
       <p className="at-lead">{t.description}</p>
+      <ShortAnswer text={shortAnswer(slug, ds, l)} l={l} />
       <div className="sx-body">
         <Markdown source={t.body} ds={ds} l={l} />
       </div>
+      <AddressSearch from="ranking" />
       <TrialCta />
       <section className="sx-section">
         <h2>{es ? "Otros rankings" : "More rankings"}</h2>

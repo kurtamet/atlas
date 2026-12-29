@@ -8,6 +8,7 @@ import { asLocale, ldJson, localeUrl, pageMeta, SITE_URL } from "@/lib/seo/site"
 import { fmt } from "@/lib/seo/format";
 import { POSTS } from "@/content/blog";
 import TrialCta from "@/components/commerce/TrialCta";
+import AddressSearch from "@/components/AddressSearch";
 import { RANKINGS } from "@/content/rankings";
 import { pairSlug, pairsWith } from "@/lib/seo/compare";
 
@@ -106,12 +107,12 @@ export default async function ComunaPage({ params }: { params: Promise<{ locale:
         {c.keyFacts.map((k) => (
           <div key={k.label}>
             <dt>{k.label}</dt>
-            <dd>{k.value}</dd>
-            {k.note && <small>{k.note}</small>}
+            <dd>{k.value}{k.note && <small>{k.note}</small>}</dd>
           </div>
         ))}
       </dl>
 
+      <AddressSearch comuna={p.name} from="comuna" />
       <div className="sx-cta">
         <Link href={`/?q=${encodeURIComponent(p.name)}`} className="at-primary" rel="nofollow">{es ? `Ver ${p.name} en el mapa` : `See ${p.name} on the map`}</Link>
         <Link href="/pricing" className="at-secondary">{es ? "Informe de una dirección" : "Report for an address"}</Link>

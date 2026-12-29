@@ -949,5 +949,20 @@
     "more": "Privacidad",
     "accept": "Aceptar",
     "deny": "Rechazar"
+  },
+  "addressSearch": {
+    "label": "Revisa una dirección concreta",
+    "labelIn": "Revisa una dirección en {comuna}",
+    "placeholder": "Calle y número, o rol SII",
+    "submit": "Ver en el mapa",
+    "hint": "Gratis y sin registro: precio de referencia, riesgos, ruido y transporte de ese punto."
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "lead": "El enlace puede estar incompleto o haber cambiado. Busca una dirección o sigue por una de estas secciones.",
+    "map": "Mapa de Santiago",
+    "comunas": "Fichas de las 32 comunas",
+    "rankings": "Rankings de comunas",
+    "blog": "Guías y artículos"
   }
 }

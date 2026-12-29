@@ -949,5 +949,20 @@
     "more": "Privacy",
     "accept": "Accept",
     "deny": "Decline"
+  },
+  "addressSearch": {
+    "label": "Check a specific address",
+    "labelIn": "Check an address in {comuna}",
+    "placeholder": "Street and number, or SII rol",
+    "submit": "See on the map",
+    "hint": "Free, no sign-up: reference price, hazards, noise and transit at that point."
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "lead": "The link may be incomplete or may have changed. Search an address or continue to one of these sections.",
+    "map": "Map of Santiago",
+    "comunas": "Profiles of the 32 comunas",
+    "rankings": "Comuna rankings",
+    "blog": "Guides and articles"
   }
 }

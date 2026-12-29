@@ -3,6 +3,7 @@ import type { Post } from "./types";
 const post: Post = {
   slug: "comunas-calidad-precio-santiago",
   date: "2026-11-27",
+  updated: "2026-12-29",
   tags: ["inversión", "transporte", "calidad de vida"],
   es: {
     title: "Las comunas con mejor relación calidad-precio de Santiago: transporte, entorno y UF/m²",
@@ -40,6 +41,16 @@ La tabla divide el índice general por el precio mediano del m² de departamento
 {{cta}}
 
 > El índice general es un promedio de percentiles por familia de capas (entorno, acceso, clima y riesgos) y no incluye precios ni densidad. Ver [metodología](/methods).
+
+## Preguntas frecuentes
+
+### ¿Qué comuna de Santiago tiene la mejor relación calidad-precio?
+
+En puntos de índice general por cada UF/m², las primeras son {{top:value:high:3}} (puntos por cada 10 UF/m² de departamento). Entre las comunas con índice alto, Macul ({{QX00:macul}}/100) cuesta {{Hd:macul}} UF/m² frente a {{Hd:nunoa}} en Ñuñoa ({{QX00:nunoa}}/100).
+
+### ¿Una buena relación calidad-precio significa que conviene comprar ahí?
+
+No por sí sola. El índice mide entorno, acceso, clima y riesgos, no la plusvalía futura ni el estado del edificio. Sirve para armar una lista corta y después revisar cada dirección.
 `,
   },
   en: {
@@ -78,6 +89,16 @@ The table divides the overall score by the median apartment price per m². It do
 {{cta}}
 
 > The overall score is a mean of percentiles per layer family (environment, access, climate and hazards) and excludes prices and density. See the [methodology](/methods).
+
+## Frequently asked questions
+
+### Which Santiago comuna has the best value for money?
+
+By overall score points per UF/m², the first are {{top:value:high:3}} (points per 10 UF/m² of apartment). Among high-scoring comunas, Macul ({{QX00:macul}}/100) costs {{Hd:macul}} UF/m² versus {{Hd:nunoa}} in Ñuñoa ({{QX00:nunoa}}/100).
+
+### Does good value for money mean I should buy there?
+
+Not by itself. The score measures environment, access, climate and hazards, not future appreciation or the state of the building. Use it to build a shortlist, then check each address.
 `,
   },
 };

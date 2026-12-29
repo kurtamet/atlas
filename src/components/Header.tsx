@@ -47,7 +47,7 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <Link href="/account" className="at-account" aria-current={pathname === "/account" ? "page" : undefined} aria-label={accountLabel}>
+        <Link href="/account" className="at-account" aria-current={pathname === "/account" ? "page" : undefined} aria-label={me && !me.email && me.configured ? `${accountLabel} ${t("nav.trialBadge")}` : accountLabel}>
           <svg className="at-account-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
           <span className="at-account-label">{accountLabel}</span>
           {me?.email && (me.plan || me.credits > 0) && <span className="pm-chip">{me.plan ? t(`nav.plan_${me.plan}`) : t("nav.credits", { n: me.credits })}</span>}

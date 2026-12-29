@@ -9,6 +9,8 @@
  * Housing stock (SII catastro): {{st:av:Hd:nunoa}} avalúo UF/m², {{st:yr:Hd:nunoa}} median year built,
  * {{st:new:Hd:nunoa}} % built 2015+, {{st:old:Hd:nunoa}} % before 1980, {{st:park:Hd:nunoa}} parking rols per
  * 100 apartments (omit the slug for the region),
+ * {{top:RS01:low:3}} the comunas with the lowest (or :high:) values, with an optional unit ({{top:RS07:high:3:%}}); keys:
+ *   a metric, a type median (Hd), sales count (n.Hd) or "value" (overall score per 10 UF/m² of apartment),
  * {{ratio:Hd:nunoa}} sale median ÷ avalúo median (omit the slug for the region).
  */
 import type { Dataset, Profile, StockKey, StockStat, TypeKey, TypeStat } from "./comunas.ts";
@@ -37,12 +39,35 @@ function stockVal(l: Locale, f: StockField, v: number | undefined): string | nul
   return fmt(l, v, f === "av" || f === "new" || f === "old" ? 1 : 0);
 }
 
+/** the fewest recorded sales a type median needs before a comuna can be named in a "most expensive / cheapest" list */
+const MIN_SALES = 50;
+
+/** "Vitacura (95,3 UF/m²), Lo Barnechea (90,3 UF/m²) y Las Condes (85,9 UF/m²)" */
+function topList(key: string, order: string, n: number, unit: string, ds: Dataset, l: Locale): string | null {
+  const count = key.startsWith("n.") ? key.slice(2) : null;
+  const get = (p: Profile): number | undefined => {
+    if (count) return isType(count) ? p.types[count]?.n : undefined;
+    if (key === "value") return p.types.Hd && p.values.QX00 !== undefined ? (10 * p.values.QX00) / p.types.Hd.med : undefined;
+    if (isType(key)) return (p.types[key]?.n ?? 0) >= MIN_SALES ? p.types[key]!.med : undefined;
+    return p.values[key];
+  };
+  const show = (v: number) => (count ? fmt(l, v) : key === "value" ? fmt(l, v, 1) : isType(key) ? typeVal(l, v) : fmt(l, v, decimalsOf(key)));
+  const items = ds.profiles
+    .map((p) => ({ name: p.name, v: get(p) }))
+    .filter((x): x is { name: string; v: number } => typeof x.v === "number")
+    .sort((a, b) => (order === "low" ? a.v - b.v : b.v - a.v))
+    .slice(0, n)
+    .map((x) => `${x.name} (${show(x.v)}${unit})`);
+  return items.length ? new Intl.ListFormat(l === "es" ? "es" : "en", { type: "conjunction" }).format(items) : null;
+}
+
 export function inlineValue(token: string, ds: Dataset, l: Locale): string | null {
   const parts = token.split(":");
   const by = (slug: string): Profile | undefined => ds.profiles.find((p) => p.slug === slug);
   if (parts[0] === "from") return monthYear(l, ds.period[0]);
   if (parts[0] === "to") return monthYear(l, ds.period[1]);
   if (parts[0] === "total") return String(ds.total);
+  if (parts[0] === "top" && parts.length >= 4) return topList(parts[1], parts[2], Number(parts[3]), parts[4] ?? "", ds, l);
   if (parts[0] === "rm" && isType(parts[1])) return ds.rm[parts[1]] ? typeVal(l, ds.rm[parts[1]]!.med) : null;
   if (parts[0] === "rmn" && isType(parts[1])) return ds.rm[parts[1]] ? fmt(l, ds.rm[parts[1]]!.n) : null;
   if (parts[0] === "st" && isStockField(parts[1]) && isStock(parts[2])) {

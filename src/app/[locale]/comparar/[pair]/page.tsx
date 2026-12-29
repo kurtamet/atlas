@@ -7,6 +7,7 @@ import { PAIRS, compareCopy, pairOf, pairSlug, pairsWith } from "@/lib/seo/compa
 import { RANKINGS } from "@/content/rankings";
 import { asLocale, ldJson, localeUrl, pageMeta } from "@/lib/seo/site";
 import TrialCta from "@/components/commerce/TrialCta";
+import AddressSearch from "@/components/AddressSearch";
 
 export const dynamicParams = false;
 
@@ -95,6 +96,7 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
         <Link href={`/comunas/${B.slug}`} className="at-secondary">{es ? `Ficha de ${B.name}` : `${B.name} profile`}</Link>
         <Link href="/pricing" className="at-primary">{es ? "Informe de una dirección" : "Report for an address"}</Link>
       </div>
+      <AddressSearch from="compare" />
       <TrialCta />
 
       <section className="sx-section">

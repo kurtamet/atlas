@@ -11,7 +11,7 @@
 .atlas-root .sx-facts div{background:var(--at-surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--at-line);border-bottom:1px solid var(--at-line)}
 .atlas-root .sx-facts dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--at-muted)}
 .atlas-root .sx-facts dd{margin:0;font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--at-brand)}
-.atlas-root .sx-facts small{font-size:11px;color:var(--at-muted)}
+.atlas-root .sx-facts small{display:block;margin-top:2px;font-weight:400;letter-spacing:0;line-height:1.4;font-size:11px;color:var(--at-muted)}
 .atlas-root .sx-cta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
 .atlas-root .sx-section{margin-top:34px;max-width:900px}
 .atlas-root .sx-section h2,.atlas-root .sx-body h2{font-size:21px;font-weight:500;letter-spacing:-.02em;margin:0 0 10px}
@@ -70,3 +70,14 @@
 .atlas-root .sx-figure{margin:18px 0 10px;max-width:760px}
 .atlas-root .sx-figure img{width:100%;height:auto;display:block;border:1px solid var(--at-line);border-radius:8px}
 .atlas-root .sx-figure figcaption{margin-top:6px;font-size:12px;color:var(--at-muted)}
+/* short answer and address box on pages people reach from search */
+.atlas-root .sx-answer{border-left:3px solid var(--at-brand);background:var(--at-soft);border-radius:0 4px 4px 0;padding:14px 18px;margin:18px 0 6px;max-width:760px}
+.atlas-root .sx-answer h2{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--at-muted);margin:0 0 6px}
+.atlas-root .sx-answer p{margin:0;font-size:15px;line-height:1.6}
+.atlas-root .sx-search{border:1px solid var(--at-line);border-radius:6px;background:var(--at-surface);padding:14px 16px;margin:16px 0;max-width:760px}
+.atlas-root .sx-search label{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
+.atlas-root .sx-search div{display:flex;gap:8px}
+.atlas-root .sx-search input{flex:1;min-width:0;height:44px;padding:0 12px;font-size:16px;color:var(--at-ink);background:var(--at-surface);border:1px solid var(--at-line);border-radius:4px}
+.atlas-root .sx-search input:focus-visible{outline:2px solid var(--at-brand);outline-offset:1px}
+.atlas-root .sx-search button{height:44px;flex:none}
+.atlas-root .sx-search p{margin:8px 0 0;font-size:12px;color:var(--at-muted)}
