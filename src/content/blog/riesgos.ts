@@ -3,6 +3,7 @@ import type { Post } from "./types";
 const post: Post = {
   slug: "riesgo-inundacion-remocion-santiago",
   date: "2026-11-27",
+  updated: "2026-12-29",
   tags: ["riesgos", "inundación", "sismos"],
   es: {
     title: "Riesgo de inundación, remoción en masa y suelo sísmico en Santiago: qué comunas están más expuestas",
@@ -40,6 +41,20 @@ Antes de comprar, casi todos revisan metros, orientación y precio. Pocos revisa
 {{cta}}
 
 > Las zonas del PRMS son de planificación y no equivalen a una probabilidad anual de inundación. Son una señal para investigar, no un veredicto.
+
+## Preguntas frecuentes
+
+### ¿Qué comunas de Santiago tienen menos riesgo de inundación?
+
+Las comunas con menos residentes en zonas de inundación son {{top:RS07:low:4:%}}. El detalle completo está en el [ranking de comunas con menor riesgo natural](/rankings/comunas-menor-riesgo-natural-santiago).
+
+### ¿Cómo sé si una dirección está en zona de inundación?
+
+Busca la dirección en el mapa de PROMETEO: la ficha muestra gratis las zonas de amenaza del MINVU en ese punto. Para un trámite legal, pide el certificado de informaciones previas en la Dirección de Obras Municipales.
+
+### ¿Se puede comprar en una zona de inundación?
+
+Sí. Estar en una zona del PRMS no prohíbe comprar, pero puede limitar lo que se construye e influir en el seguro. Conviene preguntar por obras de mitigación y revisar el certificado antes de firmar.
 `,
   },
   en: {
@@ -78,6 +93,20 @@ Before buying, almost everyone checks size, orientation and price. Few check whe
 {{cta}}
 
 > PRMS zones are planning designations and do not equal an annual flood probability. Treat them as a reason to look closer, not as a verdict.
+
+## Frequently asked questions
+
+### Which Santiago comunas have the least flood risk?
+
+The comunas with the fewest residents in flood zones are {{top:RS07:low:4:%}}. The full list is in the [ranking of comunas with the lowest natural hazards](/rankings/comunas-menor-riesgo-natural-santiago).
+
+### How do I know if an address is in a flood zone?
+
+Search the address on the PROMETEO map: its card shows the MINVU hazard zones at that point for free. For legal purposes, request the "certificado de informaciones previas" from the municipal works department.
+
+### Can you buy in a flood zone?
+
+Yes. Being inside a PRMS zone does not forbid buying, but it can limit what may be built and affect insurance. Ask about mitigation works and check the certificate before signing.
 `,
   },
 };

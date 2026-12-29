@@ -3,6 +3,7 @@ import type { Post } from "./types";
 const post: Post = {
   slug: "como-evaluar-propiedad-santiago",
   date: "2026-11-27",
+  updated: "2026-12-29",
   tags: ["guía", "compra", "rol SII"],
   es: {
     title: "Cómo evaluar una propiedad en Santiago antes de comprar: checklist con datos abiertos",
@@ -59,6 +60,20 @@ Si quieres todo lo anterior en un solo documento para una dirección concreta, e
 - Transporte en hora punta y servicios a pie
 - Tasa de delitos y su tendencia
 - Certificado de informaciones previas y de avalúo fiscal
+
+## Preguntas frecuentes
+
+### ¿Qué revisar antes de comprar un departamento en Santiago?
+
+El rol y la superficie en el SII, el precio por m² frente a compraventas reales, las zonas de inundación, remoción en masa y suelo sísmico, el ruido de la calle, el transporte, la seguridad y el certificado de informaciones previas.
+
+### ¿Cómo saber si el precio de una propiedad es razonable?
+
+Divide el precio pedido por los m² construidos y compáralo con la mediana de compraventas inscritas de la misma comuna y del mismo tipo. En la Región Metropolitana la mediana es {{rm:Hd}} UF/m² en departamentos y {{rm:Hc}} UF/m² en casas ({{from}} a {{to}}).
+
+### ¿Se puede evaluar una propiedad gratis?
+
+Sí. El rol, el avalúo, los riesgos y los datos de la comuna son públicos. En el mapa de PROMETEO puedes ver gratis el precio de referencia, los riesgos y el entorno de una dirección.
 `,
   },
   en: {
@@ -116,6 +131,20 @@ If you want all of the above in one document for a specific address, the PROMETE
 - Peak-hour transit and walkable services
 - Crime rate and its trend
 - Certificado de informaciones previas and tax assessment certificate
+
+## Frequently asked questions
+
+### What should you check before buying an apartment in Santiago?
+
+The rol and floor area with SII, the price per m² against actual sales, flood, landslide and seismic soil zones, street noise, transit, safety, and the "certificado de informaciones previas".
+
+### How do you know if a property price is reasonable?
+
+Divide the asking price by the built m² and compare it with the median of recorded sales for the same comuna and property type. The Metropolitan Region median is {{rm:Hd}} UF/m² for apartments and {{rm:Hc}} UF/m² for houses ({{from}} to {{to}}).
+
+### Can you evaluate a property for free?
+
+Yes. The rol, tax appraisal, hazards and comuna data are public. The PROMETEO map shows the reference price, hazards and surroundings of an address for free.
 `,
   },
 };

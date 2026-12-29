@@ -12,7 +12,7 @@ type Entry = MetadataRoute.Sitemap[number];
  * Last real change of the data-driven pages (map data, comuna profiles, rankings). Bump it when the data or
  * the page templates change: a lastmod that moves on every build teaches search engines to ignore it.
  */
-const DATA_UPDATED = "2026-12-08";
+const DATA_UPDATED = "2026-12-29";
 
 /**
  * Every indexable page in both languages, each <url> with its es/en/x-default alternates.

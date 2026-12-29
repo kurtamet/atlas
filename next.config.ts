@@ -7,7 +7,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/trends": ["./public/data/*.json", "./public/data/*.geojson"],
     "/embed/[slug]": ["./public/data/*.json", "./public/data/*.geojson"],
+    "/api/mcp": ["./public/data/*.json", "./public/data/*.geojson"],
+    "/api/open/[tool]": ["./public/data/*.json", "./public/data/*.geojson"],
     "/og": ["./public/data/*.json", "./public/data/*.geojson"],
+  },
+  // open data for AI agents: crawlable, but not a search result
+  async headers() {
+    return [{ source: "/api/open/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }, { source: "/api/open", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
   },
   // Google crawled URLs it read out of old page payloads (a chart's React key "/comunas/nunoa1", the price
   // suffix "/mes"); send those to the real pages instead of leaving 404s

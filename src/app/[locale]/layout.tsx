@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
+import AgentTools from "@/components/AgentTools";
 import { ORGANIZATION, SITE_NAME, SITE_URL, VERIFICATION, asLocale, ldJson, localeUrl } from "@/lib/seo/site";
 import "../concept.css";
 import "../app.css";
@@ -82,6 +83,7 @@ export default async function LocaleLayout({
               <Footer />
             </div>
             <Analytics />
+            <AgentTools />
           </div>
         </NextIntlClientProvider>
       </body>

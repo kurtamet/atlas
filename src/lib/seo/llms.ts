@@ -2,11 +2,12 @@
  * llms.txt (https://llmstxt.org) and llms-full.txt: a plain-markdown map of the site for AI assistants
  * and answer engines, with the key figures inline so they can be cited without rendering the map app.
  */
-import { loadDataset } from "./comunas.ts";
+import { loadDataset, type Dataset } from "./comunas.ts";
 import { comunaCopy } from "./comuna-copy.ts";
-import { localeUrl, SITE_URL } from "./site.ts";
+import { localeUrl, SITE_URL, type Locale } from "./site.ts";
 import { fmt, monthYear } from "./format.ts";
 import { plainText } from "./plain.ts";
+import { shortAnswer } from "./answers.ts";
 import { POSTS } from "../../content/blog/index.ts";
 import { RANKINGS } from "../../content/rankings/index.ts";
 import { PAIRS, pairSlug } from "./compare.ts";
@@ -28,6 +29,11 @@ export async function llmsTxt(): Promise<string> {
   const l = "es" as const;
   const lines = [
     HEADER(monthYear("en", ds.period[0]), monthYear("en", ds.period[1]), fmt("en", rm.med, 1), fmt("en", rm.n)),
+    "## Tools for AI agents",
+    `- MCP server (Streamable HTTP, read-only, no sign-in): ${SITE_URL}/api/mcp`,
+    `- The same tools as JSON over GET: ${SITE_URL}/api/open lists them, e.g. ${SITE_URL}/api/open/rank_comunas?indicator=violent_crime&order=lowest`,
+    `- One address: open ${SITE_URL}/?q=<street and number, comuna>; the page shows its reference price, hazards and surroundings`,
+    "",
     "## Main pages",
     `- [Interactive map](${localeUrl(l, "/")}): search an address, rol (SII property id) or comuna; an address with its number lists the rol of every unit there, free; layers by zoom level`,
     `- [All comunas ranked by price per m²](${localeUrl(l, "/comunas")}) ([English](${localeUrl("en", "/comunas")}))`,
@@ -63,6 +69,8 @@ export async function llmsTxt(): Promise<string> {
   return lines.join("\n");
 }
 
+const answer = (slug: string, ds: Dataset, l: Locale) => { const a = shortAnswer(slug, ds, l); return a ? [a, ""] : []; };
+
 export async function llmsFullTxt(): Promise<string> {
   const ds = await loadDataset();
   const out: string[] = [await llmsTxt(), "", "---", ""];
@@ -79,11 +87,11 @@ export async function llmsFullTxt(): Promise<string> {
   }
   for (const l of ["es", "en"] as const) {
     out.push(l === "es" ? "# Artículos (español)" : "# Articles (English)", "");
-    for (const p of POSTS) out.push(`## ${p[l].title}`, `URL: ${localeUrl(l, `/blog/${p.slug}`)}`, `Published: ${p.date}`, "", plainText(p[l].body, ds, l), "");
+    for (const p of POSTS) out.push(`## ${p[l].title}`, `URL: ${localeUrl(l, `/blog/${p.slug}`)}`, `Published: ${p.date}`, "", ...answer(p.slug, ds, l), plainText(p[l].body, ds, l), "");
   }
   for (const l of ["es", "en"] as const) {
     out.push(l === "es" ? "# Rankings (español)" : "# Rankings (English)", "");
-    for (const r of RANKINGS) out.push(`## ${r[l].title}`, `URL: ${localeUrl(l, `/rankings/${r.slug}`)}`, `Updated: ${r.updated}`, "", plainText(r[l].body, ds, l), "");
+    for (const r of RANKINGS) out.push(`## ${r[l].title}`, `URL: ${localeUrl(l, `/rankings/${r.slug}`)}`, `Updated: ${r.updated}`, "", ...answer(r.slug, ds, l), plainText(r[l].body, ds, l), "");
   }
   return out.join("\n");
 }
